@@ -152,7 +152,7 @@ export default function VideosAdminClient({
         </div>
         <button
           onClick={() => openModal()}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-all shadow-md active:scale-95"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-md active:scale-95"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Reel / Video</span>
@@ -331,7 +331,7 @@ export default function VideosAdminClient({
                     onChange={(e) =>
                       setEditingVideo({ ...editingVideo, isPublished: e.target.checked })
                     }
-                    className="w-4 h-4 rounded border-zinc-700 bg-zinc-950 text-sky-400"
+                    className="w-4 h-4 rounded border-zinc-700 bg-zinc-950 text-amber-400 focus:ring-amber-400"
                   />
                   <label htmlFor="isPublished" className="text-zinc-300 font-semibold">
                     Published on Website
@@ -350,7 +350,7 @@ export default function VideosAdminClient({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 disabled:opacity-50"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>Save Video</span>

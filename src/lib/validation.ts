@@ -84,6 +84,6 @@ export const SiteSettingsSchema = z.object({
   state: z.string().min(2),
   country: z.string().min(2),
   instagramUrl: z.string().url(),
-  primaryColor: z.string().default("#38bdf8"),
+  primaryColor: z.string().default("#f59e0b"),
   accentColor: z.string().default("#f59e0b"),
 });

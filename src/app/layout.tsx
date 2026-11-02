@@ -51,11 +51,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="icon" href="/media/logo/ud-sounds-logo.jpg" />
       </head>
-      <body className="bg-[#08090d] text-zinc-100 antialiased selection:bg-sky-500 selection:text-black overflow-x-hidden w-full max-w-[100vw]">
+      <body className="bg-white text-zinc-900 antialiased selection:bg-amber-400 selection:text-black overflow-x-hidden w-full max-w-[100vw]">
         <Navbar />
         <main className="min-h-screen overflow-x-hidden w-full max-w-[100vw]">{children}</main>
         <Footer />

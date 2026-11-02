@@ -53,7 +53,7 @@ export default function AdminNav() {
         {/* Brand & Badge */}
         <div className="flex items-center gap-3">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="relative w-8 h-8 rounded-full overflow-hidden border border-sky-400/50 bg-zinc-900">
+            <div className="relative w-8 h-8 rounded-full overflow-hidden border border-amber-400/50 bg-zinc-900">
               <Image
                 src="/media/logo/ud-sounds-logo.jpg"
                 alt="UD Sounds Admin"
@@ -66,7 +66,7 @@ export default function AdminNav() {
                 <span className="text-sm font-black uppercase tracking-wider text-white">
                   UD Sounds
                 </span>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">
+                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
                   ADMIN
                 </span>
               </div>
@@ -85,7 +85,7 @@ export default function AdminNav() {
                 href={link.href}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   isActive
-                    ? "bg-sky-500 text-zinc-950 shadow-sm"
+                    ? "bg-amber-400 text-zinc-950 font-bold shadow-sm"
                     : "text-zinc-400 hover:text-white hover:bg-white/5"
                 }`}
               >
@@ -139,7 +139,7 @@ export default function AdminNav() {
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold ${
                   isActive
-                    ? "bg-sky-500 text-zinc-950"
+                    ? "bg-amber-400 text-zinc-950 font-bold"
                     : "text-zinc-300 hover:bg-white/5"
                 }`}
               >

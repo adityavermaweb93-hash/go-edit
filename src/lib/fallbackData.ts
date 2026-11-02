@@ -14,7 +14,7 @@ export const fallbackSettings = {
   state: "Nagaland",
   country: "India",
   instagramUrl: "https://www.instagram.com/ud_sounds/",
-  primaryColor: "#38bdf8",
+  primaryColor: "#f59e0b",
   accentColor: "#f59e0b",
 };
 

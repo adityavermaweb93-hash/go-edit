@@ -376,7 +376,7 @@ export default function WordPressAdminShell({
         {/* Screen Options & Help Toggles Bar (Classic WP Top Right Tabs) */}
         <div className="bg-[#181d28] border-b border-[#252c3b] px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8c8f94]">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] sm:text-[11px] text-sky-400">UD Sounds v2.4 (Next.js & Prisma Engine)</span>
+            <span className="font-mono text-[10px] sm:text-[11px] text-amber-400">UD Sounds v2.4 (Next.js & Prisma Engine)</span>
           </div>
 
           <div className="flex items-center gap-2">

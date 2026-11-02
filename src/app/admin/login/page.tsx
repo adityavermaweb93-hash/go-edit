@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
     <div className="min-h-[85vh] flex items-center justify-center px-4 py-8">
       <div className="max-w-md w-full bg-zinc-900/80 border border-white/10 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl relative overflow-hidden">
         {/* Subtle background glow */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 blur-3xl pointer-events-none" />
 
         <div className="flex items-center justify-between mb-6 sm:mb-8 pb-4 border-b border-white/10">
           <Link
@@ -61,7 +61,7 @@ export default function AdminLoginPage() {
 
         {/* Brand Header */}
         <div className="text-center flex flex-col items-center mb-6 sm:mb-8">
-          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-sky-400/50 bg-zinc-950 mb-3 shadow-lg">
+          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-amber-400/50 bg-zinc-950 mb-3 shadow-lg">
             <Image
               src="/media/logo/ud-sounds-logo.jpg"
               alt="UD Sounds"
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
                 placeholder="admin"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-sky-400 transition-colors"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
               />
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function AdminLoginPage() {
                 placeholder="••••••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-sky-400 transition-colors"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
               />
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-6 rounded-xl text-sm font-bold text-zinc-950 bg-gradient-to-r from-sky-400 to-sky-300 hover:from-sky-300 hover:to-sky-200 transition-all shadow-[0_0_20px_rgba(56,189,248,0.3)] disabled:opacity-50 flex items-center justify-center gap-2 active:scale-95"
+            className="w-full py-3.5 px-6 rounded-xl text-sm font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-md disabled:opacity-50 flex items-center justify-center gap-2 active:scale-95"
           >
             {loading ? (
               <>
@@ -141,7 +141,7 @@ export default function AdminLoginPage() {
         {/* Credentials guide note for tester */}
         <div className="mt-8 pt-6 border-t border-white/5 text-center">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5">
-            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
             <span>Default Seed: admin / Password123!</span>
           </div>
         </div>

@@ -99,12 +99,12 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
   };
 
   return (
-    <div className="relative bg-zinc-900/70 border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl backdrop-blur-xl">
+    <div className="relative bg-white border border-zinc-200 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 shadow-xl">
       {/* Visual audio rack top accents */}
-      <div className="flex items-center justify-between pb-4 sm:pb-6 mb-4 sm:mb-6 border-b border-white/10">
+      <div className="flex items-center justify-between pb-4 sm:pb-6 mb-4 sm:mb-6 border-b border-zinc-200">
         <div className="flex items-center gap-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-400">
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-600 font-semibold">
             Official Booking / Quote Channel
           </span>
         </div>
@@ -116,14 +116,14 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
 
       {success ? (
         <div className="py-12 px-4 text-center flex flex-col items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
+          <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shadow-sm">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h3 className="text-2xl font-bold text-white">Enquiry Received</h3>
-          <p className="text-zinc-300 max-w-lg text-sm leading-relaxed">{success}</p>
+          <h3 className="text-2xl font-bold text-zinc-950">Enquiry Received</h3>
+          <p className="text-zinc-600 max-w-lg text-sm leading-relaxed">{success}</p>
           <button
             onClick={() => setSuccess(null)}
-            className="mt-4 px-6 py-2.5 rounded-full text-xs font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-all"
+            className="mt-4 px-6 py-2.5 rounded-full text-xs font-bold text-white bg-zinc-950 hover:bg-zinc-800 transition-all shadow-sm active:scale-95"
           >
             Submit Another Request
           </button>
@@ -131,7 +131,7 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
           {error && (
-            <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-3">
+            <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm flex items-start gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -154,36 +154,36 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {/* Full Name */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-                Full Name <span className="text-red-400">*</span>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                Full Name <span className="text-red-500">*</span>
               </label>
               <div className="relative">
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 <input
                   type="text"
                   required
                   placeholder="e.g. Tiatemsu Jamir"
                   value={formData.fullName}
                   onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 placeholder-zinc-400 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
                 />
               </div>
             </div>
 
             {/* Phone or WhatsApp */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-                Phone / WhatsApp <span className="text-red-400">*</span>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                Phone / WhatsApp <span className="text-red-500">*</span>
               </label>
               <div className="relative">
-                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 <input
                   type="tel"
                   required
                   placeholder="e.g. +91 98620 XXXXX"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 placeholder-zinc-400 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
                 />
               </div>
             </div>
@@ -192,34 +192,34 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {/* Email Address */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-                Email Address <span className="text-red-400">*</span>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                Email Address <span className="text-red-500">*</span>
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 <input
                   type="email"
                   required
                   placeholder="name@organization.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 placeholder-zinc-400 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
                 />
               </div>
             </div>
 
             {/* Service Type */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-                Event / Service Type <span className="text-red-400">*</span>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                Event / Service Type <span className="text-red-500">*</span>
               </label>
               <select
                 value={formData.serviceType}
                 onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-zinc-950/80 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
               >
                 {serviceOptions.map((opt) => (
-                  <option key={opt} value={opt} className="bg-zinc-900 text-white">
+                  <option key={opt} value={opt} className="bg-white text-zinc-900">
                     {opt}
                   </option>
                 ))}
@@ -230,52 +230,52 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {/* Event Date */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
                 Event Date
               </label>
               <div className="relative">
-                <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 <input
                   type="date"
                   value={formData.eventDate}
                   onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950/80 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
                 />
               </div>
             </div>
 
             {/* Event Location */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
                 Venue / City
               </label>
               <div className="relative">
-                <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 <input
                   type="text"
                   placeholder="e.g. Dimapur / Kohima"
                   value={formData.eventLocation}
                   onChange={(e) => setFormData({ ...formData, eventLocation: e.target.value })}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 placeholder-zinc-400 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
                 />
               </div>
             </div>
 
             {/* Estimated Budget */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
                 Estimated Budget (Optional)
               </label>
               <div className="relative">
-                <DollarSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                <DollarSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 <select
                   value={formData.estimatedBudget}
                   onChange={(e) => setFormData({ ...formData, estimatedBudget: e.target.value })}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950/80 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
                 >
                   <option value="">Select range...</option>
                   {budgetRanges.map((b) => (
-                    <option key={b} value={b} className="bg-zinc-900 text-white">
+                    <option key={b} value={b} className="bg-white text-zinc-900">
                       {b}
                     </option>
                   ))}
@@ -286,18 +286,18 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
 
           {/* Message / Requirements */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-              Event Details & Equipment Requirements <span className="text-red-400">*</span>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+              Event Details & Equipment Requirements <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <MessageSquare className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-500" />
+              <MessageSquare className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-400" />
               <textarea
                 required
                 rows={4}
                 placeholder="Tell us about the audience size, venue acoustics, band setup, number of microphones, or specific dates for church workshops..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 placeholder-zinc-400 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
               />
             </div>
           </div>
@@ -309,9 +309,9 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
               id="privacyConsent"
               checked={formData.privacyConsent}
               onChange={(e) => setFormData({ ...formData, privacyConsent: e.target.checked })}
-              className="mt-1 w-4 h-4 rounded border-zinc-700 bg-zinc-900 text-sky-400 focus:ring-sky-400 focus:ring-offset-zinc-950"
+              className="mt-1 w-4 h-4 rounded border-zinc-300 bg-white text-zinc-950 focus:ring-zinc-950 focus:ring-offset-white"
             />
-            <label htmlFor="privacyConsent" className="text-xs text-zinc-400 leading-normal">
+            <label htmlFor="privacyConsent" className="text-xs text-zinc-600 leading-normal">
               I consent to UD Sounds storing this information to prepare a personalized quote and contact me regarding this audio rental or workshop inquiry.
             </label>
           </div>
@@ -320,7 +320,7 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full relative inline-flex items-center justify-center gap-2.5 py-4 px-8 rounded-2xl text-sm font-bold text-zinc-950 bg-gradient-to-r from-sky-400 via-sky-300 to-amber-300 hover:from-sky-300 hover:to-amber-200 shadow-[0_0_25px_rgba(56,189,248,0.35)] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
+            className="w-full relative inline-flex items-center justify-center gap-2.5 py-4 px-8 rounded-2xl text-sm font-bold text-white bg-zinc-950 hover:bg-zinc-800 shadow-lg shadow-zinc-950/10 transition-all duration-200 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none"
           >
             {isSubmitting ? (
               <>
@@ -329,7 +329,7 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
               </>
             ) : (
               <>
-                <Send className="w-5 h-5" />
+                <Send className="w-5 h-5 text-amber-400" />
                 <span>Submit Quote & Booking Request</span>
               </>
             )}

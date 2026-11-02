@@ -172,7 +172,7 @@ export default function ProjectsAdminClient({
         </div>
         <button
           onClick={() => openModal()}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-all shadow-md active:scale-95"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-md active:scale-95"
         >
           <Plus className="w-4 h-4" />
           <span>Add Project / Event</span>
@@ -196,7 +196,7 @@ export default function ProjectsAdminClient({
               <h3 className="text-sm font-bold text-white line-clamp-1">{proj.title}</h3>
               <div className="flex items-center gap-3 text-[11px] text-zinc-400 mt-1">
                 <span className="flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-sky-400" />
+                  <MapPin className="w-3 h-3 text-zinc-400" />
                   <span>{proj.location}</span>
                 </span>
                 {proj.eventDate && (
@@ -412,7 +412,7 @@ export default function ProjectsAdminClient({
                   <button
                     type="button"
                     onClick={addHighlight}
-                    className="px-3 py-2 rounded-xl bg-sky-500/20 text-sky-400 font-bold hover:bg-sky-500/30"
+                    className="px-3 py-2 rounded-xl bg-amber-500/20 text-amber-400 font-bold hover:bg-amber-500/30"
                   >
                     Add
                   </button>
@@ -447,7 +447,7 @@ export default function ProjectsAdminClient({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 disabled:opacity-50"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>Save Project</span>

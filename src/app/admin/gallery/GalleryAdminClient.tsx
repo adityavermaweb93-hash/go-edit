@@ -154,7 +154,7 @@ export default function GalleryAdminClient({
         </div>
         <button
           onClick={() => openModal()}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-all shadow-md active:scale-95"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-md active:scale-95"
         >
           <Plus className="w-4 h-4" />
           <span>Upload / Add Media</span>
@@ -170,7 +170,7 @@ export default function GalleryAdminClient({
             <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-zinc-950 border border-white/5">
               <Image src={item.imageUrl} alt={item.title} fill className="object-cover" />
               <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-sky-400 border border-white/10">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-amber-400 border border-white/10">
                   {item.category.replace("-", " ")}
                 </span>
                 {item.isFeatured && (
@@ -330,7 +330,7 @@ export default function GalleryAdminClient({
                     onChange={(e) =>
                       setEditingItem({ ...editingItem, isFeatured: e.target.checked })
                     }
-                    className="w-4 h-4 rounded border-zinc-700 bg-zinc-950 text-sky-400"
+                    className="w-4 h-4 rounded border-zinc-700 bg-zinc-950 text-amber-400 focus:ring-amber-400"
                   />
                   <label htmlFor="isFeatured" className="text-zinc-300 font-semibold">
                     Feature on Homepage
@@ -345,7 +345,7 @@ export default function GalleryAdminClient({
                     onChange={(e) =>
                       setEditingItem({ ...editingItem, isPublished: e.target.checked })
                     }
-                    className="w-4 h-4 rounded border-zinc-700 bg-zinc-950 text-sky-400"
+                    className="w-4 h-4 rounded border-zinc-700 bg-zinc-950 text-amber-400 focus:ring-amber-400"
                   />
                   <label htmlFor="isPublished" className="text-zinc-300 font-semibold">
                     Published
@@ -364,7 +364,7 @@ export default function GalleryAdminClient({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 disabled:opacity-50"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>Save Item</span>

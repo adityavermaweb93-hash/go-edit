@@ -26,7 +26,7 @@ export default function InstagramEmbed({
   const [embedError, setEmbedError] = useState(false);
 
   return (
-    <div className="group relative flex flex-col bg-zinc-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-sky-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-sky-500/5">
+    <div className="group relative flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-zinc-300 hover:shadow-xl transition-all duration-300">
       {/* Media Player / Thumbnail Area */}
       <div className="relative aspect-[9/14] sm:aspect-[9/13] w-full bg-zinc-950 overflow-hidden">
         {!loadEmbed ? (
@@ -39,16 +39,16 @@ export default function InstagramEmbed({
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
             {/* Dark gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
             {/* No Auto Play badge */}
-            <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[11px] text-zinc-300">
+            <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] text-zinc-200">
               <VolumeX className="w-3 h-3 text-amber-400" />
               <span>Click to Load Reel</span>
             </div>
 
             {duration && (
-              <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 text-[11px] font-mono text-zinc-300">
+              <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/20 text-[11px] font-mono text-zinc-200">
                 {duration}
               </span>
             )}
@@ -56,7 +56,7 @@ export default function InstagramEmbed({
             {/* Play Button Trigger */}
             <button
               onClick={() => setLoadEmbed(true)}
-              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-gradient-to-tr from-sky-500 to-sky-400 text-zinc-950 flex items-center justify-center shadow-xl shadow-sky-500/30 group-hover:scale-110 active:scale-95 transition-all duration-300"
+              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-zinc-950/90 text-amber-400 hover:text-amber-300 border border-amber-400/40 flex items-center justify-center shadow-xl group-hover:scale-110 active:scale-95 transition-all duration-300"
               aria-label={`Play Reel: ${title}`}
             >
               <Play className="w-7 h-7 fill-current translate-x-0.5" />
@@ -83,9 +83,9 @@ export default function InstagramEmbed({
                   href={postUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-zinc-900 hover:bg-zinc-800 transition-colors"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Instagram className="w-4 h-4 text-pink-400" />
                   <span>Watch Directly on Instagram</span>
                 </a>
               </div>
@@ -98,23 +98,23 @@ export default function InstagramEmbed({
       <div className="p-5 flex flex-col justify-between flex-1 gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-pink-500/15 text-pink-400 border border-pink-500/20">
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-pink-50 text-pink-700 border border-pink-200">
               Instagram Reel
             </span>
             <span className="text-xs text-zinc-500">Official Mix / Footage</span>
           </div>
-          <h3 className="text-base font-bold text-white group-hover:text-sky-400 transition-colors line-clamp-1">
+          <h3 className="text-base font-bold text-zinc-950 group-hover:text-amber-600 transition-colors line-clamp-1">
             {title}
           </h3>
-          <p className="text-xs text-zinc-400 mt-1 line-clamp-2 leading-relaxed">{description}</p>
+          <p className="text-xs text-zinc-600 mt-1 line-clamp-2 leading-relaxed">{description}</p>
         </div>
 
-        <div className="pt-3 border-t border-white/5 flex items-center justify-between">
+        <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
           <a
             href={postUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-300 hover:text-pink-200 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-700 hover:text-pink-800 transition-colors"
           >
             <Instagram className="w-3.5 h-3.5" />
             <span>Watch on Instagram</span>
@@ -124,7 +124,7 @@ export default function InstagramEmbed({
           {!loadEmbed && (
             <button
               onClick={() => setLoadEmbed(true)}
-              className="text-xs font-medium text-sky-400 hover:text-sky-300 transition-colors"
+              className="text-xs font-semibold text-zinc-900 hover:text-amber-600 transition-colors"
             >
               Load In-Page
             </button>

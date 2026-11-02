@@ -302,7 +302,7 @@ export default function EnquiriesClient({ initialEnquiries }: EnquiriesClientPro
                 </div>
                 <div>
                   <span className="text-[#8c8f94] block">Requested Service:</span>
-                  <strong className="text-sky-400 text-sm">{selectedEnquiry.serviceType}</strong>
+                  <strong className="text-amber-400 text-sm">{selectedEnquiry.serviceType}</strong>
                 </div>
                 <div>
                   <span className="text-[#8c8f94] block">Email:</span>

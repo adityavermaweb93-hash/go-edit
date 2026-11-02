@@ -31,7 +31,7 @@ export default async function AdminSettingsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <Settings className="w-4 h-4 text-sky-400" />
+            <Settings className="w-4 h-4 text-amber-400" />
             <span className="text-xs font-mono uppercase text-zinc-400">System Preferences</span>
           </div>
           <h1 className="text-2xl font-black text-white">Website Settings & SEO Configuration</h1>

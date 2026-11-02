@@ -68,7 +68,7 @@ export default function SettingsClient({
       country: "India",
       instagramUrl: "https://www.instagram.com/ud_sounds/",
       primaryColor: "#08090d",
-      accentColor: "#38bdf8",
+      accentColor: "#f59e0b",
     }
   );
 

@@ -261,7 +261,7 @@ export default function ServicesClient({
                     setEditingService({ ...editingService, slug: e.target.value })
                   }
                   placeholder="auto-generated-slug"
-                  className="px-2 py-0.5 bg-[#101520] border border-[#2c3338] rounded text-sky-400 text-[11px] focus:outline-none"
+                  className="px-2 py-0.5 bg-[#101520] border border-[#2c3338] rounded text-amber-400 text-[11px] focus:outline-none"
                 />
               </div>
 
@@ -315,7 +315,7 @@ export default function ServicesClient({
                       className="flex items-center justify-between gap-2 p-2 rounded bg-[#101520] border border-[#2c3338]"
                     >
                       <span className="text-xs text-zinc-200 flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                         {feat}
                       </span>
                       <button
