@@ -9,7 +9,6 @@ import {
   fallbackVideos,
 } from "@/lib/fallbackData";
 import EnquiryForm from "@/components/EnquiryForm";
-import HeroMediaFrame from "@/components/HeroMediaFrame";
 import {
   Calendar,
   Layers,
@@ -147,7 +146,54 @@ export default async function HomePage() {
 
           {/* Right Column: Hero Media Showcase (Stage + Console + Callout Badge) */}
           <div className="lg:col-span-5 relative mt-4 lg:mt-0">
-            <HeroMediaFrame />
+            <div className="relative mx-auto max-w-lg lg:max-w-none rounded-[24px] sm:rounded-[32px] border-2 border-sky-400/40 p-2 sm:p-2.5 bg-gradient-to-b from-sky-500/10 via-[#0a0f1d] to-[#060911] shadow-[0_0_40px_rgba(56,189,248,0.15)] backdrop-blur-xl">
+              <div className="relative flex flex-col gap-2 rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-950">
+                {/* Top Image: Live Concert FOH Production with Pyrotechnics */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-lg sm:rounded-t-xl bg-zinc-900">
+                  <Image
+                    src="/media/hero/foh-concert-pyro-engineer.jpg"
+                    alt="UD Sounds live concert FOH audio production and stage pyrotechnics"
+                    fill
+                    className="object-cover"
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 550px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+
+                  {/* Badges in the top left corner */}
+                  <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#38bdf8] text-zinc-950 text-[10px] sm:text-[11px] font-bold tracking-tight shadow-sm">
+                      FOH Production
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-zinc-300 text-[10px] sm:text-[11px] font-medium border border-white/10">
+                      Concert Stage
+                    </span>
+                  </div>
+                </div>
+
+                {/* Floating Callout Card overlapping the stage */}
+                <div className="absolute right-2 sm:right-4 top-[35%] sm:top-[38%] z-20 bg-[#090d18]/95 border border-white/15 rounded-lg sm:rounded-xl p-2.5 sm:p-3.5 backdrop-blur-md shadow-2xl border-l-4 border-l-amber-400 text-left max-w-[210px] sm:max-w-[280px]">
+                  <h4 className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white">
+                    Ready for your next event?
+                  </h4>
+                  <p className="text-[9px] sm:text-[11px] text-zinc-300 mt-0.5 leading-snug">
+                    Professional audio, from setup to showtime.
+                  </p>
+                </div>
+
+                {/* Bottom Image: Live Church Worship Band */}
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-b-lg sm:rounded-b-xl bg-zinc-900">
+                  <Image
+                    src="/media/events/church-worship-live-band.png"
+                    alt="UD Sounds church live worship and event sound production"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 550px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
