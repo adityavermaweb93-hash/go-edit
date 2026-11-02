@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Volume2, ShieldCheck, Instagram, ChevronRight } from "lucide-react";
+import { Menu, X, Instagram, Calendar } from "lucide-react";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -42,15 +42,15 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#090a0f]/90 backdrop-blur-md border-b border-white/10 shadow-2xl py-3"
-          : "bg-transparent py-3.5 sm:py-5"
+          ? "bg-[#060911]/95 backdrop-blur-md border-b border-white/10 shadow-2xl py-3"
+          : "bg-[#060911]/60 backdrop-blur-sm py-4"
       }`}
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           {/* Brand Logo & Name */}
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group shrink-0">
-            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-sky-400/40 bg-zinc-900 shadow-[0_0_15px_rgba(56,189,248,0.25)] group-hover:border-sky-400 transition-colors">
+          <Link href="/" className="flex items-center gap-3 group shrink-0">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-sky-400/40 bg-zinc-900 shadow-[0_0_15px_rgba(56,189,248,0.25)] group-hover:border-sky-400 transition-colors">
               <Image
                 src="/media/logo/ud-sounds-logo.jpg"
                 alt="UD Sounds Official Logo"
@@ -59,31 +59,31 @@ export default function Navbar() {
                 priority
               />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col text-left">
               <div className="flex items-center gap-1.5">
-                <span className="text-base sm:text-xl font-black tracking-wider text-white uppercase group-hover:text-sky-400 transition-colors">
+                <span className="text-base sm:text-lg font-black tracking-wider text-white uppercase group-hover:text-sky-400 transition-colors">
                   UD Sounds
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-amber-400" />
               </div>
-              <span className="text-[9px] sm:text-[10px] font-medium tracking-widest uppercase text-zinc-400">
-                Pro Audio • Nagaland
+              <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-400">
+                PRO AUDIO • NAGALAND
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden md:flex items-center gap-1 bg-zinc-900/60 border border-white/5 rounded-full px-4 py-1.5 backdrop-blur-md">
+          {/* Desktop Nav Items: Centered Oval Container */}
+          <nav className="hidden md:flex items-center gap-1 bg-[#0d1424]/80 border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-md shadow-inner">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium px-3.5 py-1.5 rounded-full transition-all duration-200 ${
+                  className={`text-sm px-4 py-1.5 rounded-full transition-all duration-200 ${
                     isActive
-                      ? "text-sky-400 bg-white/10 shadow-sm"
-                      : "text-zinc-300 hover:text-white hover:bg-white/5"
+                      ? "bg-sky-500/25 text-sky-300 font-semibold border border-sky-400/40 shadow-sm"
+                      : "text-zinc-300 hover:text-white font-medium hover:bg-white/5"
                   }`}
                 >
                   {link.name}
@@ -92,24 +92,38 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Right Actions */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Desktop Right Actions: Instagram + Get a Quote */}
+          <div className="hidden md:flex items-center gap-3 shrink-0">
             <a
               href="https://www.instagram.com/ud_sounds/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 transition-colors"
+              className="p-2 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400 hover:text-pink-300 hover:bg-pink-500/20 transition-all"
               title="Visit @ud_sounds on Instagram"
               aria-label="Instagram profile"
             >
-              <Instagram className="w-5 h-5 text-pink-400" />
+              <Instagram className="w-5 h-5" />
             </a>
 
             <Link
               href="/contact"
-              className="relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-zinc-950 bg-gradient-to-r from-sky-400 to-sky-300 hover:from-sky-300 hover:to-sky-200 shadow-[0_0_20px_rgba(56,189,248,0.3)] transition-all duration-200 active:scale-95"
+              className="relative inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-zinc-950 bg-[#38bdf8] hover:bg-sky-300 shadow-[0_0_20px_rgba(56,189,248,0.35)] transition-all duration-200 active:scale-95"
             >
-              <Volume2 className="w-4 h-4" />
+              {/* Waveform Equalizer Icon */}
+              <svg
+                className="w-4 h-4 text-zinc-950"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              >
+                <line x1="4" y1="9" x2="4" y2="15" />
+                <line x1="8" y1="6" x2="8" y2="18" />
+                <line x1="12" y1="3" x2="12" y2="21" />
+                <line x1="16" y1="6" x2="16" y2="18" />
+                <line x1="20" y1="9" x2="20" y2="15" />
+              </svg>
               <span>Get a Quote</span>
             </Link>
           </div>
@@ -118,9 +132,9 @@ export default function Navbar() {
           <div className="flex md:hidden items-center gap-2 shrink-0">
             <Link
               href="/contact"
-              className="px-2.5 py-1 rounded-full text-[11px] font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-colors"
+              className="px-3 py-1.5 rounded-full text-xs font-bold text-zinc-950 bg-[#38bdf8] hover:bg-sky-300 transition-colors"
             >
-              Quote
+              Get a Quote
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -135,7 +149,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {isOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[72px] bg-[#090a0f]/98 backdrop-blur-xl border-b border-white/10 shadow-2xl px-6 py-6 transition-all">
+        <div className="md:hidden fixed inset-x-0 top-[70px] bg-[#060911]/98 backdrop-blur-xl border-b border-white/10 shadow-2xl px-6 py-6 transition-all">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -143,24 +157,23 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                  className={`text-base font-medium px-4 py-3 rounded-xl transition-all ${
                     isActive
-                      ? "text-sky-400 bg-sky-500/10 border border-sky-500/20"
+                      ? "bg-sky-500/20 text-sky-400 font-semibold border border-sky-500/30"
                       : "text-zinc-300 hover:text-white hover:bg-white/5"
                   }`}
                 >
-                  <span>{link.name}</span>
-                  <ChevronRight className="w-4 h-4 opacity-50" />
+                  {link.name}
                 </Link>
               );
             })}
 
-            <div className="pt-4 mt-2 border-t border-white/10 flex flex-col gap-3">
+            <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
               <a
                 href="https://www.instagram.com/ud_sounds/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-pink-300 bg-pink-500/10 border border-pink-500/20 hover:bg-pink-500/20 transition-colors"
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-pink-400 bg-pink-500/10 border border-pink-500/20"
               >
                 <Instagram className="w-4 h-4" />
                 <span>Follow @ud_sounds on Instagram</span>
@@ -168,10 +181,10 @@ export default function Navbar() {
 
               <Link
                 href="/contact"
-                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 shadow-[0_0_15px_rgba(56,189,248,0.4)]"
+                className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-full text-sm font-bold text-zinc-950 bg-[#38bdf8] shadow-lg shadow-sky-500/25"
               >
-                <Volume2 className="w-4 h-4" />
-                <span>Request Booking / Quote</span>
+                <Calendar className="w-4 h-4" />
+                <span>Rent Your Sound Now</span>
               </Link>
             </div>
           </div>
