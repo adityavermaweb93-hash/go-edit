@@ -2,6 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { fallbackVideos } from "@/lib/fallbackData";
 import VideosAdminClient from "./VideosAdminClient";
 import { Film } from "lucide-react";
 
@@ -13,9 +14,17 @@ export default async function AdminVideosPage() {
     redirect("/admin/login");
   }
 
-  const videos = await prisma.video.findMany({
-    orderBy: { displayOrder: "asc" },
-  });
+  let videos: any = fallbackVideos;
+  try {
+    const dbVideos = await prisma.video.findMany({
+      orderBy: { displayOrder: "asc" },
+    });
+    if (dbVideos && dbVideos.length > 0) {
+      videos = dbVideos;
+    }
+  } catch (err) {
+    console.warn("[ADMIN VIDEOS DB FALLBACK]:", err);
+  }
 
   return (
     <div className="space-y-8">

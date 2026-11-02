@@ -2,6 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { fallbackServices } from "@/lib/fallbackData";
 import ServicesClient from "./ServicesClient";
 import { Sliders } from "lucide-react";
 
@@ -13,9 +14,17 @@ export default async function AdminServicesPage() {
     redirect("/admin/login");
   }
 
-  const services = await prisma.service.findMany({
-    orderBy: { displayOrder: "asc" },
-  });
+  let services: any = fallbackServices;
+  try {
+    const dbServices = await prisma.service.findMany({
+      orderBy: { displayOrder: "asc" },
+    });
+    if (dbServices && dbServices.length > 0) {
+      services = dbServices;
+    }
+  } catch (err) {
+    console.warn("[ADMIN SERVICES DB FALLBACK]:", err);
+  }
 
   return (
     <div className="space-y-8">

@@ -2,6 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { fallbackProjects } from "@/lib/fallbackData";
 import ProjectsAdminClient from "./ProjectsAdminClient";
 import { FolderGit2 } from "lucide-react";
 
@@ -13,9 +14,17 @@ export default async function AdminProjectsPage() {
     redirect("/admin/login");
   }
 
-  const projects = await prisma.project.findMany({
-    orderBy: { displayOrder: "asc" },
-  });
+  let projects: any = fallbackProjects;
+  try {
+    const dbProjects = await prisma.project.findMany({
+      orderBy: { displayOrder: "asc" },
+    });
+    if (dbProjects && dbProjects.length > 0) {
+      projects = dbProjects;
+    }
+  } catch (err) {
+    console.warn("[ADMIN PROJECTS DB FALLBACK]:", err);
+  }
 
   return (
     <div className="space-y-8">

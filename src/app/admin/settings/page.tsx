@@ -13,10 +13,18 @@ export default async function AdminSettingsPage() {
     redirect("/admin/login");
   }
 
-  const [settings, seo] = await Promise.all([
-    prisma.siteSetting.findUnique({ where: { id: "default" } }),
-    prisma.seoMetadata.findMany({ orderBy: { pageKey: "asc" } }),
-  ]);
+  let settings: any = null;
+  let seo: any = [];
+  try {
+    const [dbSettings, dbSeo] = await Promise.all([
+      prisma.siteSetting.findUnique({ where: { id: "default" } }),
+      prisma.seoMetadata.findMany({ orderBy: { pageKey: "asc" } }),
+    ]);
+    settings = dbSettings;
+    seo = dbSeo;
+  } catch (err) {
+    console.warn("[ADMIN SETTINGS DB FALLBACK]:", err);
+  }
 
   return (
     <div className="space-y-8">

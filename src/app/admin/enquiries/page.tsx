@@ -13,15 +13,20 @@ export default async function AdminEnquiriesPage() {
     redirect("/admin/login");
   }
 
-  const enquiries = await prisma.enquiry.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+  let enquiries: any[] = [];
+  try {
+    enquiries = await prisma.enquiry.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+  } catch (err) {
+    console.warn("[ADMIN ENQUIRIES DB FALLBACK]:", err);
+  }
 
   // Convert dates to ISO strings for client component
   const serialized = enquiries.map((e) => ({
     ...e,
-    createdAt: e.createdAt.toISOString(),
-    updatedAt: e.updatedAt.toISOString(),
+    createdAt: e.createdAt instanceof Date ? e.createdAt.toISOString() : String(e.createdAt || new Date()),
+    updatedAt: e.updatedAt instanceof Date ? e.updatedAt.toISOString() : String(e.updatedAt || new Date()),
   }));
 
   return (

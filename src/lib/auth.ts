@@ -42,7 +42,7 @@ export async function getAdminSession(): Promise<AdminPayload | null> {
 export async function setAdminSessionCookie(token: string) {
   const cookieStore = await cookies();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
-  const isHttps = siteUrl.startsWith("https://");
+  const isHttps = siteUrl.startsWith("https://") || process.env.NODE_ENV === "production" || process.env.VERCEL === "1";
 
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
