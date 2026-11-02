@@ -1,0 +1,144 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSetting {
+  id             String   @id @default("default")
+  businessName   String   @default("UD Sounds")
+  tagline        String   @default("Professional Sound System Rental, Audio Engineering & Church Audio Workshops")
+  aboutShort     String   @default("UD Sounds is a premier sound system rental, pro audio provider, and acoustic training specialist based in Nagaland, serving churches, live concerts, and institutions with crystal-clear audio reinforcement.")
+  aboutStory     String   @default("Founded on a passion for pristine acoustic fidelity and reliable stage production, UD Sounds delivers professional sound system rentals, custom equipment flight cases, and specialized sound system management workshops for churches and institutions across Dimapur, Medziphema, Kohima, and the Northeast region.")
+  email          String   @default("contact@udsounds.in")
+  phone          String   @default("+91 98620 00000")
+  whatsappNumber String   @default("+91 98620 00000")
+  address        String   @default("Dimapur")
+  city           String   @default("Dimapur")
+  state          String   @default("Nagaland")
+  country        String   @default("India")
+  instagramUrl   String   @default("https://www.instagram.com/ud_sounds/")
+  primaryColor   String   @default("#38bdf8")
+  accentColor    String   @default("#f59e0b")
+  updatedAt      DateTime @updatedAt
+}
+
+model Service {
+  id           String   @id @default(uuid())
+  title        String
+  slug         String   @unique
+  shortDesc    String
+  fullDesc     String
+  features     String   @default("[]") // JSON array of string features
+  imageUrl     String
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model GalleryItem {
+  id            String   @id @default(uuid())
+  title         String
+  category      String   // e.g. "live-events", "workshops", "equipment", "flight-cases"
+  caption       String
+  imageUrl      String
+  thumbUrl      String?
+  sourcePostUrl String?
+  displayOrder  Int      @default(0)
+  isFeatured    Boolean  @default(false)
+  isPublished   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Project {
+  id             String   @id @default(uuid())
+  title          String
+  slug           String   @unique
+  category       String   // e.g. "Concert", "Workshop", "Church Jubilee", "Community"
+  clientOrChurch String?
+  location       String
+  eventDate      String?
+  description    String
+  highlights     String   @default("[]") // JSON array
+  coverImage     String
+  galleryImages  String   @default("[]") // JSON array
+  displayOrder   Int      @default(0)
+  isPublished    Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Video {
+  id            String   @id @default(uuid())
+  title         String
+  platform      String   @default("INSTAGRAM_REEL") // "INSTAGRAM_REEL" | "YOUTUBE"
+  embedUrl      String
+  postUrl       String
+  thumbnailUrl  String
+  description   String
+  duration      String?
+  displayOrder  Int      @default(0)
+  isPublished   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Enquiry {
+  id              String   @id @default(uuid())
+  fullName        String
+  email           String
+  phone           String
+  serviceType     String
+  eventDate       String?
+  eventLocation   String?
+  estimatedBudget String?
+  message         String
+  status          String   @default("NEW") // "NEW" | "IN_REVIEW" | "CONTACTED" | "COMPLETED" | "ARCHIVED"
+  adminNotes      String?
+  ipAddress       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Testimonial {
+  id           String   @id @default(uuid())
+  clientName   String
+  organization String?
+  role         String?
+  content      String
+  rating       Int      @default(5)
+  avatarUrl    String?
+  isVerified   Boolean  @default(false)
+  isPublished  Boolean  @default(true)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SeoMetadata {
+  id              String   @id @default(uuid())
+  pageKey         String   @unique // "home", "about", "services", "gallery", "videos", "contact"
+  metaTitle       String
+  metaDescription String
+  canonicalUrl    String?
+  ogImage         String?
+  keywords        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
