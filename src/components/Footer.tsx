@@ -91,13 +91,13 @@ export default function Footer() {
             <h4 className="text-xs font-bold tracking-widest uppercase text-white">Explore</h4>
             <ul className="flex flex-col gap-2 text-sm">
               <li>
-                <Link href="/about" className="hover:text-sky-400 transition-colors">
-                  About UD Sounds
+                <Link href="/services" className="hover:text-sky-400 transition-colors">
+                  Audio Services & Equipment
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-sky-400 transition-colors">
-                  Event Gallery
+                <Link href="/about" className="hover:text-sky-400 transition-colors">
+                  About UD Sounds
                 </Link>
               </li>
               <li>

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
+import { fallbackSettings } from "@/lib/fallbackData";
 import {
   Volume2,
   GraduationCap,
@@ -19,9 +20,15 @@ import {
 export const revalidate = 0;
 
 export default async function AboutPage() {
-  const settings = await prisma.siteSetting.findUnique({
-    where: { id: "default" },
-  });
+  let settings: any = fallbackSettings;
+  try {
+    const dbSettings = await prisma.siteSetting.findUnique({
+      where: { id: "default" },
+    });
+    if (dbSettings) settings = dbSettings;
+  } catch (e) {
+    // Fallback to verified seed settings
+  }
 
   return (
     <div className="pt-28 pb-20 bg-[#08090d]">

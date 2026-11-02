@@ -1,5 +1,6 @@
 import React from "react";
 import { prisma } from "@/lib/prisma";
+import { fallbackSettings } from "@/lib/fallbackData";
 import EnquiryForm from "@/components/EnquiryForm";
 import {
   MessageSquare,
@@ -22,9 +23,17 @@ export default async function ContactPage({
 }) {
   const { service } = await searchParams;
 
-  const settings = await prisma.siteSetting.findUnique({
-    where: { id: "default" },
-  });
+  let settings: any = fallbackSettings;
+  try {
+    const dbSettings = await prisma.siteSetting.findUnique({
+      where: { id: "default" },
+    });
+    if (dbSettings) {
+      settings = dbSettings;
+    }
+  } catch (e) {
+    // Graceful fallback to verified fallbackSettings
+  }
 
   return (
     <div className="pt-28 pb-24 bg-[#08090d]">

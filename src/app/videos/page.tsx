@@ -1,15 +1,24 @@
 import React from "react";
 import { prisma } from "@/lib/prisma";
+import { fallbackVideos } from "@/lib/fallbackData";
 import InstagramEmbed from "@/components/InstagramEmbed";
 import { Film, Instagram, VolumeX, ShieldCheck } from "lucide-react";
 
 export const revalidate = 0;
 
 export default async function VideosPage() {
-  const videos = await prisma.video.findMany({
-    where: { isPublished: true },
-    orderBy: { displayOrder: "asc" },
-  });
+  let videos: any = fallbackVideos;
+  try {
+    const dbVideos = await prisma.video.findMany({
+      where: { isPublished: true },
+      orderBy: { displayOrder: "asc" },
+    });
+    if (dbVideos && dbVideos.length > 0) {
+      videos = dbVideos;
+    }
+  } catch (e) {
+    // Graceful fallback to verified fallbackVideos
+  }
 
   return (
     <div className="pt-28 pb-20 bg-[#08090d]">
@@ -36,7 +45,7 @@ export default async function VideosPage() {
 
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {videos.map((vid) => (
+          {videos.map((vid: any) => (
             <InstagramEmbed
               key={vid.id}
               id={vid.id}

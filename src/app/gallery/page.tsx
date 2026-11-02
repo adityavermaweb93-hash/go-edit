@@ -1,15 +1,24 @@
 import React from "react";
 import { prisma } from "@/lib/prisma";
+import { fallbackGallery } from "@/lib/fallbackData";
 import GalleryClient from "./GalleryClient";
 import { Camera, Instagram, Info } from "lucide-react";
 
 export const revalidate = 0;
 
 export default async function GalleryPage() {
-  const items = await prisma.galleryItem.findMany({
-    where: { isPublished: true },
-    orderBy: { displayOrder: "asc" },
-  });
+  let items: any = fallbackGallery;
+  try {
+    const dbItems = await prisma.galleryItem.findMany({
+      where: { isPublished: true },
+      orderBy: { displayOrder: "asc" },
+    });
+    if (dbItems && dbItems.length > 0) {
+      items = dbItems;
+    }
+  } catch (e) {
+    // Graceful fallback to verified fallbackGallery
+  }
 
   return (
     <div className="pt-28 pb-20 bg-[#08090d]">

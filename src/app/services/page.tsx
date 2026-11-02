@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
+import { fallbackServices } from "@/lib/fallbackData";
 import {
   Volume2,
   CheckCircle2,
@@ -17,10 +18,18 @@ import {
 export const revalidate = 0;
 
 export default async function ServicesPage() {
-  const services = await prisma.service.findMany({
-    where: { isPublished: true },
-    orderBy: { displayOrder: "asc" },
-  });
+  let services: any = fallbackServices;
+  try {
+    const dbServices = await prisma.service.findMany({
+      where: { isPublished: true },
+      orderBy: { displayOrder: "asc" },
+    });
+    if (dbServices && dbServices.length > 0) {
+      services = dbServices;
+    }
+  } catch (e) {
+    // Graceful fallback to verified fallbackServices
+  }
 
   return (
     <div className="pt-28 pb-20 bg-[#08090d]">
@@ -41,7 +50,7 @@ export default async function ServicesPage() {
 
       {/* Services List */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20 mb-28">
-        {services.map((service, index) => {
+        {services.map((service: any, index: number) => {
           let features: string[] = [];
           try {
             features = JSON.parse(service.features);
