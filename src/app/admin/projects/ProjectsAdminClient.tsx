@@ -165,14 +165,14 @@ export default function ProjectsAdminClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold text-white">Documented Projects ({projects.length})</h2>
           <p className="text-xs text-zinc-400">Town Baptist Jubilee, Medziphema Workshops, and live concerts</p>
         </div>
         <button
           onClick={() => openModal()}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-all shadow-md active:scale-95"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-all shadow-md active:scale-95"
         >
           <Plus className="w-4 h-4" />
           <span>Add Project / Event</span>
@@ -246,7 +246,7 @@ export default function ProjectsAdminClient({
             </h2>
 
             <form onSubmit={handleSave} className="space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-zinc-300 font-semibold mb-1 uppercase tracking-wider">
                     Project Title *
@@ -287,7 +287,7 @@ export default function ProjectsAdminClient({
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-zinc-300 font-semibold mb-1 uppercase tracking-wider">
                     Category *

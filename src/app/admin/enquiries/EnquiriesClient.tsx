@@ -123,15 +123,15 @@ export default function EnquiriesClient({ initialEnquiries }: EnquiriesClientPro
         </div>
 
         {/* Search */}
-        <div className="flex items-center gap-2">
-          <div className="relative">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-auto">
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Enquiries..."
-              className="pl-8 pr-3 py-1 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none w-48 sm:w-60"
+              className="pl-8 pr-3 py-1.5 sm:py-1 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none w-full sm:w-60"
             />
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function EnquiriesClient({ initialEnquiries }: EnquiriesClientPro
       {/* ============================================================== */}
       {/* 2. STATUS TABS (WORDPRESS EDIT-COMMENTS STYLE)                  */}
       {/* ============================================================== */}
-      <div className="flex items-center gap-2 text-xs border-b border-[#2c3338] pb-2 text-[#8c8f94]">
+      <div className="flex flex-wrap items-center gap-2 text-xs border-b border-[#2c3338] pb-2 text-[#8c8f94]">
         <button
           onClick={() => setFilter("ALL")}
           className={`hover:text-[#72aee6] ${filter === "ALL" ? "text-white font-bold" : ""}`}
@@ -173,8 +173,8 @@ export default function EnquiriesClient({ initialEnquiries }: EnquiriesClientPro
       {/* ============================================================== */}
       {/* 3. WORDPRESS TABLE LIST VIEW                                   */}
       {/* ============================================================== */}
-      <div className="bg-[#1d2327] border border-[#2c3338] rounded shadow-sm overflow-hidden">
-        <table className="w-full text-left text-xs border-collapse">
+      <div className="bg-[#1d2327] border border-[#2c3338] rounded shadow-sm overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-xs border-collapse">
           <thead>
             <tr className="border-b border-[#2c3338] bg-[#161a1d] text-[#c3c4c7] font-bold">
               <th className="py-2.5 px-3 w-8">
@@ -294,8 +294,8 @@ export default function EnquiriesClient({ initialEnquiries }: EnquiriesClientPro
             </div>
 
             {/* Modal Content */}
-            <form onSubmit={handleUpdate} className="p-6 space-y-4 overflow-y-auto">
-              <div className="grid grid-cols-2 gap-4 p-4 rounded bg-[#101520] border border-[#2c3338] text-xs">
+            <form onSubmit={handleUpdate} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-3.5 sm:p-4 rounded bg-[#101520] border border-[#2c3338] text-xs">
                 <div>
                   <span className="text-[#8c8f94] block">Client Name:</span>
                   <strong className="text-white text-sm">{selectedEnquiry.fullName}</strong>

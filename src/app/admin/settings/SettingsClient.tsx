@@ -165,15 +165,15 @@ export default function SettingsClient({
       {/* ============================================================== */}
       <form onSubmit={handleSaveSettings} className="space-y-6">
         {activeTab === "general" && (
-          <div className="bg-[#1d2327] border border-[#2c3338] rounded p-6 shadow-sm space-y-6">
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded p-4 sm:p-6 shadow-sm space-y-6">
             <table className="w-full text-left text-xs border-collapse">
               <tbody className="divide-y divide-[#2c3338]">
                 {/* Site Title */}
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white w-48 sm:w-60">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     Site Title
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <input
                       type="text"
                       required
@@ -190,11 +190,11 @@ export default function SettingsClient({
                 </tr>
 
                 {/* Tagline */}
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     Tagline
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <input
                       type="text"
                       required
@@ -209,11 +209,11 @@ export default function SettingsClient({
                 </tr>
 
                 {/* Homepage Summary */}
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     Homepage Summary
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <textarea
                       rows={3}
                       value={settings.aboutShort}
@@ -229,11 +229,11 @@ export default function SettingsClient({
                 </tr>
 
                 {/* Full Brand Story */}
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     Company Story
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <textarea
                       rows={5}
                       value={settings.aboutStory}
@@ -253,15 +253,15 @@ export default function SettingsClient({
         )}
 
         {activeTab === "contact" && (
-          <div className="bg-[#1d2327] border border-[#2c3338] rounded p-6 shadow-sm space-y-6">
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded p-4 sm:p-6 shadow-sm space-y-6">
             <table className="w-full text-left text-xs border-collapse">
               <tbody className="divide-y divide-[#2c3338]">
                 {/* Admin Email */}
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white w-48 sm:w-60">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     Administration Email
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <input
                       type="email"
                       required
@@ -276,11 +276,11 @@ export default function SettingsClient({
                 </tr>
 
                 {/* Phone & WhatsApp */}
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     WhatsApp Booking Number
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <input
                       type="text"
                       value={settings.whatsappNumber}
@@ -297,11 +297,11 @@ export default function SettingsClient({
                 </tr>
 
                 {/* Instagram URL */}
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     Instagram Profile URL
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <input
                       type="url"
                       required
@@ -318,11 +318,11 @@ export default function SettingsClient({
                 </tr>
 
                 {/* City & State */}
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     Operating Region
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <div className="flex gap-3 max-w-md">
                       <input
                         type="text"
@@ -347,7 +347,7 @@ export default function SettingsClient({
         )}
 
         {activeTab === "seo" && (
-          <div className="bg-[#1d2327] border border-[#2c3338] rounded p-6 shadow-sm space-y-6">
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded p-4 sm:p-6 shadow-sm space-y-6">
             <h3 className="font-bold text-white text-sm">Search Engine Optimization (Yoast/RankMath style)</h3>
             <p className="text-[11px] text-[#8c8f94]">
               Configure meta titles and descriptions for search results (Google, Bing, DuckDuckGo).
@@ -355,11 +355,11 @@ export default function SettingsClient({
 
             <table className="w-full text-left text-xs border-collapse">
               <tbody className="divide-y divide-[#2c3338]">
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white w-48 sm:w-60">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     SEO Meta Title
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <input
                       type="text"
                       defaultValue="UD Sounds | Professional Sound System Rental & Church Audio Workshops"
@@ -368,11 +368,11 @@ export default function SettingsClient({
                   </td>
                 </tr>
 
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     Meta Description
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <textarea
                       rows={3}
                       defaultValue="Official website for UD Sounds. Premier live sound rentals, custom flight cases, live audio engineering, and 2-Day Church Sound System Management Workshops across Nagaland."
@@ -381,11 +381,11 @@ export default function SettingsClient({
                   </td>
                 </tr>
 
-                <tr>
-                  <th className="py-4 pr-6 align-top font-bold text-white">
+                <tr className="block sm:table-row">
+                  <th className="block sm:table-cell py-2 sm:py-4 pr-0 sm:pr-6 align-top font-bold text-white w-full sm:w-60">
                     Target Keywords
                   </th>
-                  <td className="py-4">
+                  <td className="block sm:table-cell py-2 sm:py-4">
                     <input
                       type="text"
                       defaultValue="UD Sounds, sound system rental Nagaland, church sound workshop, Dimapur live audio, Yamaha TF3"

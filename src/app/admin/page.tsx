@@ -94,16 +94,16 @@ export default async function AdminDashboardPage() {
       {/* ============================================================== */}
       {/* 2. CLASSIC WORDPRESS "WELCOME PANEL"                           */}
       {/* ============================================================== */}
-      <div className="bg-[#1d2327] border border-[#2c3338] rounded p-6 shadow-sm relative overflow-hidden">
+      <div className="bg-[#1d2327] border border-[#2c3338] rounded p-4 sm:p-6 shadow-sm relative overflow-hidden">
         <div className="max-w-4xl">
-          <h2 className="text-xl font-bold text-white mb-1">
+          <h2 className="text-lg sm:text-xl font-bold text-white mb-1">
             Welcome to UD Sounds Control Center!
           </h2>
-          <p className="text-sm text-[#8c8f94] mb-6">
+          <p className="text-xs sm:text-sm text-[#8c8f94] mb-5 sm:mb-6 leading-relaxed">
             We’ve assembled some links to get you started managing live services, workshop registrations, and client inquiries:
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#a7aaad]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-xs text-[#a7aaad]">
             {/* Column 1: Get Started */}
             <div>
               <h3 className="font-bold text-white text-sm mb-3">Get Started</h3>
@@ -210,37 +210,37 @@ export default async function AdminDashboardPage() {
               </h3>
             </div>
             <div className="p-4 text-xs">
-              <div className="grid grid-cols-2 gap-4 pb-4 border-b border-[#2c3338]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pb-4 border-b border-[#2c3338]">
                 <div className="flex items-center gap-2 text-[#c3c4c7]">
-                  <Sliders className="w-4 h-4 text-[#72aee6]" />
+                  <Sliders className="w-4 h-4 text-[#72aee6] shrink-0" />
                   <Link href="/admin/services" className="hover:text-[#72aee6] hover:underline">
                     <strong>{servicesCount}</strong> Audio Services
                   </Link>
                 </div>
 
                 <div className="flex items-center gap-2 text-[#c3c4c7]">
-                  <FolderGit2 className="w-4 h-4 text-amber-400" />
+                  <FolderGit2 className="w-4 h-4 text-amber-400 shrink-0" />
                   <Link href="/admin/projects" className="hover:text-[#72aee6] hover:underline">
                     <strong>{projectsCount}</strong> Case Studies
                   </Link>
                 </div>
 
                 <div className="flex items-center gap-2 text-[#c3c4c7]">
-                  <Film className="w-4 h-4 text-pink-400" />
+                  <Film className="w-4 h-4 text-pink-400 shrink-0" />
                   <Link href="/admin/videos" className="hover:text-[#72aee6] hover:underline">
                     <strong>{videosCount}</strong> Video Reels
                   </Link>
                 </div>
 
                 <div className="flex items-center gap-2 text-[#c3c4c7]">
-                  <Inbox className="w-4 h-4 text-emerald-400" />
+                  <Inbox className="w-4 h-4 text-emerald-400 shrink-0" />
                   <Link href="/admin/enquiries" className="hover:text-[#72aee6] hover:underline">
                     <strong>{totalEnquiries}</strong> Enquiries ({newEnquiriesCount} New)
                   </Link>
                 </div>
               </div>
 
-              <div className="pt-3 text-[11px] text-[#8c8f94] flex items-center justify-between">
+              <div className="pt-3 text-[11px] text-[#8c8f94] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-0">
                 <span>UD Sounds v2.4 running on Next.js 15 & Prisma ORM.</span>
                 <span className="text-emerald-400 font-semibold flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" /> Production Live

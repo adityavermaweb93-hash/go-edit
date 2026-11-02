@@ -40,12 +40,12 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-zinc-900/80 border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+    <div className="min-h-[85vh] flex items-center justify-center px-4 py-8">
+      <div className="max-w-md w-full bg-zinc-900/80 border border-white/10 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl relative overflow-hidden">
         {/* Subtle background glow */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/10 blur-3xl pointer-events-none" />
 
-        <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
+        <div className="flex items-center justify-between mb-6 sm:mb-8 pb-4 border-b border-white/10">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
@@ -60,8 +60,8 @@ export default function AdminLoginPage() {
         </div>
 
         {/* Brand Header */}
-        <div className="text-center flex flex-col items-center mb-8">
-          <div className="relative w-14 h-14 rounded-full overflow-hidden border border-sky-400/50 bg-zinc-950 mb-3 shadow-lg">
+        <div className="text-center flex flex-col items-center mb-6 sm:mb-8">
+          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-sky-400/50 bg-zinc-950 mb-3 shadow-lg">
             <Image
               src="/media/logo/ud-sounds-logo.jpg"
               alt="UD Sounds"
@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
               className="object-cover"
             />
           </div>
-          <h1 className="text-2xl font-black text-white tracking-wide uppercase">Admin Portal</h1>
+          <h1 className="text-xl sm:text-2xl font-black text-white tracking-wide uppercase">Admin Portal</h1>
           <p className="text-xs text-zinc-400 mt-1">
             Authenticate to manage bookings, services, media, and site content.
           </p>

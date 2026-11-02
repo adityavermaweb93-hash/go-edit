@@ -49,8 +49,8 @@ export default function Navbar() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           {/* Brand Logo & Name */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-sky-400/40 bg-zinc-900 shadow-[0_0_15px_rgba(56,189,248,0.25)] group-hover:border-sky-400 transition-colors">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-sky-400/40 bg-zinc-900 shadow-[0_0_15px_rgba(56,189,248,0.25)] group-hover:border-sky-400 transition-colors shrink-0">
               <Image
                 src="/media/logo/ud-sounds-logo.jpg"
                 alt="UD Sounds Official Logo"
@@ -61,12 +61,12 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col text-left">
               <div className="flex items-center gap-1.5">
-                <span className="text-base sm:text-lg font-black tracking-wider text-white uppercase group-hover:text-sky-400 transition-colors">
+                <span className="text-sm sm:text-lg font-black tracking-wider text-white uppercase group-hover:text-sky-400 transition-colors">
                   UD Sounds
                 </span>
-                <span className="w-2 h-2 rounded-full bg-amber-400" />
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 shrink-0" />
               </div>
-              <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-400">
+              <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-zinc-400">
                 PRO AUDIO • NAGALAND
               </span>
             </div>
@@ -147,48 +147,59 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile Backdrop & Dropdown */}
       {isOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[70px] bg-[#060911]/98 backdrop-blur-xl border-b border-white/10 shadow-2xl px-6 py-6 transition-all">
-          <div className="flex flex-col gap-3">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-base font-medium px-4 py-3 rounded-xl transition-all ${
-                    isActive
-                      ? "bg-sky-500/20 text-sky-400 font-semibold border border-sky-500/30"
-                      : "text-zinc-300 hover:text-white hover:bg-white/5"
-                  }`}
+        <>
+          <div
+            className="md:hidden fixed inset-0 top-[60px] sm:top-[70px] bg-black/70 backdrop-blur-sm z-40 transition-opacity"
+            onClick={() => setIsOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="md:hidden fixed inset-x-0 top-[60px] sm:top-[70px] bg-[#060911]/98 backdrop-blur-2xl border-b border-white/10 shadow-2xl px-5 sm:px-6 py-6 transition-all z-50 max-h-[calc(100vh-70px)] overflow-y-auto">
+            <div className="flex flex-col gap-2">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className={`text-base font-medium px-4 py-3 rounded-xl transition-all flex items-center justify-between ${
+                      isActive
+                        ? "bg-sky-500/20 text-sky-400 font-semibold border border-sky-500/30"
+                        : "text-zinc-300 hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />}
+                  </Link>
+                );
+              })}
+
+              <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
+                <a
+                  href="https://www.instagram.com/ud_sounds/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-pink-400 bg-pink-500/10 border border-pink-500/20 active:scale-[0.98] transition-transform"
                 >
-                  {link.name}
+                  <Instagram className="w-4 h-4" />
+                  <span>Follow @ud_sounds on Instagram</span>
+                </a>
+
+                <Link
+                  href="/contact"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-full text-sm font-bold text-zinc-950 bg-[#38bdf8] shadow-lg shadow-sky-500/25 active:scale-[0.98] transition-transform"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>Rent Your Sound Now</span>
                 </Link>
-              );
-            })}
-
-            <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-              <a
-                href="https://www.instagram.com/ud_sounds/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-pink-400 bg-pink-500/10 border border-pink-500/20"
-              >
-                <Instagram className="w-4 h-4" />
-                <span>Follow @ud_sounds on Instagram</span>
-              </a>
-
-              <Link
-                href="/contact"
-                className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-full text-sm font-bold text-zinc-950 bg-[#38bdf8] shadow-lg shadow-sky-500/25"
-              >
-                <Calendar className="w-4 h-4" />
-                <span>Rent Your Sound Now</span>
-              </Link>
+              </div>
             </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

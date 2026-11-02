@@ -199,15 +199,15 @@ export default function ServicesClient({
 
         {/* WordPress Search Box */}
         {!editingService && (
-          <div className="flex items-center gap-2">
-            <div className="relative">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="relative w-full sm:w-auto">
               <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search Services..."
-                className="pl-8 pr-3 py-1 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none w-48 sm:w-60"
+                className="pl-8 pr-3 py-1.5 sm:py-1 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none w-full sm:w-60"
               />
             </div>
           </div>
@@ -514,8 +514,8 @@ export default function ServicesClient({
           </div>
 
           {/* WordPress Table Container */}
-          <div className="bg-[#1d2327] border border-[#2c3338] rounded shadow-sm overflow-hidden">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded shadow-sm overflow-x-auto">
+            <table className="w-full min-w-[620px] text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-[#2c3338] bg-[#161a1d] text-[#c3c4c7] font-bold">
                   <th className="py-2.5 px-3 w-8">

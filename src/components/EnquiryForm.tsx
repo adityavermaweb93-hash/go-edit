@@ -99,12 +99,12 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
   };
 
   return (
-    <div className="relative bg-zinc-900/70 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
+    <div className="relative bg-zinc-900/70 border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl backdrop-blur-xl">
       {/* Visual audio rack top accents */}
-      <div className="flex items-center justify-between pb-6 mb-6 border-b border-white/10">
+      <div className="flex items-center justify-between pb-4 sm:pb-6 mb-4 sm:mb-6 border-b border-white/10">
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
+          <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-400">
             Official Booking / Quote Channel
           </span>
         </div>
@@ -129,7 +129,7 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
           {error && (
             <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
@@ -151,7 +151,7 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {/* Full Name */}
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
@@ -189,7 +189,7 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {/* Email Address */}
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">

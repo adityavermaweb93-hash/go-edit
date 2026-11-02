@@ -153,16 +153,16 @@ export default function WordPressAdminShell({
       {/* ============================================================== */}
       {/* 1. CLASSIC WORDPRESS 32PX ADMIN BAR (TOP BAR)                  */}
       {/* ============================================================== */}
-      <header className="fixed top-0 left-0 right-0 h-8 bg-[#1d2327] text-[#c3c4c7] z-50 text-[13px] flex items-center justify-between px-3 border-b border-[#2c3338] select-none">
+      <header className="fixed top-0 left-0 right-0 h-9 sm:h-8 bg-[#1d2327] text-[#c3c4c7] z-50 text-[13px] flex items-center justify-between px-2.5 sm:px-3 border-b border-[#2c3338] select-none">
         {/* Left Side */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-[#c3c4c7] hover:text-white"
+            className="md:hidden p-1 text-[#c3c4c7] hover:text-white"
             aria-label="Toggle WP menu"
           >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileMenuOpen ? <X className="w-4 h-4 text-white" /> : <Menu className="w-4 h-4" />}
           </button>
 
           {/* WordPress / Brand Logo Icon */}
@@ -170,7 +170,7 @@ export default function WordPressAdminShell({
             <div className="w-4 h-4 rounded-full bg-[#2271b1] flex items-center justify-center text-white text-[10px] font-black">
               W
             </div>
-            <span className="hidden sm:inline font-bold text-white group-hover:text-[#72aee6] transition-colors">
+            <span className="hidden xs:inline font-bold text-white group-hover:text-[#72aee6] transition-colors">
               UD Sounds
             </span>
           </div>
@@ -231,9 +231,9 @@ export default function WordPressAdminShell({
         </div>
 
         {/* Right Side: Howdy, User */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-[#c3c4c7]">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <span className="hidden sm:inline text-xs text-[#c3c4c7]">
               Howdy, <strong className="text-white">{user.name || user.username}</strong>
             </span>
             <div className="w-5 h-5 rounded-full bg-[#3c434a] border border-[#50575e] overflow-hidden relative">
@@ -257,13 +257,22 @@ export default function WordPressAdminShell({
         </div>
       </header>
 
+      {/* Mobile Drawer Overlay Backdrop */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 bg-black/70 backdrop-blur-xs z-30 md:hidden"
+          aria-hidden="true"
+        />
+      )}
+
       {/* ============================================================== */}
       {/* 2. CLASSIC WORDPRESS LEFT SIDEBAR (190px / COLLAPSIBLE)        */}
       {/* ============================================================== */}
       <aside
-        className={`fixed top-8 bottom-0 left-0 bg-[#1d2327] border-r border-[#2c3338] z-40 transition-all duration-200 flex flex-col justify-between overflow-y-auto ${
-          collapsed ? "w-12" : "w-[190px]"
-        } ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
+        className={`fixed top-9 sm:top-8 bottom-0 left-0 bg-[#1d2327] border-r border-[#2c3338] z-40 transition-all duration-200 flex flex-col justify-between overflow-y-auto ${
+          collapsed ? "w-12" : "w-[240px] md:w-[190px]"
+        } ${mobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0"}`}
       >
         <div className="py-2">
           {/* Mobile Profile Banner */}
@@ -360,26 +369,26 @@ export default function WordPressAdminShell({
       {/* 3. MAIN WORDPRESS CONTENT AREA                                 */}
       {/* ============================================================== */}
       <div
-        className={`pt-8 min-h-screen transition-all duration-200 ${
+        className={`pt-9 sm:pt-8 min-h-screen transition-all duration-200 ${
           collapsed ? "md:pl-12" : "md:pl-[190px]"
         }`}
       >
         {/* Screen Options & Help Toggles Bar (Classic WP Top Right Tabs) */}
-        <div className="bg-[#181d28] border-b border-[#252c3b] px-4 sm:px-6 py-2 flex items-center justify-between text-xs text-[#8c8f94]">
+        <div className="bg-[#181d28] border-b border-[#252c3b] px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8c8f94]">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] text-sky-400">UD Sounds v2.4 (Next.js & Prisma Engine)</span>
+            <span className="font-mono text-[10px] sm:text-[11px] text-sky-400">UD Sounds v2.4 (Next.js & Prisma Engine)</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShowScreenOptions(!showScreenOptions)}
-              className="flex items-center gap-1 px-2 py-0.5 rounded border border-[#2c3338] bg-[#1d2327] hover:bg-[#2c3338] text-[#c3c4c7] transition-colors"
+              className="flex items-center gap-1 px-2 py-0.5 rounded border border-[#2c3338] bg-[#1d2327] hover:bg-[#2c3338] text-[#c3c4c7] transition-colors text-[11px]"
             >
               <span>Screen Options</span>
             </button>
             <button
               onClick={() => setShowHelp(!showHelp)}
-              className="flex items-center gap-1 px-2 py-0.5 rounded border border-[#2c3338] bg-[#1d2327] hover:bg-[#2c3338] text-[#c3c4c7] transition-colors"
+              className="flex items-center gap-1 px-2 py-0.5 rounded border border-[#2c3338] bg-[#1d2327] hover:bg-[#2c3338] text-[#c3c4c7] transition-colors text-[11px]"
             >
               <HelpCircle className="w-3 h-3" />
               <span>Help</span>
@@ -389,9 +398,9 @@ export default function WordPressAdminShell({
 
         {/* Screen Options Collapsible Panel */}
         {showScreenOptions && (
-          <div className="bg-[#161c28] border-b border-[#293245] px-6 py-4 text-xs text-zinc-300 transition-all">
+          <div className="bg-[#161c28] border-b border-[#293245] px-4 sm:px-6 py-4 text-xs text-zinc-300 transition-all">
             <h4 className="font-bold text-white mb-2">Screen Elements:</h4>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <label className="flex items-center gap-1.5 cursor-pointer">
                 <input type="checkbox" defaultChecked className="accent-[#2271b1]" />
                 <span>Welcome Panel</span>
@@ -418,12 +427,12 @@ export default function WordPressAdminShell({
 
         {/* Help Collapsible Panel */}
         {showHelp && (
-          <div className="bg-[#161c28] border-b border-[#293245] px-6 py-4 text-xs text-zinc-300 transition-all">
+          <div className="bg-[#161c28] border-b border-[#293245] px-4 sm:px-6 py-4 text-xs text-zinc-300 transition-all">
             <h4 className="font-bold text-white mb-1">UD Sounds Control Panel Documentation</h4>
-            <p className="text-zinc-400 mb-2">
+            <p className="text-zinc-400 mb-2 leading-relaxed">
               Manage client inquiries, update services, configure custom flight cases, and manage workshop schedules. Changes update immediately across the live website.
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href="https://www.instagram.com/ud_sounds/"
                 target="_blank"
@@ -433,7 +442,7 @@ export default function WordPressAdminShell({
                 Official Instagram @ud_sounds &rarr;
               </a>
               <a
-                href="https://udsounds.vercel.app"
+                href="https://ud-sounds.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#72aee6] hover:underline"
@@ -445,7 +454,7 @@ export default function WordPressAdminShell({
         )}
 
         {/* The Body Page Content */}
-        <main className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">{children}</main>
+        <main className="p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto">{children}</main>
       </div>
     </div>
   );
