@@ -41,9 +41,9 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#060911]/95 backdrop-blur-md border-b border-white/10 shadow-2xl py-3"
-          : "bg-[#060911]/60 backdrop-blur-sm py-4"
+        scrolled || isOpen
+          ? "bg-[#060911] border-b border-white/10 shadow-2xl py-3"
+          : "bg-[#060911]/90 backdrop-blur-sm py-3.5 sm:py-4"
       }`}
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -147,15 +147,15 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Backdrop & Dropdown */}
+      {/* Mobile Backdrop & Solid White Dropdown Menu */}
       {isOpen && (
         <>
           <div
-            className="md:hidden fixed inset-0 top-[60px] sm:top-[70px] bg-black/70 backdrop-blur-sm z-40 transition-opacity"
+            className="md:hidden fixed inset-0 top-[60px] sm:top-[70px] bg-black/60 backdrop-blur-xs z-40 transition-opacity"
             onClick={() => setIsOpen(false)}
             aria-hidden="true"
           />
-          <div className="md:hidden fixed inset-x-0 top-[60px] sm:top-[70px] bg-[#060911]/98 backdrop-blur-2xl border-b border-white/10 shadow-2xl px-5 sm:px-6 py-6 transition-all z-50 max-h-[calc(100vh-70px)] overflow-y-auto">
+          <div className="md:hidden fixed inset-x-0 top-[60px] sm:top-[70px] bg-white text-zinc-900 border-b border-zinc-200 shadow-2xl px-5 sm:px-6 py-6 transition-all z-50 max-h-[calc(100vh-70px)] overflow-y-auto rounded-b-3xl">
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
@@ -164,34 +164,38 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className={`text-base font-medium px-4 py-3 rounded-xl transition-all flex items-center justify-between ${
+                    className={`text-base font-semibold px-4 py-3.5 rounded-xl transition-all flex items-center justify-between ${
                       isActive
-                        ? "bg-sky-500/20 text-sky-400 font-semibold border border-sky-500/30"
-                        : "text-zinc-300 hover:text-white hover:bg-white/5"
+                        ? "bg-sky-50 text-sky-600 border border-sky-200 shadow-xs"
+                        : "text-zinc-800 hover:text-zinc-950 hover:bg-zinc-100"
                     }`}
                   >
                     <span>{link.name}</span>
-                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />}
+                    {isActive ? (
+                      <span className="w-2 h-2 rounded-full bg-sky-500" />
+                    ) : (
+                      <span className="text-zinc-400 text-xs font-mono">&rarr;</span>
+                    )}
                   </Link>
                 );
               })}
 
-              <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
+              <div className="pt-4 mt-2 border-t border-zinc-200 flex flex-col gap-3">
                 <a
                   href="https://www.instagram.com/ud_sounds/"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-pink-400 bg-pink-500/10 border border-pink-500/20 active:scale-[0.98] transition-transform"
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-pink-700 bg-pink-50 border border-pink-200 active:scale-[0.98] transition-transform"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Instagram className="w-4 h-4 text-pink-600" />
                   <span>Follow @ud_sounds on Instagram</span>
                 </a>
 
                 <Link
                   href="/contact"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-full text-sm font-bold text-zinc-950 bg-[#38bdf8] shadow-lg shadow-sky-500/25 active:scale-[0.98] transition-transform"
+                  className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-full text-sm font-bold text-white bg-[#0284c7] hover:bg-sky-600 shadow-lg shadow-sky-600/25 active:scale-[0.98] transition-transform"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Rent Your Sound Now</span>
