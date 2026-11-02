@@ -41,17 +41,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         scrolled
           ? "bg-[#090a0f]/90 backdrop-blur-md border-b border-white/10 shadow-2xl py-3"
-          : "bg-transparent py-5"
+          : "bg-transparent py-3.5 sm:py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Brand Logo & Name */}
-          <Link href="/" className="flex items-center gap-3.5 group">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-sky-400/40 bg-zinc-900 shadow-[0_0_15px_rgba(56,189,248,0.25)] group-hover:border-sky-400 transition-colors">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group shrink-0">
+            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-sky-400/40 bg-zinc-900 shadow-[0_0_15px_rgba(56,189,248,0.25)] group-hover:border-sky-400 transition-colors">
               <Image
                 src="/media/logo/ud-sounds-logo.jpg"
                 alt="UD Sounds Official Logo"
@@ -62,12 +62,12 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="text-xl font-black tracking-wider text-white uppercase group-hover:text-sky-400 transition-colors">
+                <span className="text-base sm:text-xl font-black tracking-wider text-white uppercase group-hover:text-sky-400 transition-colors">
                   UD Sounds
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
               </div>
-              <span className="text-[10px] font-medium tracking-widest uppercase text-zinc-400">
+              <span className="text-[9px] sm:text-[10px] font-medium tracking-widest uppercase text-zinc-400">
                 Pro Audio • Nagaland
               </span>
             </div>
@@ -115,20 +115,20 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile Actions: Quote + Hamburger Menu */}
+          <div className="flex md:hidden items-center gap-2 shrink-0">
             <Link
               href="/contact"
-              className="px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-950 bg-sky-400 hover:bg-sky-300"
+              className="px-2.5 py-1 rounded-full text-[11px] font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-colors"
             >
               Quote
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
               aria-label="Toggle navigation menu"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>

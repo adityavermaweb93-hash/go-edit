@@ -55,9 +55,9 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/media/logo/ud-sounds-logo.jpg" />
       </head>
-      <body className="bg-[#08090d] text-zinc-100 antialiased selection:bg-sky-500 selection:text-black">
+      <body className="bg-[#08090d] text-zinc-100 antialiased selection:bg-sky-500 selection:text-black overflow-x-hidden w-full max-w-[100vw]">
         <Navbar />
-        <main className="min-h-screen">{children}</main>
+        <main className="min-h-screen overflow-x-hidden w-full max-w-[100vw]">{children}</main>
         <Footer />
       </body>
     </html>

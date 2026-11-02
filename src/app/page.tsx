@@ -53,8 +53,8 @@ export default async function HomePage() {
       {/* ============================================================== */}
       <section className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-audio-grid overflow-hidden">
         {/* Background ambient lighting */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-sky-500/10 blur-[130px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-[400px] h-[300px] bg-amber-500/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-[600px] h-48 sm:h-[300px] bg-sky-500/10 blur-[80px] sm:blur-[130px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-10 right-0 w-60 sm:w-[400px] h-40 sm:h-[300px] bg-amber-500/10 blur-[70px] sm:blur-[120px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
           {/* Left Column: Headlines & CTAs */}
@@ -68,8 +68,8 @@ export default async function HomePage() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1]">
-              Engineered Sound for <br />
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] break-words">
+              Engineered Sound for <br className="hidden sm:inline" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-sky-200 to-amber-300">
                 Concerts, Churches & Live Events.
               </span>
