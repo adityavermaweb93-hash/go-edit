@@ -2,6 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { fallbackGallery } from "@/lib/fallbackData";
 import GalleryAdminClient from "./GalleryAdminClient";
 import { Image as ImageIcon } from "lucide-react";
 
@@ -13,21 +14,25 @@ export default async function AdminGalleryPage() {
     redirect("/admin/login");
   }
 
-  const items = await prisma.galleryItem.findMany({
-    orderBy: { displayOrder: "asc" },
-  });
+  let items: any = fallbackGallery;
+  try {
+    const dbItems = await prisma.galleryItem.findMany({
+      orderBy: { displayOrder: "asc" },
+    });
+    if (dbItems && dbItems.length > 0) {
+      items = dbItems;
+    }
+  } catch (err) {
+    console.warn("[ADMIN GALLERY DB FALLBACK]:", err);
+  }
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+    <div className="space-y-6 text-[#c3c4c7] text-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#2c3338]">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <ImageIcon className="w-4 h-4 text-emerald-400" />
-            <span className="text-xs font-mono uppercase text-zinc-400">Media Asset Management</span>
-          </div>
-          <h1 className="text-2xl font-black text-white">Genuine Photographs & Portfolio</h1>
-          <p className="text-xs text-zinc-400 mt-1">
-            Upload new event setups, manage captions, categories, and direct Instagram post links.
+          <h1 className="text-2xl font-bold text-white tracking-tight">Media Library</h1>
+          <p className="text-[11px] text-[#8c8f94] mt-0.5">
+            Manage genuine photographs, stage production shots, flight case photos, and captions.
           </p>
         </div>
       </div>

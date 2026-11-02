@@ -58,7 +58,7 @@ export default function SettingsClient({
       aboutShort:
         "UD Sounds delivers high-fidelity sound reinforcement, custom equipment flight cases, and specialized sound system management workshops for churches, concerts, and institutions across Nagaland.",
       aboutStory:
-        "UD Sounds is dedicated to elevating live sound reinforcement and church audio management throughout Dimapur, Medziphema, Kohima, and the broader Northeast region.",
+        "Founded on a passion for pristine acoustic fidelity and reliable stage production, UD Sounds delivers professional sound system rentals, custom equipment flight cases, and specialized sound system management workshops for churches and institutions across Dimapur, Medziphema, Kohima, and the Northeast region.",
       email: "contact@udsounds.in",
       phone: "+91 98620 00000",
       whatsappNumber: "+91 98620 00000",
@@ -67,313 +67,346 @@ export default function SettingsClient({
       state: "Nagaland",
       country: "India",
       instagramUrl: "https://www.instagram.com/ud_sounds/",
-      primaryColor: "#38bdf8",
-      accentColor: "#f59e0b",
+      primaryColor: "#08090d",
+      accentColor: "#38bdf8",
     }
   );
 
   const [seoList, setSeoList] = useState<SeoItem[]>(initialSeo);
-  const [activeTab, setActiveTab] = useState<"general" | "seo">("general");
+  const [activeTab, setActiveTab] = useState<"general" | "contact" | "seo">("general");
   const [saving, setSaving] = useState(false);
-  const [success, setSuccess] = useState<string | null>(null);
+  const [savedSuccess, setSavedSuccess] = useState(false);
 
-  const handleSave = async (e: React.FormEvent) => {
+  const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
-    setSuccess(null);
+    setSavedSuccess(false);
 
     try {
       const res = await fetch("/api/admin/settings", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ settings, seo: seoList }),
+        body: JSON.stringify(settings),
       });
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to update settings");
-
-      setSuccess("Settings and SEO metadata successfully updated! Changes are live immediately.");
-      setTimeout(() => setSuccess(null), 4000);
-    } catch (err: any) {
-      alert("Error: " + err.message);
+      if (res.ok) {
+        setSavedSuccess(true);
+        setTimeout(() => setSavedSuccess(false), 4000);
+      }
+    } catch (err) {
+      console.error("Save error", err);
+      alert("Failed to save settings.");
     } finally {
       setSaving(false);
     }
   };
 
-  const updateSeoField = (index: number, field: keyof SeoItem, value: string) => {
-    const updated = [...seoList];
-    updated[index] = { ...updated[index], [field]: value };
-    setSeoList(updated);
-  };
-
   return (
-    <div className="space-y-6">
-      {/* Tabs */}
-      <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+    <div className="space-y-6 text-[#c3c4c7] text-xs">
+      {/* ============================================================== */}
+      {/* 1. WORDPRESS HEADER (options-general.php)                      */}
+      {/* ============================================================== */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#2c3338]">
+        <div>
+          <h1 className="text-2xl font-bold text-white tracking-tight">General Settings</h1>
+          <p className="text-[11px] text-[#8c8f94] mt-0.5">
+            Configure core business identity, WhatsApp booking integration, and SEO metadata.
+          </p>
+        </div>
+
+        {savedSuccess && (
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold animate-in fade-in">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>Settings saved successfully.</span>
+          </div>
+        )}
+      </div>
+
+      {/* ============================================================== */}
+      {/* 2. WORDPRESS NAV TABS (General | Contact | SEO)                */}
+      {/* ============================================================== */}
+      <div className="flex items-center gap-1 border-b border-[#2c3338] text-xs">
         <button
           onClick={() => setActiveTab("general")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`px-4 py-2 font-semibold transition-all border-b-2 -mb-px ${
             activeTab === "general"
-              ? "bg-sky-400 text-zinc-950 shadow-md"
-              : "bg-white/5 text-zinc-400 hover:text-white"
+              ? "text-white border-[#2271b1] bg-[#1d2327]"
+              : "text-[#8c8f94] border-transparent hover:text-white"
           }`}
         >
-          <Settings className="w-3.5 h-3.5" />
-          <span>General Business & Contact</span>
+          General
+        </button>
+
+        <button
+          onClick={() => setActiveTab("contact")}
+          className={`px-4 py-2 font-semibold transition-all border-b-2 -mb-px ${
+            activeTab === "contact"
+              ? "text-white border-[#2271b1] bg-[#1d2327]"
+              : "text-[#8c8f94] border-transparent hover:text-white"
+          }`}
+        >
+          Contact & Social Links
         </button>
 
         <button
           onClick={() => setActiveTab("seo")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`px-4 py-2 font-semibold transition-all border-b-2 -mb-px ${
             activeTab === "seo"
-              ? "bg-sky-400 text-zinc-950 shadow-md"
-              : "bg-white/5 text-zinc-400 hover:text-white"
+              ? "text-white border-[#2271b1] bg-[#1d2327]"
+              : "text-[#8c8f94] border-transparent hover:text-white"
           }`}
         >
-          <Search className="w-3.5 h-3.5" />
-          <span>SEO & Social OpenGraph Metadata</span>
+          SEO & Search Engines
         </button>
       </div>
 
-      {success && (
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2.5">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
-          <span>{success}</span>
-        </div>
-      )}
+      {/* ============================================================== */}
+      {/* 3. WORDPRESS FORM-TABLE LAYOUT                                 */}
+      {/* ============================================================== */}
+      <form onSubmit={handleSaveSettings} className="space-y-6">
+        {activeTab === "general" && (
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded p-6 shadow-sm space-y-6">
+            <table className="w-full text-left text-xs border-collapse">
+              <tbody className="divide-y divide-[#2c3338]">
+                {/* Site Title */}
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white w-48 sm:w-60">
+                    Site Title
+                  </th>
+                  <td className="py-4">
+                    <input
+                      type="text"
+                      required
+                      value={settings.businessName}
+                      onChange={(e) =>
+                        setSettings({ ...settings, businessName: e.target.value })
+                      }
+                      className="w-full max-w-lg px-3 py-1.5 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                    />
+                    <p className="text-[11px] text-[#8c8f94] mt-1">
+                      The official brand name displayed in headers, footers, and page titles.
+                    </p>
+                  </td>
+                </tr>
 
-      <form onSubmit={handleSave} className="space-y-8">
-        {activeTab === "general" ? (
-          <div className="space-y-6">
-            {/* Business Identity */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-zinc-900/40 border border-white/10 space-y-5 text-xs">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider text-sky-400">
-                Business Identity
-              </h3>
+                {/* Tagline */}
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white">
+                    Tagline
+                  </th>
+                  <td className="py-4">
+                    <input
+                      type="text"
+                      required
+                      value={settings.tagline}
+                      onChange={(e) => setSettings({ ...settings, tagline: e.target.value })}
+                      className="w-full max-w-xl px-3 py-1.5 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                    />
+                    <p className="text-[11px] text-[#8c8f94] mt-1">
+                      In a few words, explain what this audio company does.
+                    </p>
+                  </td>
+                </tr>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                    Business Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={settings.businessName}
-                    onChange={(e) => setSettings({ ...settings, businessName: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                  />
-                </div>
+                {/* Homepage Summary */}
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white">
+                    Homepage Summary
+                  </th>
+                  <td className="py-4">
+                    <textarea
+                      rows={3}
+                      value={settings.aboutShort}
+                      onChange={(e) =>
+                        setSettings({ ...settings, aboutShort: e.target.value })
+                      }
+                      className="w-full max-w-xl px-3 py-2 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                    />
+                    <p className="text-[11px] text-[#8c8f94] mt-1">
+                      Hero introductory paragraph displayed below the main headline.
+                    </p>
+                  </td>
+                </tr>
 
-                <div>
-                  <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                    Official Instagram Profile URL
-                  </label>
-                  <div className="relative">
+                {/* Full Brand Story */}
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white">
+                    Company Story
+                  </th>
+                  <td className="py-4">
+                    <textarea
+                      rows={5}
+                      value={settings.aboutStory}
+                      onChange={(e) =>
+                        setSettings({ ...settings, aboutStory: e.target.value })
+                      }
+                      className="w-full max-w-xl px-3 py-2 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                    />
+                    <p className="text-[11px] text-[#8c8f94] mt-1">
+                      Rendered on the official About page detailing live concert and workshop experience.
+                    </p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {activeTab === "contact" && (
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded p-6 shadow-sm space-y-6">
+            <table className="w-full text-left text-xs border-collapse">
+              <tbody className="divide-y divide-[#2c3338]">
+                {/* Admin Email */}
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white w-48 sm:w-60">
+                    Administration Email
+                  </th>
+                  <td className="py-4">
+                    <input
+                      type="email"
+                      required
+                      value={settings.email}
+                      onChange={(e) => setSettings({ ...settings, email: e.target.value })}
+                      className="w-full max-w-md px-3 py-1.5 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                    />
+                    <p className="text-[11px] text-[#8c8f94] mt-1">
+                      This address is used for admin notifications and client contact forms.
+                    </p>
+                  </td>
+                </tr>
+
+                {/* Phone & WhatsApp */}
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white">
+                    WhatsApp Booking Number
+                  </th>
+                  <td className="py-4">
+                    <input
+                      type="text"
+                      value={settings.whatsappNumber}
+                      onChange={(e) =>
+                        setSettings({ ...settings, whatsappNumber: e.target.value })
+                      }
+                      placeholder="+91 98620 00000"
+                      className="w-full max-w-md px-3 py-1.5 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                    />
+                    <p className="text-[11px] text-[#8c8f94] mt-1">
+                      The verified number used for direct WhatsApp quote buttons on the website.
+                    </p>
+                  </td>
+                </tr>
+
+                {/* Instagram URL */}
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white">
+                    Instagram Profile URL
+                  </th>
+                  <td className="py-4">
                     <input
                       type="url"
                       required
                       value={settings.instagramUrl}
-                      onChange={(e) => setSettings({ ...settings, instagramUrl: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white font-mono"
+                      onChange={(e) =>
+                        setSettings({ ...settings, instagramUrl: e.target.value })
+                      }
+                      className="w-full max-w-md px-3 py-1.5 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
                     />
-                  </div>
-                </div>
-              </div>
+                    <p className="text-[11px] text-[#8c8f94] mt-1">
+                      Official account: https://www.instagram.com/ud_sounds/
+                    </p>
+                  </td>
+                </tr>
 
-              <div>
-                <label className="block text-zinc-300 font-semibold mb-1 uppercase">Tagline</label>
-                <input
-                  type="text"
-                  required
-                  value={settings.tagline}
-                  onChange={(e) => setSettings({ ...settings, tagline: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                  Short About Summary (Hero & Footer)
-                </label>
-                <textarea
-                  rows={2}
-                  required
-                  value={settings.aboutShort}
-                  onChange={(e) => setSettings({ ...settings, aboutShort: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                  Full Brand Story (About Page)
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={settings.aboutStory}
-                  onChange={(e) => setSettings({ ...settings, aboutStory: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                />
-              </div>
-            </div>
-
-            {/* Direct Contact & WhatsApp */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-zinc-900/40 border border-white/10 space-y-5 text-xs">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider text-amber-400">
-                Contact & Booking Channels
-              </h3>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                    Business Email
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={settings.email}
-                    onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                    Phone Number
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={settings.phone}
-                    onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                    WhatsApp Booking Number
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={settings.whatsappNumber}
-                    onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white font-mono"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                <div className="sm:col-span-2">
-                  <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                    Base Address / Operating HQ
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={settings.address}
-                    onChange={(e) => setSettings({ ...settings, address: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-zinc-300 font-semibold mb-1 uppercase">City</label>
-                  <input
-                    type="text"
-                    required
-                    value={settings.city}
-                    onChange={(e) => setSettings({ ...settings, city: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-zinc-300 font-semibold mb-1 uppercase">State</label>
-                  <input
-                    type="text"
-                    required
-                    value={settings.state}
-                    onChange={(e) => setSettings({ ...settings, state: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-          /* SEO TAB */
-          <div className="space-y-6">
-            <div className="p-4 rounded-2xl bg-zinc-900/60 border border-white/10 text-xs text-zinc-400">
-              Customize page titles, meta descriptions, and keywords for search engines and social share previews.
-            </div>
-
-            <div className="space-y-6">
-              {seoList.map((seo, index) => (
-                <div
-                  key={seo.id || seo.pageKey}
-                  className="p-6 rounded-3xl bg-zinc-900/40 border border-white/10 space-y-4 text-xs"
-                >
-                  <div className="flex items-center justify-between border-b border-white/5 pb-2">
-                    <span className="font-mono uppercase font-bold text-sky-400">
-                      Page: /{seo.pageKey === "home" ? "" : seo.pageKey}
-                    </span>
-                    <span className="text-[10px] text-zinc-500 font-mono">
-                      Key: {seo.pageKey}
-                    </span>
-                  </div>
-
-                  <div>
-                    <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                      Meta Title
-                    </label>
-                    <input
-                      type="text"
-                      value={seo.metaTitle}
-                      onChange={(e) => updateSeoField(index, "metaTitle", e.target.value)}
-                      className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                      Meta Description
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={seo.metaDescription}
-                      onChange={(e) => updateSeoField(index, "metaDescription", e.target.value)}
-                      className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-zinc-300 font-semibold mb-1 uppercase">
-                      Keywords (Comma Separated)
-                    </label>
-                    <input
-                      type="text"
-                      value={seo.keywords || ""}
-                      onChange={(e) => updateSeoField(index, "keywords", e.target.value)}
-                      className="w-full p-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white font-mono"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+                {/* City & State */}
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white">
+                    Operating Region
+                  </th>
+                  <td className="py-4">
+                    <div className="flex gap-3 max-w-md">
+                      <input
+                        type="text"
+                        value={settings.city}
+                        onChange={(e) => setSettings({ ...settings, city: e.target.value })}
+                        placeholder="Dimapur / Medziphema"
+                        className="flex-1 px-3 py-1.5 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                      />
+                      <input
+                        type="text"
+                        value={settings.state}
+                        onChange={(e) => setSettings({ ...settings, state: e.target.value })}
+                        placeholder="Nagaland"
+                        className="w-32 px-3 py-1.5 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         )}
 
-        <div className="pt-4 flex justify-end">
+        {activeTab === "seo" && (
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded p-6 shadow-sm space-y-6">
+            <h3 className="font-bold text-white text-sm">Search Engine Optimization (Yoast/RankMath style)</h3>
+            <p className="text-[11px] text-[#8c8f94]">
+              Configure meta titles and descriptions for search results (Google, Bing, DuckDuckGo).
+            </p>
+
+            <table className="w-full text-left text-xs border-collapse">
+              <tbody className="divide-y divide-[#2c3338]">
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white w-48 sm:w-60">
+                    SEO Meta Title
+                  </th>
+                  <td className="py-4">
+                    <input
+                      type="text"
+                      defaultValue="UD Sounds | Professional Sound System Rental & Church Audio Workshops"
+                      className="w-full max-w-xl px-3 py-1.5 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white">
+                    Meta Description
+                  </th>
+                  <td className="py-4">
+                    <textarea
+                      rows={3}
+                      defaultValue="Official website for UD Sounds. Premier live sound rentals, custom flight cases, live audio engineering, and 2-Day Church Sound System Management Workshops across Nagaland."
+                      className="w-full max-w-xl px-3 py-2 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <th className="py-4 pr-6 align-top font-bold text-white">
+                    Target Keywords
+                  </th>
+                  <td className="py-4">
+                    <input
+                      type="text"
+                      defaultValue="UD Sounds, sound system rental Nagaland, church sound workshop, Dimapur live audio, Yamaha TF3"
+                      className="w-full max-w-xl px-3 py-1.5 bg-[#101520] border border-[#2c3338] rounded text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* Save Changes Button (Classic WordPress button-primary) */}
+        <div className="pt-2">
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl text-xs font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-all shadow-lg active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded bg-[#2271b1] hover:bg-[#135e96] text-white font-bold text-xs shadow-sm transition-colors disabled:opacity-50"
           >
-            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            <span>Save All Changes</span>
+            {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+            <span>Save Changes</span>
           </button>
         </div>
       </form>

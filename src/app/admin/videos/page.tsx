@@ -27,16 +27,12 @@ export default async function AdminVideosPage() {
   }
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+    <div className="space-y-6 text-[#c3c4c7] text-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#2c3338]">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Film className="w-4 h-4 text-pink-400" />
-            <span className="text-xs font-mono uppercase text-zinc-400">Media Management</span>
-          </div>
-          <h1 className="text-2xl font-black text-white">Instagram Reels & Video Captures</h1>
-          <p className="text-xs text-zinc-400 mt-1">
-            Add or edit official Instagram Reels links, direct soundboard recordings, and video thumbnails.
+          <h1 className="text-2xl font-bold text-white tracking-tight">Videos & Reels</h1>
+          <p className="text-[11px] text-[#8c8f94] mt-0.5">
+            Manage embedded Instagram Reels, live board audio captures, and video thumbnails.
           </p>
         </div>
       </div>

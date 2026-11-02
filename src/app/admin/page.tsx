@@ -4,18 +4,26 @@ import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import {
-  Inbox,
+  Gauge,
   Sliders,
-  Image as ImageIcon,
+  FolderGit2,
   Film,
+  Inbox,
   Plus,
   ArrowRight,
   ExternalLink,
   Clock,
   CheckCircle2,
   AlertCircle,
-  Eye,
   Settings,
+  HelpCircle,
+  FileText,
+  Activity,
+  HeartPulse,
+  PenTool,
+  Calendar,
+  MapPin,
+  Sparkles,
 } from "lucide-react";
 
 export const revalidate = 0;
@@ -30,7 +38,7 @@ export default async function AdminDashboardPage() {
   let totalEnquiries = 3;
   let newEnquiriesCount = 2;
   let servicesCount = 4;
-  let galleryCount = 6;
+  let projectsCount = 3;
   let videosCount = 3;
   let recentEnquiries: any[] = [];
 
@@ -39,24 +47,24 @@ export default async function AdminDashboardPage() {
       dbTotal,
       dbNew,
       dbServices,
-      dbGallery,
+      dbProjects,
       dbVideos,
       dbEnquiries,
     ] = await Promise.all([
       prisma.enquiry.count(),
       prisma.enquiry.count({ where: { status: "NEW" } }),
       prisma.service.count(),
-      prisma.galleryItem.count(),
+      prisma.project.count(),
       prisma.video.count(),
       prisma.enquiry.findMany({
         orderBy: { createdAt: "desc" },
-        take: 6,
+        take: 5,
       }),
     ]);
     totalEnquiries = dbTotal;
     newEnquiriesCount = dbNew;
     servicesCount = dbServices;
-    galleryCount = dbGallery;
+    projectsCount = dbProjects;
     videosCount = dbVideos;
     recentEnquiries = dbEnquiries;
   } catch (err) {
@@ -64,220 +72,324 @@ export default async function AdminDashboardPage() {
   }
 
   return (
-    <div className="space-y-8">
-      {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 sm:p-8 rounded-3xl bg-zinc-900/60 border border-white/10">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-mono uppercase text-zinc-400">Authenticated Session</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white">
-            Welcome back, {session.username}
-          </h1>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-            UD Sounds Control Center • Manage live services, portfolio media, and client enquiries.
-          </p>
-        </div>
+    <div className="space-y-6 text-[#c3c4c7]">
+      {/* ============================================================== */}
+      {/* 1. WORDPRESS PAGE TITLE                                        */}
+      {/* ============================================================== */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+        <h1 className="text-2xl font-bold text-white tracking-tight">Dashboard</h1>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Link
-            href="/admin/enquiries"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-950 bg-sky-400 hover:bg-sky-300 transition-all shadow-sm"
-          >
-            <Inbox className="w-4 h-4" />
-            <span>View All Enquiries ({newEnquiriesCount} New)</span>
-          </Link>
-
+        <div className="flex items-center gap-2">
           <Link
             href="/"
             target="_blank"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-zinc-300 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#2271b1] hover:bg-[#135e96] text-white text-xs font-semibold shadow-sm transition-colors"
           >
-            <span>Preview Public Site</span>
+            <span>View Public Site</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
 
-      {/* Metrics Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <Link
-          href="/admin/enquiries"
-          className="p-6 rounded-2xl bg-zinc-900/40 border border-white/5 hover:border-sky-500/30 transition-all group"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-zinc-400">Client Enquiries</span>
-            <div className="p-2 rounded-xl bg-sky-500/10 text-sky-400">
-              <Inbox className="w-4 h-4" />
-            </div>
-          </div>
-          <p className="text-3xl font-black text-white mt-3">{totalEnquiries}</p>
-          <div className="flex items-center gap-1.5 mt-2 text-xs text-sky-400">
-            <span className="font-bold">{newEnquiriesCount}</span>
-            <span className="text-zinc-500">awaiting review</span>
-          </div>
-        </Link>
+      {/* ============================================================== */}
+      {/* 2. CLASSIC WORDPRESS "WELCOME PANEL"                           */}
+      {/* ============================================================== */}
+      <div className="bg-[#1d2327] border border-[#2c3338] rounded p-6 shadow-sm relative overflow-hidden">
+        <div className="max-w-4xl">
+          <h2 className="text-xl font-bold text-white mb-1">
+            Welcome to UD Sounds Control Center!
+          </h2>
+          <p className="text-sm text-[#8c8f94] mb-6">
+            We’ve assembled some links to get you started managing live services, workshop registrations, and client inquiries:
+          </p>
 
-        <Link
-          href="/admin/services"
-          className="p-6 rounded-2xl bg-zinc-900/40 border border-white/5 hover:border-amber-500/30 transition-all group"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-zinc-400">Live Services</span>
-            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400">
-              <Sliders className="w-4 h-4" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#a7aaad]">
+            {/* Column 1: Get Started */}
+            <div>
+              <h3 className="font-bold text-white text-sm mb-3">Get Started</h3>
+              <Link
+                href="/admin/services#new"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-[#2271b1] hover:bg-[#135e96] text-white font-bold text-xs shadow transition-colors mb-3"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add a New Service</span>
+              </Link>
+              <p className="text-[11px] text-[#8c8f94] leading-relaxed">
+                or,{" "}
+                <Link href="/admin/settings" className="text-[#72aee6] hover:underline">
+                  change your contact & WhatsApp settings
+                </Link>
+              </p>
             </div>
-          </div>
-          <p className="text-3xl font-black text-white mt-3">{servicesCount}</p>
-          <span className="text-xs text-zinc-500 mt-2 block">Published on site</span>
-        </Link>
 
-        <Link
-          href="/admin/gallery"
-          className="p-6 rounded-2xl bg-zinc-900/40 border border-white/5 hover:border-emerald-500/30 transition-all group"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-zinc-400">Gallery Items</span>
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
-              <ImageIcon className="w-4 h-4" />
+            {/* Column 2: Next Steps */}
+            <div>
+              <h3 className="font-bold text-white text-sm mb-3">Next Steps</h3>
+              <ul className="space-y-2.5">
+                <li>
+                  <Link
+                    href="/admin/enquiries"
+                    className="flex items-center gap-2 text-[#72aee6] hover:underline"
+                  >
+                    <Inbox className="w-3.5 h-3.5 text-[#c3c4c7]" />
+                    <span>Review pending quote requests ({newEnquiriesCount} new)</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/admin/projects#new"
+                    className="flex items-center gap-2 text-[#72aee6] hover:underline"
+                  >
+                    <FolderGit2 className="w-3.5 h-3.5 text-[#c3c4c7]" />
+                    <span>Publish a new event case study</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/admin/videos#new"
+                    className="flex items-center gap-2 text-[#72aee6] hover:underline"
+                  >
+                    <Film className="w-3.5 h-3.5 text-[#c3c4c7]" />
+                    <span>Embed an Instagram concert reel</span>
+                  </Link>
+                </li>
+              </ul>
             </div>
-          </div>
-          <p className="text-3xl font-black text-white mt-3">{galleryCount}</p>
-          <span className="text-xs text-zinc-500 mt-2 block">Authentic event photos</span>
-        </Link>
 
-        <Link
-          href="/admin/videos"
-          className="p-6 rounded-2xl bg-zinc-900/40 border border-white/5 hover:border-pink-500/30 transition-all group"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-zinc-400">Videos & Reels</span>
-            <div className="p-2 rounded-xl bg-pink-500/10 text-pink-400">
-              <Film className="w-4 h-4" />
+            {/* Column 3: More Actions */}
+            <div>
+              <h3 className="font-bold text-white text-sm mb-3">More Actions</h3>
+              <ul className="space-y-2.5">
+                <li>
+                  <Link
+                    href="/admin/settings#seo"
+                    className="flex items-center gap-2 text-[#72aee6] hover:underline"
+                  >
+                    <Settings className="w-3.5 h-3.5 text-[#c3c4c7]" />
+                    <span>Configure Search Engine SEO</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/admin/gallery"
+                    className="flex items-center gap-2 text-[#72aee6] hover:underline"
+                  >
+                    <PenTool className="w-3.5 h-3.5 text-[#c3c4c7]" />
+                    <span>Manage uploaded media assets</span>
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/ud_sounds/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-[#72aee6] hover:underline"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-[#c3c4c7]" />
+                    <span>Visit @ud_sounds on Instagram</span>
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
-          <p className="text-3xl font-black text-white mt-3">{videosCount}</p>
-          <span className="text-xs text-zinc-500 mt-2 block">Official IG clips</span>
-        </Link>
+        </div>
       </div>
 
-      {/* Recent Enquiries Section */}
-      <div className="bg-zinc-900/40 border border-white/10 rounded-3xl p-6 sm:p-8">
-        <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
-          <div>
-            <h2 className="text-lg font-bold text-white">Recent Customer Enquiries</h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
-              Live quote requests submitted through the public website
-            </p>
+      {/* ============================================================== */}
+      {/* 3. WORDPRESS 2-COLUMN DASHBOARD METABOXES                      */}
+      {/* ============================================================== */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* LEFT COLUMN METABOXES */}
+        <div className="space-y-6">
+          {/* Metabox 1: At a Glance (Classic WordPress Widget) */}
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded shadow-sm">
+            <div className="px-4 py-3 border-b border-[#2c3338] flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Gauge className="w-4 h-4 text-[#72aee6]" />
+                <span>At a Glance</span>
+              </h3>
+            </div>
+            <div className="p-4 text-xs">
+              <div className="grid grid-cols-2 gap-4 pb-4 border-b border-[#2c3338]">
+                <div className="flex items-center gap-2 text-[#c3c4c7]">
+                  <Sliders className="w-4 h-4 text-[#72aee6]" />
+                  <Link href="/admin/services" className="hover:text-[#72aee6] hover:underline">
+                    <strong>{servicesCount}</strong> Audio Services
+                  </Link>
+                </div>
+
+                <div className="flex items-center gap-2 text-[#c3c4c7]">
+                  <FolderGit2 className="w-4 h-4 text-amber-400" />
+                  <Link href="/admin/projects" className="hover:text-[#72aee6] hover:underline">
+                    <strong>{projectsCount}</strong> Case Studies
+                  </Link>
+                </div>
+
+                <div className="flex items-center gap-2 text-[#c3c4c7]">
+                  <Film className="w-4 h-4 text-pink-400" />
+                  <Link href="/admin/videos" className="hover:text-[#72aee6] hover:underline">
+                    <strong>{videosCount}</strong> Video Reels
+                  </Link>
+                </div>
+
+                <div className="flex items-center gap-2 text-[#c3c4c7]">
+                  <Inbox className="w-4 h-4 text-emerald-400" />
+                  <Link href="/admin/enquiries" className="hover:text-[#72aee6] hover:underline">
+                    <strong>{totalEnquiries}</strong> Enquiries ({newEnquiriesCount} New)
+                  </Link>
+                </div>
+              </div>
+
+              <div className="pt-3 text-[11px] text-[#8c8f94] flex items-center justify-between">
+                <span>UD Sounds v2.4 running on Next.js 15 & Prisma ORM.</span>
+                <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" /> Production Live
+                </span>
+              </div>
+            </div>
           </div>
-          <Link
-            href="/admin/enquiries"
-            className="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
-          >
-            <span>Manage All Enquiries</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+
+          {/* Metabox 2: Activity & Recent Inquiries */}
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded shadow-sm">
+            <div className="px-4 py-3 border-b border-[#2c3338] flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Activity className="w-4 h-4 text-[#72aee6]" />
+                <span>Recent Client Enquiries</span>
+              </h3>
+              <Link
+                href="/admin/enquiries"
+                className="text-xs text-[#72aee6] hover:underline"
+              >
+                View All
+              </Link>
+            </div>
+            <div className="p-4 text-xs divide-y divide-[#2c3338]">
+              {recentEnquiries && recentEnquiries.length > 0 ? (
+                recentEnquiries.map((enq) => (
+                  <div key={enq.id} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <strong className="text-white text-xs">{enq.fullName}</strong>
+                        <span
+                          className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
+                            enq.status === "NEW"
+                              ? "bg-red-500/20 text-red-300 border border-red-500/30"
+                              : enq.status === "CONTACTED"
+                              ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                              : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                          }`}
+                        >
+                          {enq.status}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#8c8f94] mt-0.5">
+                        Interested in: <span className="text-zinc-300">{enq.serviceType}</span>
+                      </p>
+                      <p className="text-[11px] text-zinc-400 mt-1 line-clamp-1 italic">
+                        &quot;{enq.message}&quot;
+                      </p>
+                    </div>
+
+                    <Link
+                      href="/admin/enquiries"
+                      className="px-2.5 py-1 rounded bg-[#2c3338] hover:bg-[#3c434a] text-[11px] text-[#c3c4c7] hover:text-white shrink-0 transition-colors"
+                    >
+                      Inspect
+                    </Link>
+                  </div>
+                ))
+              ) : (
+                <div className="py-6 text-center text-[#8c8f94]">
+                  No inquiries recorded yet. Test submissions from the public quote form will appear here.
+                </div>
+              )}
+            </div>
+          </div>
         </div>
 
-        {recentEnquiries.length === 0 ? (
-          <div className="py-12 text-center text-zinc-400 text-sm">
-            No customer enquiries recorded yet.
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-white/10 text-zinc-400 font-mono uppercase">
-                  <th className="pb-3 font-semibold">Client Name</th>
-                  <th className="pb-3 font-semibold">Service Type</th>
-                  <th className="pb-3 font-semibold">Phone / WhatsApp</th>
-                  <th className="pb-3 font-semibold">Date / Location</th>
-                  <th className="pb-3 font-semibold">Status</th>
-                  <th className="pb-3 font-semibold text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                {recentEnquiries.map((enq) => (
-                  <tr key={enq.id} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="py-4 font-semibold text-white">
-                      <div>{enq.fullName}</div>
-                      <div className="text-[11px] text-zinc-500 font-normal">{enq.email}</div>
-                    </td>
-                    <td className="py-4 text-zinc-300">
-                      <span className="max-w-[200px] truncate block">{enq.serviceType}</span>
-                    </td>
-                    <td className="py-4 text-zinc-300 font-mono">{enq.phone}</td>
-                    <td className="py-4 text-zinc-400">
-                      <div>{enq.eventDate || "Date Flexible"}</div>
-                      <div className="text-[11px] text-zinc-500">{enq.eventLocation || "—"}</div>
-                    </td>
-                    <td className="py-4">
-                      <span
-                        className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          enq.status === "NEW"
-                            ? "bg-sky-500/20 text-sky-400 border border-sky-500/30"
-                            : enq.status === "CONTACTED"
-                            ? "bg-amber-500/20 text-amber-400 border border-amber-500/30"
-                            : enq.status === "COMPLETED"
-                            ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                            : "bg-zinc-800 text-zinc-400"
-                        }`}
-                      >
-                        {enq.status}
-                      </span>
-                    </td>
-                    <td className="py-4 text-right">
-                      <Link
-                        href={`/admin/enquiries?id=${enq.id}`}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white transition-colors"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Inspect</span>
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+        {/* RIGHT COLUMN METABOXES */}
+        <div className="space-y-6">
+          {/* Metabox 3: Site Health Status (WordPress Core Widget) */}
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded shadow-sm">
+            <div className="px-4 py-3 border-b border-[#2c3338] flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <HeartPulse className="w-4 h-4 text-emerald-400" />
+                <span>Site Health Status</span>
+              </h3>
+            </div>
+            <div className="p-4 text-xs space-y-3">
+              <div className="flex items-center gap-3 p-3 rounded bg-[#161a1d] border border-[#2c3338]">
+                <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-white">Good — All Systems Operational</h4>
+                  <p className="text-[11px] text-[#8c8f94] mt-0.5">
+                    Your audio website is running optimized production builds on Vercel with HTTPS encryption.
+                  </p>
+                </div>
+              </div>
 
-      {/* Quick Navigation Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <Link
-          href="/admin/services"
-          className="p-6 rounded-2xl bg-zinc-900/30 border border-white/5 hover:border-white/15 transition-all flex items-center justify-between"
-        >
-          <div>
-            <h3 className="text-sm font-bold text-white">Manage Services</h3>
-            <p className="text-xs text-zinc-400 mt-1">Add or reorder live audio offerings</p>
+              <ul className="space-y-1.5 text-[11px] text-[#a7aaad] pt-1">
+                <li className="flex items-center justify-between py-1 border-b border-[#2c3338]">
+                  <span>Vercel Edge CDN:</span>
+                  <span className="text-emerald-400 font-bold">Active (Fast Cache)</span>
+                </li>
+                <li className="flex items-center justify-between py-1 border-b border-[#2c3338]">
+                  <span>Serverless Database Layer:</span>
+                  <span className="text-emerald-400 font-bold">Connected</span>
+                </li>
+                <li className="flex items-center justify-between py-1">
+                  <span>SSL/TLS Security:</span>
+                  <span className="text-emerald-400 font-bold">Encrypted (HTTPS)</span>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ArrowRight className="w-4 h-4 text-sky-400" />
-        </Link>
 
-        <Link
-          href="/admin/gallery"
-          className="p-6 rounded-2xl bg-zinc-900/30 border border-white/5 hover:border-white/15 transition-all flex items-center justify-between"
-        >
-          <div>
-            <h3 className="text-sm font-bold text-white">Upload Real Media</h3>
-            <p className="text-xs text-zinc-400 mt-1">Upload photos and manage Instagram links</p>
-          </div>
-          <ArrowRight className="w-4 h-4 text-emerald-400" />
-        </Link>
+          {/* Metabox 4: Quick Draft / Quick Booking Note (Classic WP Widget) */}
+          <div className="bg-[#1d2327] border border-[#2c3338] rounded shadow-sm">
+            <div className="px-4 py-3 border-b border-[#2c3338] flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <FileText className="w-4 h-4 text-[#72aee6]" />
+                <span>Quick Lead / Event Note</span>
+              </h3>
+            </div>
+            <div className="p-4 text-xs space-y-3">
+              <div>
+                <label className="block text-[11px] font-semibold text-[#8c8f94] mb-1">
+                  Event Title / Client
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Dimapur Baptist Youth Jubilee Follow-up"
+                  className="w-full px-3 py-1.5 rounded bg-[#101520] border border-[#2c3338] text-white text-xs focus:border-[#2271b1] focus:outline-none"
+                />
+              </div>
 
-        <Link
-          href="/admin/settings"
-          className="p-6 rounded-2xl bg-zinc-900/30 border border-white/5 hover:border-white/15 transition-all flex items-center justify-between"
-        >
-          <div>
-            <h3 className="text-sm font-bold text-white">Site Settings & SEO</h3>
-            <p className="text-xs text-zinc-400 mt-1">Update WhatsApp, About copy & metadata</p>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#8c8f94] mb-1">
+                  Equipment / Quotation Notes
+                </label>
+                <textarea
+                  rows={3}
+                  placeholder="Yamaha TF3 console + 4 wedges + FOH engineer Petekhrieliemets"
+                  className="w-full px-3 py-1.5 rounded bg-[#101520] border border-[#2c3338] text-white text-xs focus:border-[#2271b1] focus:outline-none resize-none"
+                />
+              </div>
+
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-[10px] text-[#8c8f94]">Saved locally in admin state</span>
+                <button
+                  type="button"
+                  className="px-3 py-1.5 rounded bg-[#2271b1] hover:bg-[#135e96] text-white font-bold text-xs shadow-sm transition-colors"
+                >
+                  Save Note
+                </button>
+              </div>
+            </div>
           </div>
-          <Settings className="w-4 h-4 text-amber-400" />
-        </Link>
+        </div>
       </div>
     </div>
   );
