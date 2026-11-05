@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { fallbackSettings } from "@/lib/fallbackData";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -11,7 +12,22 @@ import {
   PhoneCall,
 } from "lucide-react";
 
-export const revalidate = 0;
+export const metadata: Metadata = {
+  title: "Book Sound Systems & Request Quotations in Nagaland",
+  description:
+    "Request a free quotation for concert sound system rental, 2-day church sound workshops, or custom flight cases in Dimapur, Medziphema & Kohima, Nagaland.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Book Sound System & Audio Services | UD Sounds Nagaland",
+    description:
+      "Get a customized quote for event sound rentals and church audio workshops across Nagaland.",
+    url: "/contact",
+  },
+};
+
+export const revalidate = 60;
 
 export default async function ContactPage({
   searchParams,

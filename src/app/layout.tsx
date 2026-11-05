@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "UD Sounds | Sound System Rental & Church Audio Workshops in Nagaland",
-    template: "%s | UD Sounds Nagaland",
+    template: "%s | UD Sounds",
   },
   description:
     "Official website for UD Sounds. Premier live sound reinforcement, concert audio system rentals, custom flight cases, and specialized 2-Day Church Sound System Management Workshops across Dimapur, Medziphema, Kohima, and Nagaland.",
@@ -43,9 +43,6 @@ export const metadata: Metadata = {
   creator: "UD Sounds",
   publisher: "UD Sounds",
   applicationName: "UD Sounds Pro Audio",
-  alternates: {
-    canonical: SITE_URL,
-  },
   robots: {
     index: true,
     follow: true,

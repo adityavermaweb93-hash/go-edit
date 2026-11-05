@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
@@ -29,6 +30,30 @@ import {
   Clock,
   MapPin,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "UD Sounds | Sound System Rental & Church Audio Workshops in Nagaland",
+  description:
+    "Official website for UD Sounds. Premier live sound reinforcement, concert audio system rentals, custom flight cases, and specialized 2-Day Church Sound System Management Workshops across Dimapur, Medziphema, Kohima, and Nagaland.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "UD Sounds | Sound System Rental & Church Audio Workshops in Nagaland",
+    description:
+      "Premier live sound reinforcement, custom flight cases, and specialized church sound management workshops in Dimapur, Medziphema, Kohima, and Nagaland.",
+    url: "/",
+    siteName: "UD Sounds",
+    images: [
+      {
+        url: "/media/gallery/town-baptist-youth-golden-jubilee.jpg",
+        width: 1200,
+        height: 630,
+        alt: "UD Sounds Live Sound Production in Nagaland",
+      },
+    ],
+  },
+};
 
 export const revalidate = 0; // Dynamic server-rendered from database
 

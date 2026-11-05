@@ -1,10 +1,26 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { fallbackVideos } from "@/lib/fallbackData";
 import InstagramEmbed from "@/components/InstagramEmbed";
 import { Film, VolumeX } from "lucide-react";
 
-export const revalidate = 0;
+export const metadata: Metadata = {
+  title: "Live Sound Mixing Reels & Audio Captures",
+  description:
+    "Watch official Instagram Reels and live sound capture from Town Baptist Church concerts, Yamaha TF3 board recordings, and live stage reinforcement in Nagaland.",
+  alternates: {
+    canonical: "/videos",
+  },
+  openGraph: {
+    title: "Live Sound Reels & Audio Captures | UD Sounds Nagaland",
+    description:
+      "Watch live sound mixing recordings, concert audio checks, and workshop highlights from UD Sounds.",
+    url: "/videos",
+  },
+};
+
+export const revalidate = 60;
 
 export default async function VideosPage() {
   let videos: any = fallbackVideos;

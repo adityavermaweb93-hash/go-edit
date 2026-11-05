@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
@@ -14,7 +15,22 @@ import {
   Instagram,
 } from "lucide-react";
 
-export const revalidate = 0;
+export const metadata: Metadata = {
+  title: "About Our Pro Audio Engineering & Church Training",
+  description:
+    "Learn about UD Sounds: premier live sound reinforcement, concert audio system rentals, custom flight cases, and specialized 2-Day Church Sound System Management Workshops across Dimapur, Medziphema & Kohima, Nagaland.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About UD Sounds | Audio Engineering & Church Training in Nagaland",
+    description:
+      "Premier live sound reinforcement, custom flight cases, and church audio management workshops in Nagaland.",
+    url: "/about",
+  },
+};
+
+export const revalidate = 60;
 
 export default async function AboutPage() {
   let settings: any = fallbackSettings;

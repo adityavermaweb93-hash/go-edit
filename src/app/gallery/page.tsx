@@ -1,10 +1,34 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { fallbackGallery } from "@/lib/fallbackData";
 import GalleryClient from "./GalleryClient";
 import { Camera, Info } from "lucide-react";
 
-export const revalidate = 0;
+export const metadata: Metadata = {
+  title: "Concert Audio & Workshop Photo Portfolio",
+  description:
+    "Explore authentic photos of live concert sound setups, church youth jubilees, Yamaha TF digital consoles, and custom flight cases across Nagaland.",
+  alternates: {
+    canonical: "/gallery",
+  },
+  openGraph: {
+    title: "Project Portfolio & Live Sound Gallery | UD Sounds Nagaland",
+    description:
+      "Explore authentic photos of live concert sound setups and workshops by UD Sounds.",
+    url: "/gallery",
+    images: [
+      {
+        url: "/media/gallery/town-baptist-youth-golden-jubilee.jpg",
+        width: 1200,
+        height: 630,
+        alt: "UD Sounds Event Gallery",
+      },
+    ],
+  },
+};
+
+export const revalidate = 60;
 
 export default async function GalleryPage() {
   let items: any = fallbackGallery;
