@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState("");
+  const [username, setUsername] = useState("adityavermaweb93@gmail.com");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -93,10 +93,10 @@ export default function AdminLoginPage() {
                 type="text"
                 required
                 autoComplete="username"
-                placeholder="admin"
+                placeholder="adityavermaweb93@gmail.com"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
               />
             </div>
           </div>
@@ -142,7 +142,7 @@ export default function AdminLoginPage() {
         <div className="mt-8 pt-6 border-t border-white/5 text-center">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5">
             <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-            <span>Default Seed: admin / Password123!</span>
+            <span>Default Admin: adityavermaweb93@gmail.com / Password123!</span>
           </div>
         </div>
       </div>

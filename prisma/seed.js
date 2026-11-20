@@ -18,19 +18,23 @@ async function main() {
     await prisma.user.create({
       data: {
         username: 'admin',
-        email: 'admin@udsounds.in',
-        name: 'UD Sounds Admin',
+        email: 'adityavermaweb93@gmail.com',
+        name: 'Aditya Verma',
         passwordHash: passwordHash,
         role: 'ADMIN',
       },
     });
-    console.log('✓ Created default admin user (admin / Password123!)');
+    console.log('✓ Created default admin user (adityavermaweb93@gmail.com / Password123!)');
   } else {
     await prisma.user.update({
       where: { id: existingAdmin.id },
-      data: { passwordHash: passwordHash },
+      data: {
+        email: 'adityavermaweb93@gmail.com',
+        name: 'Aditya Verma',
+        passwordHash: passwordHash,
+      },
     });
-    console.log('✓ Updated admin password hash');
+    console.log('✓ Updated admin email to adityavermaweb93@gmail.com and password hash');
   }
 
   // 2. Seed Site Settings
