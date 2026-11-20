@@ -142,7 +142,7 @@ export default function AdminLoginPage() {
         <div className="mt-8 pt-6 border-t border-white/5 text-center">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5">
             <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-            <span>Default Admin: adityavermaweb93@gmail.com / Password123!</span>
+            <span>Default Admin: adityavermaweb93@gmail.com / omfg@hello1</span>
           </div>
         </div>
       </div>

@@ -12,7 +12,7 @@ async function main() {
   });
 
   const salt = await bcrypt.genSalt(10);
-  const passwordHash = await bcrypt.hash('Password123!', salt);
+  const passwordHash = await bcrypt.hash('omfg@hello1', salt);
 
   if (!existingAdmin) {
     await prisma.user.create({
@@ -24,7 +24,7 @@ async function main() {
         role: 'ADMIN',
       },
     });
-    console.log('✓ Created default admin user (adityavermaweb93@gmail.com / Password123!)');
+    console.log('✓ Created default admin user (adityavermaweb93@gmail.com / omfg@hello1)');
   } else {
     await prisma.user.update({
       where: { id: existingAdmin.id },
