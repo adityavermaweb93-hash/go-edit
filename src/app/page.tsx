@@ -50,7 +50,7 @@ export default async function HomePage() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 w-fit shadow-xs">
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
               <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-800">
-                Live Audio Production & Engineering
+                {settings?.tagline || "Tour-Grade Sound System Rentals & Church Audio Workshops in Nagaland"}
               </span>
             </div>
 
@@ -65,7 +65,8 @@ export default async function HomePage() {
 
             {/* Short & Punchy Description */}
             <p className="text-zinc-600 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
-              Premium live sound reinforcement, concert rentals, custom touring flight cases, and hands-on audio workshops for churches and events across Nagaland.
+              {settings?.aboutShort ||
+                "Premium live sound reinforcement, concert rentals, custom touring flight cases, and hands-on audio workshops for churches and events across Nagaland."}
             </p>
 
             {/* CTAs */}
@@ -335,8 +336,21 @@ export default async function HomePage() {
               </p>
 
               <div className="space-y-3">
+                {settings?.whatsappNumber && (
+                  <a
+                    href={`https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                      "Hi UD Sounds! I would like to inquire about renting sound / booking an event."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-sm transition-all"
+                  >
+                    <span>Chat on WhatsApp ({settings.whatsappNumber})</span>
+                  </a>
+                )}
+
                 <a
-                  href="https://www.instagram.com/ud_sounds/"
+                  href={settings?.instagramUrl || "https://www.instagram.com/ud_sounds/"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-pink-500 hover:from-pink-500 hover:to-pink-400 shadow-sm transition-all"
@@ -349,7 +363,7 @@ export default async function HomePage() {
               <div className="mt-6 pt-5 border-t border-zinc-200 space-y-2.5 text-xs text-zinc-600">
                 <div className="flex items-center gap-2.5">
                   <MapPin className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>Dimapur, Medziphema & Kohima, Nagaland</span>
+                  <span>{settings?.city || "Dimapur"}, {settings?.state || "Nagaland"}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Clock className="w-4 h-4 text-emerald-600 shrink-0" />

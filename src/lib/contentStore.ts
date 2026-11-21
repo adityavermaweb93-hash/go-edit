@@ -316,6 +316,7 @@ export async function saveSiteDatabase(data: SiteDatabase): Promise<boolean> {
       await put(BLOB_CONTENT_FILENAME, jsonString, {
         access: "public",
         addRandomSuffix: false,
+        allowOverwrite: true,
       });
       blobSuccess = true;
       console.log("[BLOB PERSIST SUCCESS]: Site content updated in Vercel Blob storage.");

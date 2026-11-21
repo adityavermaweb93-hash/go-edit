@@ -1,9 +1,22 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Instagram, MapPin, Radio, Shield } from "lucide-react";
+import { getSiteSettings } from "@/lib/contentStore";
+import { Instagram, MapPin, Radio, Shield, Phone, Mail, MessageCircle } from "lucide-react";
 
-export default function Footer() {
+export default async function Footer() {
+  const settings = await getSiteSettings();
+
+  const businessName = settings?.businessName || "UD Sounds";
+  const aboutText =
+    settings?.aboutShort ||
+    "Professional live sound reinforcement, custom equipment flight cases, and specialized 2-day Sound System Management workshops for churches and institutions in Dimapur, Medziphema, Kohima, and Nagaland.";
+  const phone = settings?.phone || "+91 94360 12345";
+  const whatsapp = settings?.whatsappNumber || "919436012345";
+  const email = settings?.email || "adityavermaweb93@gmail.com";
+  const location = `${settings?.city || "Dimapur"}, ${settings?.state || "Nagaland"}`;
+  const instagramUrl = settings?.instagramUrl || "https://www.instagram.com/ud_sounds/";
+
   return (
     <footer className="relative bg-zinc-50 border-t border-zinc-200 text-zinc-600 overflow-hidden">
       {/* Subtle background glow */}
@@ -17,14 +30,14 @@ export default function Footer() {
               <div className="relative w-10 h-10 rounded-full overflow-hidden border border-zinc-300 bg-white shadow-sm">
                 <Image
                   src="/media/logo/ud-sounds-logo.jpg"
-                  alt="UD Sounds"
+                  alt={businessName}
                   fill
                   className="object-cover"
                 />
               </div>
               <div className="flex flex-col">
                 <span className="text-xl font-black tracking-wider text-zinc-950 uppercase group-hover:text-amber-600 transition-colors">
-                  UD Sounds
+                  {businessName}
                 </span>
                 <span className="text-[10px] tracking-widest uppercase text-zinc-500 font-semibold">
                   Audio Engineering & Workshops
@@ -33,13 +46,12 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-zinc-600 leading-relaxed max-w-sm">
-              Professional live sound reinforcement, custom equipment flight cases, and specialized 2-day
-              Sound System Management workshops for churches and institutions in Dimapur, Medziphema, Kohima, and Nagaland.
+              {aboutText}
             </p>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
-                href="https://www.instagram.com/ud_sounds/"
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100 transition-colors"
@@ -47,6 +59,20 @@ export default function Footer() {
                 <Instagram className="w-3.5 h-3.5" />
                 <span>@ud_sounds on Instagram</span>
               </a>
+
+              {whatsapp && (
+                <a
+                  href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                    "Hi UD Sounds! I would like to inquire about renting sound / booking an event."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>WhatsApp</span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -97,7 +123,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-zinc-950 transition-colors">
-                  About UD Sounds
+                  About {businessName}
                 </Link>
               </li>
               <li>
@@ -119,11 +145,19 @@ export default function Footer() {
             <div className="flex flex-col gap-2.5 text-sm">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" />
-                <span className="text-zinc-700">Dimapur, Medziphema & Kohima, Nagaland</span>
+                <span className="text-zinc-700">{location}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Radio className="w-4 h-4 text-amber-500 shrink-0" />
-                <span className="text-zinc-700">Live Audio & Church Sound</span>
+                <Phone className="w-4 h-4 text-amber-500 shrink-0" />
+                <a href={`tel:${phone.replace(/\s+/g, "")}`} className="text-zinc-700 hover:text-zinc-950">
+                  {phone}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-amber-500 shrink-0" />
+                <a href={`mailto:${email}`} className="text-zinc-700 hover:text-zinc-950 truncate max-w-[180px]">
+                  {email}
+                </a>
               </div>
               <div className="pt-2">
                 <Link
@@ -140,7 +174,7 @@ export default function Footer() {
 
         {/* Bottom divider and sub-footer */}
         <div className="mt-14 pt-8 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>© {new Date().getFullYear()} UD Sounds. Authentic brand identity sourced from @ud_sounds.</p>
+          <p>© {new Date().getFullYear()} {businessName}. Authentic brand identity sourced from @ud_sounds.</p>
           <div className="flex items-center gap-4">
             <Link href="/contact" className="hover:text-zinc-900 transition-colors">
               Privacy & Inquiries
