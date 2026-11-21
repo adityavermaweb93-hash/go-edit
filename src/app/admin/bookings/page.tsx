@@ -1,7 +1,7 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getBookings } from "@/lib/contentStore";
 import BookingsClient, { Booking } from "./BookingsClient";
 import { CalendarCheck } from "lucide-react";
 
@@ -13,20 +13,24 @@ export default async function AdminBookingsPage() {
     redirect("/admin/login");
   }
 
-  let enquiries: any[] = [];
-  try {
-    enquiries = await prisma.enquiry.findMany({
-      orderBy: { createdAt: "desc" },
-    });
-  } catch (err) {
-    console.warn("[ADMIN BOOKINGS DB FALLBACK]:", err);
-  }
+  const enquiries = await getBookings();
 
   // Convert dates to ISO strings for client component
   const serialized: Booking[] = enquiries.map((e) => ({
-    ...e,
-    createdAt: e.createdAt instanceof Date ? e.createdAt.toISOString() : String(e.createdAt || new Date()),
-    updatedAt: e.updatedAt instanceof Date ? e.updatedAt.toISOString() : String(e.updatedAt || new Date()),
+    id: e.id,
+    fullName: e.fullName,
+    email: e.email,
+    phone: e.phone,
+    serviceType: e.serviceType,
+    eventDate: e.eventDate || null,
+    eventLocation: e.eventLocation || null,
+    estimatedBudget: e.estimatedBudget || null,
+    message: e.message,
+    status: e.status,
+    adminNotes: e.adminNotes || null,
+    ipAddress: e.ipAddress || null,
+    createdAt: String(e.createdAt || new Date().toISOString()),
+    updatedAt: String(e.updatedAt || new Date().toISOString()),
   }));
 
   return (

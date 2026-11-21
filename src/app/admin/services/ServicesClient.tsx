@@ -140,7 +140,8 @@ export default function ServicesClient({
         body: JSON.stringify(payload),
       });
 
-      const savedItem = await res.json();
+      const data = await res.json();
+      const savedItem = data.service || data;
 
       if (isNew) {
         setServices([...services, savedItem]);

@@ -2,8 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { prisma } from "@/lib/prisma";
-import { fallbackSettings } from "@/lib/fallbackData";
+import { getSiteSettings } from "@/lib/contentStore";
 import {
   Volume2,
   GraduationCap,
@@ -30,18 +29,11 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function AboutPage() {
-  let settings: any = fallbackSettings;
-  try {
-    const dbSettings = await prisma.siteSetting.findUnique({
-      where: { id: "default" },
-    });
-    if (dbSettings) settings = dbSettings;
-  } catch (e) {
-    // Fallback to verified seed settings
-  }
+  const settings = await getSiteSettings();
 
   return (
     <div className="pt-28 pb-20 bg-white text-zinc-900 min-h-screen">

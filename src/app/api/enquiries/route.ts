@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
 import { EnquirySchema } from "@/lib/validation";
+import { createBooking } from "@/lib/contentStore";
+
+export const revalidate = 0;
 
 export async function POST(req: NextRequest) {
   try {
@@ -8,7 +10,6 @@ export async function POST(req: NextRequest) {
 
     // 1. Check anti-spam honeypot
     if (body.website_honeypot && body.website_honeypot.trim() !== "") {
-      // Silently accept bot submissions without writing to DB
       return NextResponse.json({ success: true, enquiryId: "mock-hp-id" }, { status: 200 });
     }
 
@@ -36,33 +37,26 @@ export async function POST(req: NextRequest) {
       req.headers.get("x-real-ip") ||
       "127.0.0.1";
 
-    // 3. Save Enquiry in SQLite / PostgreSQL Database via Prisma
-    let enquiryId = "enq-" + Date.now();
-    try {
-      const enquiry = await prisma.enquiry.create({
-        data: {
-          fullName: fullName.trim(),
-          email: email.trim().toLowerCase(),
-          phone: phone.trim(),
-          serviceType: serviceType.trim(),
-          eventDate: eventDate || null,
-          eventLocation: eventLocation ? eventLocation.trim() : null,
-          estimatedBudget: estimatedBudget ? estimatedBudget.trim() : null,
-          message: message.trim(),
-          status: "NEW",
-          ipAddress: ipAddress,
-        },
-      });
-      enquiryId = enquiry.id;
-      console.log(`[ENQUIRY CREATED] ID: ${enquiry.id} from ${enquiry.fullName} (${enquiry.serviceType})`);
-    } catch (dbErr) {
-      console.warn("[ENQUIRY DB SERVERLESS FALLBACK]: Database write skipped in stateless lambda preview.", dbErr);
-    }
+    // 3. Save Enquiry via persistent contentStore (backed by Vercel Blob)
+    const booking = await createBooking({
+      fullName: fullName.trim(),
+      email: email.trim().toLowerCase(),
+      phone: phone.trim(),
+      serviceType: serviceType.trim(),
+      eventDate: eventDate || null,
+      eventLocation: eventLocation ? eventLocation.trim() : null,
+      estimatedBudget: estimatedBudget ? estimatedBudget.trim() : null,
+      message: message.trim(),
+      status: "NEW",
+      ipAddress: ipAddress,
+    });
+
+    console.log(`[BOOKING CREATED] ID: ${booking.id} from ${booking.fullName} (${booking.serviceType})`);
 
     return NextResponse.json(
       {
         success: true,
-        enquiryId: enquiryId,
+        enquiryId: booking.id,
         message: "Enquiry successfully recorded in UD Sounds booking database.",
       },
       { status: 201 }

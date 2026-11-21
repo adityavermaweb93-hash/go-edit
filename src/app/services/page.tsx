@@ -2,8 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { prisma } from "@/lib/prisma";
-import { fallbackServices } from "@/lib/fallbackData";
+import { getServices, getSiteSettings } from "@/lib/contentStore";
 import {
   Volume2,
   CheckCircle2,
@@ -95,21 +94,12 @@ const faqs = [
   },
 ];
 
-export const revalidate = 60; // 1-minute ISR for fast Googlebot crawling and edge caching
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function ServicesPage() {
-  let services: any = fallbackServices;
-  try {
-    const dbServices = await prisma.service.findMany({
-      where: { isPublished: true },
-      orderBy: { displayOrder: "asc" },
-    });
-    if (dbServices && dbServices.length > 0) {
-      services = dbServices;
-    }
-  } catch (e) {
-    // Graceful fallback to verified fallbackServices
-  }
+  const allServices = await getServices();
+  const services = allServices.filter((s) => s.isPublished);
 
   // Schema.org Structured Data
   const breadcrumbJsonLd = {

@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getSiteDatabase } from "@/lib/contentStore";
 import {
   Gauge,
   Sliders,
@@ -36,50 +36,16 @@ export default async function AdminDashboardPage() {
     redirect("/admin/login");
   }
 
-  // Fetch metrics in parallel with graceful fallbacks
-  let totalEnquiries = 3;
-  let newEnquiriesCount = 1;
-  let contactedCount = 1;
-  let completedCount = 1;
-  let servicesCount = 4;
-  let projectsCount = 3;
-  let videosCount = 3;
-  let recentEnquiries: any[] = [];
+  const db = await getSiteDatabase();
 
-  try {
-    const [
-      dbTotal,
-      dbNew,
-      dbContacted,
-      dbCompleted,
-      dbServices,
-      dbProjects,
-      dbVideos,
-      dbEnquiries,
-    ] = await Promise.all([
-      prisma.enquiry.count(),
-      prisma.enquiry.count({ where: { status: "NEW" } }),
-      prisma.enquiry.count({ where: { status: "CONTACTED" } }),
-      prisma.enquiry.count({ where: { status: "COMPLETED" } }),
-      prisma.service.count(),
-      prisma.project.count(),
-      prisma.video.count(),
-      prisma.enquiry.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 5,
-      }),
-    ]);
-    totalEnquiries = dbTotal;
-    newEnquiriesCount = dbNew;
-    contactedCount = dbContacted;
-    completedCount = dbCompleted;
-    servicesCount = dbServices;
-    projectsCount = dbProjects;
-    videosCount = dbVideos;
-    recentEnquiries = dbEnquiries;
-  } catch (err) {
-    console.warn("[ADMIN DASHBOARD DB FALLBACK]:", err);
-  }
+  const totalEnquiries = db.enquiries.length;
+  const newEnquiriesCount = db.enquiries.filter((e) => e.status === "NEW").length;
+  const contactedCount = db.enquiries.filter((e) => e.status === "CONTACTED").length;
+  const completedCount = db.enquiries.filter((e) => e.status === "COMPLETED").length;
+  const servicesCount = db.services.length;
+  const projectsCount = db.projects.length;
+  const videosCount = db.videos.length;
+  const recentEnquiries = db.enquiries.slice(0, 5);
 
   return (
     <div className="space-y-6 text-[#c3c4c7]">

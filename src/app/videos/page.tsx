@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import { fallbackVideos } from "@/lib/fallbackData";
+import { getSiteDatabase } from "@/lib/contentStore";
 import InstagramEmbed from "@/components/InstagramEmbed";
 import { Film, VolumeX } from "lucide-react";
 
@@ -20,21 +19,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function VideosPage() {
-  let videos: any = fallbackVideos;
-  try {
-    const dbVideos = await prisma.video.findMany({
-      where: { isPublished: true },
-      orderBy: { displayOrder: "asc" },
-    });
-    if (dbVideos && dbVideos.length > 0) {
-      videos = dbVideos;
-    }
-  } catch (e) {
-    // Graceful fallback to verified fallbackVideos
-  }
+  const db = await getSiteDatabase();
+  const videos = db.videos.filter((v) => v.isPublished);
 
   return (
     <div className="pt-28 pb-20 bg-white text-zinc-900 min-h-screen">

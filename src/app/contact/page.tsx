@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import { fallbackSettings } from "@/lib/fallbackData";
+import { getSiteSettings } from "@/lib/contentStore";
 import EnquiryForm from "@/components/EnquiryForm";
 import {
   MessageSquare,
@@ -27,7 +26,8 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function ContactPage({
   searchParams,
@@ -35,18 +35,7 @@ export default async function ContactPage({
   searchParams: Promise<{ service?: string }>;
 }) {
   const { service } = await searchParams;
-
-  let settings: any = fallbackSettings;
-  try {
-    const dbSettings = await prisma.siteSetting.findUnique({
-      where: { id: "default" },
-    });
-    if (dbSettings) {
-      settings = dbSettings;
-    }
-  } catch (e) {
-    // Graceful fallback to verified fallbackSettings
-  }
+  const settings = await getSiteSettings();
 
   return (
     <div className="pt-28 pb-24 bg-white text-zinc-900 min-h-screen">

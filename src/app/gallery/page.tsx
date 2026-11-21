@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import { fallbackGallery } from "@/lib/fallbackData";
+import { getGalleryItems } from "@/lib/contentStore";
 import GalleryClient from "./GalleryClient";
 import { Camera, Info } from "lucide-react";
 
@@ -28,21 +27,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function GalleryPage() {
-  let items: any = fallbackGallery;
-  try {
-    const dbItems = await prisma.galleryItem.findMany({
-      where: { isPublished: true },
-      orderBy: { displayOrder: "asc" },
-    });
-    if (dbItems && dbItems.length > 0) {
-      items = dbItems;
-    }
-  } catch (e) {
-    // Graceful fallback to verified fallbackGallery
-  }
+  const allItems = await getGalleryItems();
+  const items = allItems.filter((item) => item.isPublished);
 
   return (
     <div className="pt-28 pb-20 bg-white text-zinc-900 min-h-screen">

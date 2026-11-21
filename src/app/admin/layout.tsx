@@ -1,6 +1,6 @@
 import React from "react";
 import { getAdminSession } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getSiteDatabase } from "@/lib/contentStore";
 import WordPressAdminShell from "@/components/WordPressAdminShell";
 
 export const metadata = {
@@ -18,34 +18,15 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
   const session = await getAdminSession();
+  const db = await getSiteDatabase();
 
-  let counts = {
-    enquiries: 3,
-    newEnquiries: 2,
-    services: 4,
-    projects: 3,
-    videos: 3,
+  const counts = {
+    enquiries: db.enquiries.length,
+    newEnquiries: db.enquiries.filter((e) => e.status === "NEW").length,
+    services: db.services.length,
+    projects: db.projects.length,
+    videos: db.videos.length,
   };
-
-  try {
-    const [eCount, newECount, sCount, pCount, vCount] = await Promise.all([
-      prisma.enquiry.count(),
-      prisma.enquiry.count({ where: { status: "NEW" } }),
-      prisma.service.count(),
-      prisma.project.count(),
-      prisma.video.count(),
-    ]);
-
-    counts = {
-      enquiries: eCount,
-      newEnquiries: newECount,
-      services: sCount,
-      projects: pCount,
-      videos: vCount,
-    };
-  } catch (e) {
-    // Graceful fallback counts
-  }
 
   return (
     <WordPressAdminShell

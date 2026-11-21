@@ -1,7 +1,7 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getSiteDatabase } from "@/lib/contentStore";
 import SettingsClient from "./SettingsClient";
 import { Settings } from "lucide-react";
 
@@ -13,18 +13,14 @@ export default async function AdminSettingsPage() {
     redirect("/admin/login");
   }
 
-  let settings: any = null;
-  let seo: any = [];
-  try {
-    const [dbSettings, dbSeo] = await Promise.all([
-      prisma.siteSetting.findUnique({ where: { id: "default" } }),
-      prisma.seoMetadata.findMany({ orderBy: { pageKey: "asc" } }),
-    ]);
-    settings = dbSettings;
-    seo = dbSeo;
-  } catch (err) {
-    console.warn("[ADMIN SETTINGS DB FALLBACK]:", err);
-  }
+  const db = await getSiteDatabase();
+
+  const seo = db.seo.map((s) => ({
+    ...s,
+    canonicalUrl: s.canonicalUrl || null,
+    ogImage: s.ogImage || null,
+    keywords: s.keywords || null,
+  }));
 
   return (
     <div className="space-y-8">
@@ -41,7 +37,7 @@ export default async function AdminSettingsPage() {
         </div>
       </div>
 
-      <SettingsClient initialSettings={settings} initialSeo={seo} />
+      <SettingsClient initialSettings={db.settings} initialSeo={seo} />
     </div>
   );
 }
