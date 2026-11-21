@@ -27,6 +27,7 @@ import {
   Menu,
   X,
   FileText,
+  CalendarCheck,
 } from "lucide-react";
 
 interface WordPressAdminShellProps {
@@ -87,13 +88,15 @@ export default function WordPressAdminShell({
       label: "CONTENT",
     },
     {
-      label: "Enquiries / Leads",
-      icon: Inbox,
-      href: "/admin/enquiries",
-      badge: counts.newEnquiries > 0 ? counts.newEnquiries : null,
+      label: "Event Bookings",
+      icon: CalendarCheck,
+      href: "/admin/bookings",
+      badge: counts.enquiries,
       subItems: [
-        { label: "All Enquiries", href: "/admin/enquiries" },
-        { label: "New Leads", href: "/admin/enquiries?status=NEW" },
+        { label: `All Bookings (${counts.enquiries})`, href: "/admin/bookings" },
+        { label: `Pending Review (${counts.newEnquiries})`, href: "/admin/bookings?status=NEW" },
+        { label: "Confirmed Events", href: "/admin/bookings?status=CONTACTED" },
+        { label: "Completed Events", href: "/admin/bookings?status=COMPLETED" },
       ],
     },
     {
@@ -186,18 +189,21 @@ export default function WordPressAdminShell({
             <ExternalLink className="w-3 h-3 opacity-60 ml-0.5" />
           </Link>
 
-          {/* Notification Leads Badge */}
+          {/* Top Admin Bar: Quick Event Bookings Count */}
           <Link
-            href="/admin/enquiries"
-            className="flex items-center gap-1.5 text-[#c3c4c7] hover:text-[#72aee6] hover:bg-[#13171a] px-2 py-0.5 rounded transition-colors"
+            href="/admin/bookings"
+            className="flex items-center gap-1.5 text-[#c3c4c7] hover:text-white hover:bg-[#13171a] px-2.5 py-0.5 rounded transition-colors text-xs font-semibold"
+            title="Total Event Bookings"
           >
-            <MessageSquare className="w-3.5 h-3.5" />
-            {counts.newEnquiries > 0 ? (
-              <span className="bg-[#d63638] text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full leading-none">
-                {counts.newEnquiries}
+            <CalendarCheck className="w-3.5 h-3.5 text-amber-400" />
+            <span className="hidden sm:inline">Bookings:</span>
+            <span className="bg-[#2271b1] text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full leading-none">
+              {counts.enquiries}
+            </span>
+            {counts.newEnquiries > 0 && (
+              <span className="bg-[#d63638] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none">
+                {counts.newEnquiries} new
               </span>
-            ) : (
-              <span className="text-[11px] opacity-70">0</span>
             )}
           </Link>
 

@@ -7,6 +7,7 @@ import Image from "next/image";
 import {
   LayoutDashboard,
   Inbox,
+  CalendarCheck,
   Sliders,
   Image as ImageIcon,
   Film,
@@ -21,7 +22,7 @@ import {
 
 const adminNavLinks = [
   { name: "Overview", href: "/admin", icon: LayoutDashboard },
-  { name: "Enquiries", href: "/admin/enquiries", icon: Inbox },
+  { name: "Event Bookings", href: "/admin/bookings", icon: CalendarCheck },
   { name: "Services", href: "/admin/services", icon: Sliders },
   { name: "Gallery", href: "/admin/gallery", icon: ImageIcon },
   { name: "Videos / Reels", href: "/admin/videos", icon: Film },

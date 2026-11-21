@@ -24,6 +24,8 @@ import {
   Calendar,
   MapPin,
   Sparkles,
+  CalendarCheck,
+  Eye,
 } from "lucide-react";
 
 export const revalidate = 0;
@@ -36,7 +38,9 @@ export default async function AdminDashboardPage() {
 
   // Fetch metrics in parallel with graceful fallbacks
   let totalEnquiries = 3;
-  let newEnquiriesCount = 2;
+  let newEnquiriesCount = 1;
+  let contactedCount = 1;
+  let completedCount = 1;
   let servicesCount = 4;
   let projectsCount = 3;
   let videosCount = 3;
@@ -46,6 +50,8 @@ export default async function AdminDashboardPage() {
     const [
       dbTotal,
       dbNew,
+      dbContacted,
+      dbCompleted,
       dbServices,
       dbProjects,
       dbVideos,
@@ -53,6 +59,8 @@ export default async function AdminDashboardPage() {
     ] = await Promise.all([
       prisma.enquiry.count(),
       prisma.enquiry.count({ where: { status: "NEW" } }),
+      prisma.enquiry.count({ where: { status: "CONTACTED" } }),
+      prisma.enquiry.count({ where: { status: "COMPLETED" } }),
       prisma.service.count(),
       prisma.project.count(),
       prisma.video.count(),
@@ -63,6 +71,8 @@ export default async function AdminDashboardPage() {
     ]);
     totalEnquiries = dbTotal;
     newEnquiriesCount = dbNew;
+    contactedCount = dbContacted;
+    completedCount = dbCompleted;
     servicesCount = dbServices;
     projectsCount = dbProjects;
     videosCount = dbVideos;
@@ -92,7 +102,81 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* ============================================================== */}
-      {/* 2. CLASSIC WORDPRESS "WELCOME PANEL"                           */}
+      {/* 2. EVENT BOOKINGS OVERVIEW: HOW MANY PEOPLE HAVE BOOKED EVENTS */}
+      {/* ============================================================== */}
+      <div className="bg-gradient-to-r from-[#1d2327] to-[#161c28] border-2 border-[#2271b1]/50 rounded-lg p-5 sm:p-6 shadow-md">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#2c3338]">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-xl bg-[#2271b1]/20 border border-[#2271b1]/40 flex items-center justify-center text-[#72aee6] shrink-0">
+              <CalendarCheck className="w-6 h-6" />
+            </div>
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#8c8f94] block">
+                Total People Who Booked Events
+              </span>
+              <div className="flex items-baseline gap-2.5">
+                <span className="text-3xl sm:text-4xl font-black text-white">
+                  {totalEnquiries}
+                </span>
+                <span className="text-sm font-bold text-emerald-400">
+                  People Booked
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <Link
+            href="/admin/bookings"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-[#2271b1] hover:bg-[#135e96] text-white font-bold text-xs shadow-md transition-colors"
+          >
+            <Eye className="w-4 h-4" />
+            <span>Open Event Bookings Menu →</span>
+          </Link>
+        </div>
+
+        {/* 4 Quick Breakdown Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+          <Link
+            href="/admin/bookings?status=NEW"
+            className="p-3 rounded bg-[#101520] border border-[#2c3338] hover:border-amber-500/50 transition-colors block"
+          >
+            <span className="text-[10px] uppercase font-bold text-[#8c8f94] block">Pending Review</span>
+            <span className="text-xl font-bold text-amber-400 mt-0.5 block">{newEnquiriesCount} People</span>
+            <span className="text-[10px] text-zinc-500">Needs contact</span>
+          </Link>
+
+          <Link
+            href="/admin/bookings?status=CONTACTED"
+            className="p-3 rounded bg-[#101520] border border-[#2c3338] hover:border-[#2271b1]/50 transition-colors block"
+          >
+            <span className="text-[10px] uppercase font-bold text-[#8c8f94] block">Confirmed Events</span>
+            <span className="text-xl font-bold text-[#72aee6] mt-0.5 block">{contactedCount} Events</span>
+            <span className="text-[10px] text-zinc-500">Dates confirmed</span>
+          </Link>
+
+          <Link
+            href="/admin/bookings?status=COMPLETED"
+            className="p-3 rounded bg-[#101520] border border-[#2c3338] hover:border-emerald-500/50 transition-colors block"
+          >
+            <span className="text-[10px] uppercase font-bold text-[#8c8f94] block">Completed Events</span>
+            <span className="text-xl font-bold text-emerald-400 mt-0.5 block">{completedCount} Events</span>
+            <span className="text-[10px] text-zinc-500">Successfully delivered</span>
+          </Link>
+
+          <div className="p-3 rounded bg-[#101520] border border-[#2c3338]">
+            <span className="text-[10px] uppercase font-bold text-[#8c8f94] block">Next Event Date</span>
+            <span className="text-sm font-bold text-white mt-1 block">
+              {recentEnquiries[0]?.eventDate || "Upcoming Dates"}
+            </span>
+            <span className="text-[10px] text-zinc-500">
+              {recentEnquiries[0]?.eventLocation || "Nagaland"}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* ============================================================== */}
+      {/* 3. CLASSIC WORDPRESS "WELCOME PANEL"                           */}
       {/* ============================================================== */}
       <div className="bg-[#1d2327] border border-[#2c3338] rounded p-4 sm:p-6 shadow-sm relative overflow-hidden">
         <div className="max-w-4xl">
@@ -233,9 +317,9 @@ export default async function AdminDashboardPage() {
                 </div>
 
                 <div className="flex items-center gap-2 text-[#c3c4c7]">
-                  <Inbox className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <Link href="/admin/enquiries" className="hover:text-[#72aee6] hover:underline">
-                    <strong>{totalEnquiries}</strong> Enquiries ({newEnquiriesCount} New)
+                  <CalendarCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Link href="/admin/bookings" className="hover:text-[#72aee6] hover:underline">
+                    <strong>{totalEnquiries}</strong> Event Bookings ({newEnquiriesCount} New)
                   </Link>
                 </div>
               </div>
@@ -249,18 +333,18 @@ export default async function AdminDashboardPage() {
             </div>
           </div>
 
-          {/* Metabox 2: Activity & Recent Inquiries */}
+          {/* Metabox 2: Activity & Recent Bookings */}
           <div className="bg-[#1d2327] border border-[#2c3338] rounded shadow-sm">
             <div className="px-4 py-3 border-b border-[#2c3338] flex items-center justify-between">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Activity className="w-4 h-4 text-[#72aee6]" />
-                <span>Recent Client Enquiries</span>
+                <CalendarCheck className="w-4 h-4 text-amber-400" />
+                <span>Recent Event Bookings</span>
               </h3>
               <Link
-                href="/admin/enquiries"
+                href="/admin/bookings"
                 className="text-xs text-[#72aee6] hover:underline"
               >
-                View All
+                View All Bookings ({totalEnquiries})
               </Link>
             </div>
             <div className="p-4 text-xs divide-y divide-[#2c3338]">
@@ -273,17 +357,19 @@ export default async function AdminDashboardPage() {
                         <span
                           className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
                             enq.status === "NEW"
-                              ? "bg-red-500/20 text-red-300 border border-red-500/30"
-                              : enq.status === "CONTACTED"
                               ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                              : enq.status === "CONTACTED"
+                              ? "bg-[#2271b1]/20 text-[#72aee6] border border-[#2271b1]/40"
                               : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
                           }`}
                         >
-                          {enq.status}
+                          {enq.status === "NEW" ? "PENDING" : enq.status}
                         </span>
                       </div>
                       <p className="text-[11px] text-[#8c8f94] mt-0.5">
-                        Interested in: <span className="text-zinc-300">{enq.serviceType}</span>
+                        {enq.eventDate ? `Date: ${enq.eventDate} • ` : ""}
+                        <span className="text-zinc-300">{enq.serviceType}</span>
+                        {enq.eventLocation ? ` in ${enq.eventLocation}` : ""}
                       </p>
                       <p className="text-[11px] text-zinc-400 mt-1 line-clamp-1 italic">
                         &quot;{enq.message}&quot;
@@ -291,8 +377,8 @@ export default async function AdminDashboardPage() {
                     </div>
 
                     <Link
-                      href="/admin/enquiries"
-                      className="px-2.5 py-1 rounded bg-[#2c3338] hover:bg-[#3c434a] text-[11px] text-[#c3c4c7] hover:text-white shrink-0 transition-colors"
+                      href="/admin/bookings"
+                      className="px-2.5 py-1 rounded bg-[#2271b1] hover:bg-[#135e96] text-[11px] text-white font-semibold shrink-0 transition-colors"
                     >
                       Inspect
                     </Link>
@@ -300,7 +386,7 @@ export default async function AdminDashboardPage() {
                 ))
               ) : (
                 <div className="py-6 text-center text-[#8c8f94]">
-                  No inquiries recorded yet. Test submissions from the public quote form will appear here.
+                  No event bookings recorded yet. Submissions from the public booking form will appear here.
                 </div>
               )}
             </div>
