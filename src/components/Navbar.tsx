@@ -105,9 +105,10 @@ export default function Navbar() {
               <Instagram className="w-5 h-5" />
             </a>
 
-            <Link
-              href="/contact"
-              className="relative inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white bg-zinc-950 hover:bg-zinc-800 shadow-md transition-all duration-200 active:scale-95"
+            <a
+              href="#rent-sound"
+              data-rent-sound="true"
+              className="relative inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white bg-zinc-950 hover:bg-zinc-800 shadow-md transition-all duration-200 active:scale-95 cursor-pointer"
             >
               {/* Waveform Equalizer Icon */}
               <svg
@@ -124,18 +125,19 @@ export default function Navbar() {
                 <line x1="16" y1="6" x2="16" y2="18" />
                 <line x1="20" y1="9" x2="20" y2="15" />
               </svg>
-              <span>Get a Quote</span>
-            </Link>
+              <span>Rent Sound</span>
+            </a>
           </div>
 
           {/* Mobile Actions: Quote + Hamburger Menu */}
           <div className="flex md:hidden items-center gap-2 shrink-0">
-            <Link
-              href="/contact"
-              className="px-3 py-1.5 rounded-full text-xs font-bold text-white bg-zinc-950 hover:bg-zinc-800 transition-colors"
+            <a
+              href="#rent-sound"
+              data-rent-sound="true"
+              className="px-3 py-1.5 rounded-full text-xs font-bold text-white bg-zinc-950 hover:bg-zinc-800 transition-colors cursor-pointer"
             >
-              Get a Quote
-            </Link>
+              Rent Sound
+            </a>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-1.5 rounded-lg text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
@@ -192,14 +194,15 @@ export default function Navbar() {
                   <span>Follow @ud_sounds on Instagram</span>
                 </a>
 
-                <Link
-                  href="/contact"
+                <a
+                  href="#rent-sound"
+                  data-rent-sound="true"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-full text-sm font-bold text-white bg-zinc-950 hover:bg-zinc-800 shadow-lg shadow-zinc-950/20 active:scale-[0.98] transition-transform"
+                  className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-full text-sm font-bold text-white bg-zinc-950 hover:bg-zinc-800 shadow-lg shadow-zinc-950/20 active:scale-[0.98] transition-transform cursor-pointer"
                 >
                   <Calendar className="w-4 h-4 text-amber-400" />
                   <span>Rent Your Sound Now</span>
-                </Link>
+                </a>
               </div>
             </div>
           </div>

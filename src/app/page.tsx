@@ -94,13 +94,14 @@ export default async function HomePage() {
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold text-white bg-zinc-950 hover:bg-zinc-800 shadow-md transition-all duration-200 active:scale-95 text-center"
+              <a
+                href="#rent-sound"
+                data-rent-sound="true"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold text-white bg-zinc-950 hover:bg-zinc-800 shadow-md transition-all duration-200 active:scale-95 text-center cursor-pointer"
               >
                 <Calendar className="w-4 h-4 text-amber-400" />
                 <span>Rent Your Sound Now</span>
-              </Link>
+              </a>
 
               <Link
                 href="/services"
