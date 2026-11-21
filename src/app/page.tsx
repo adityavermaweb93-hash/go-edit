@@ -147,6 +147,10 @@ export default async function HomePage() {
                     sizes="(max-width: 1024px) 100vw, 550px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md text-[10px] font-mono text-white flex items-center gap-1.5 border border-white/10">
+                    <Radio className="w-3 h-3 text-amber-400" />
+                    <span>Concert Stage Deployment</span>
+                  </span>
                 </div>
 
                 {/* Overlapping Callout Badge */}
@@ -168,6 +172,11 @@ export default async function HomePage() {
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 550px"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md text-[10px] font-mono text-white flex items-center gap-1.5 border border-white/10">
+                    <Sliders className="w-3 h-3 text-amber-400" />
+                    <span>Yamaha TF3 Live FOH Mixing</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -202,93 +211,137 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {/* 4 Crisp Cards */}
+        {/* 4 Crisp Cards With Real Media */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Card 1 */}
-          <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 flex items-center justify-center mb-4">
-                <Radio className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-zinc-950">Sound System Rental</h3>
-              <p className="text-xs text-zinc-600 mt-2 leading-relaxed">
-                Tour-grade line arrays, subwoofers, stage monitors, and wireless mic packages calibrated for concerts, jubilees, and festivals.
-              </p>
+          <div className="rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all overflow-hidden group">
+            <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
+              <Image
+                src="/media/gallery/pro-audio-live-sound-rig.jpg"
+                alt="UD Sounds Live Sound System Rental"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+              <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
+                Live Rental
+              </span>
             </div>
-            <div className="pt-4 mt-4 border-t border-zinc-200">
-              <Link
-                href="/services#sound-system-rental"
-                className="text-xs font-semibold text-zinc-950 hover:text-amber-600 flex items-center gap-1"
-              >
-                <span>Rental Details</span>
-                <span>&rarr;</span>
-              </Link>
+            <div className="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="text-base font-bold text-zinc-950">Sound System Rental</h3>
+                <p className="text-xs text-zinc-600 mt-2 leading-relaxed">
+                  Tour-grade line arrays, subwoofers, stage monitors, and wireless mic packages calibrated for concerts, jubilees, and festivals.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-zinc-200">
+                <Link
+                  href="/services#sound-system-rental"
+                  className="text-xs font-semibold text-zinc-950 hover:text-amber-600 flex items-center gap-1"
+                >
+                  <span>Rental Details</span>
+                  <span>&rarr;</span>
+                </Link>
+              </div>
             </div>
           </div>
 
           {/* Card 2 */}
-          <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 flex items-center justify-center mb-4">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-zinc-950">Church Audio Workshops</h3>
-              <p className="text-xs text-zinc-600 mt-2 leading-relaxed">
-                2-Day hands-on training for church sound crews covering gain staging, feedback elimination, and digital mixer operation (Yamaha TF).
-              </p>
+          <div className="rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all overflow-hidden group">
+            <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
+              <Image
+                src="/media/gallery/church-sound-workshop-banner.jpg"
+                alt="Church Audio Workshops by UD Sounds"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+              <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
+                2-Day Clinic
+              </span>
             </div>
-            <div className="pt-4 mt-4 border-t border-zinc-200">
-              <Link
-                href="/services#church-sound-system-management-workshop"
-                className="text-xs font-semibold text-zinc-950 hover:text-amber-600 flex items-center gap-1"
-              >
-                <span>Curriculum Details</span>
-                <span>&rarr;</span>
-              </Link>
+            <div className="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="text-base font-bold text-zinc-950">Church Audio Workshops</h3>
+                <p className="text-xs text-zinc-600 mt-2 leading-relaxed">
+                  2-Day hands-on training for church sound crews covering gain staging, feedback elimination, and digital mixer operation (Yamaha TF).
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-zinc-200">
+                <Link
+                  href="/services#church-sound-system-management-workshop"
+                  className="text-xs font-semibold text-zinc-950 hover:text-amber-600 flex items-center gap-1"
+                >
+                  <span>Curriculum Details</span>
+                  <span>&rarr;</span>
+                </Link>
+              </div>
             </div>
           </div>
 
           {/* Card 3 */}
-          <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 flex items-center justify-center mb-4">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-zinc-950">Custom Flight Cases</h3>
-              <p className="text-xs text-zinc-600 mt-2 leading-relaxed">
-                Heavy-duty road cases with aluminum extrusions and high-density foam, custom fabricated for mixing consoles and rack equipment.
-              </p>
+          <div className="rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all overflow-hidden group">
+            <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
+              <Image
+                src="/media/gallery/custom-flight-cases-gear.jpg"
+                alt="Custom Flight Cases for Audio Gear"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+              <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
+                Road Cases
+              </span>
             </div>
-            <div className="pt-4 mt-4 border-t border-zinc-200">
-              <Link
-                href="/services#sound-system-flight-cases-dealing"
-                className="text-xs font-semibold text-zinc-950 hover:text-amber-600 flex items-center gap-1"
-              >
-                <span>Case Specifications</span>
-                <span>&rarr;</span>
-              </Link>
+            <div className="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="text-base font-bold text-zinc-950">Custom Flight Cases</h3>
+                <p className="text-xs text-zinc-600 mt-2 leading-relaxed">
+                  Heavy-duty road cases with aluminum extrusions and high-density foam, custom fabricated for mixing consoles and rack equipment.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-zinc-200">
+                <Link
+                  href="/services#sound-system-flight-cases-dealing"
+                  className="text-xs font-semibold text-zinc-950 hover:text-amber-600 flex items-center gap-1"
+                >
+                  <span>Case Specifications</span>
+                  <span>&rarr;</span>
+                </Link>
+              </div>
             </div>
           </div>
 
           {/* Card 4 */}
-          <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 flex items-center justify-center mb-4">
-                <Sliders className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-zinc-950">FOH Live Mixing</h3>
-              <p className="text-xs text-zinc-600 mt-2 leading-relaxed">
-                Experienced front-of-house sound engineers providing crystal-clear vocal intelligibility, balanced acoustic mix, and disciplined stage monitoring.
-              </p>
+          <div className="rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all overflow-hidden group">
+            <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
+              <Image
+                src="/media/gallery/yamaha-tf3-live-mixing.jpg"
+                alt="Front of House Live Audio Mixing"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+              <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
+                FOH Mixing
+              </span>
             </div>
-            <div className="pt-4 mt-4 border-t border-zinc-200">
-              <Link
-                href="/services#foh-live-mixing-audio-engineering"
-                className="text-xs font-semibold text-zinc-950 hover:text-amber-600 flex items-center gap-1"
-              >
-                <span>Engineering Scope</span>
-                <span>&rarr;</span>
-              </Link>
+            <div className="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="text-base font-bold text-zinc-950">FOH Live Mixing</h3>
+                <p className="text-xs text-zinc-600 mt-2 leading-relaxed">
+                  Experienced front-of-house sound engineers providing crystal-clear vocal intelligibility, balanced acoustic mix, and disciplined stage monitoring.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-zinc-200">
+                <Link
+                  href="/services#foh-live-mixing-audio-engineering"
+                  className="text-xs font-semibold text-zinc-950 hover:text-amber-600 flex items-center gap-1"
+                >
+                  <span>Engineering Scope</span>
+                  <span>&rarr;</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -322,19 +375,19 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          {/* 3 Project Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {/* 6 Project Showcase Cards With Real Media & Brief Descriptions */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {/* Project 1 */}
             <div className="group rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md transition-all">
-              <div className="relative aspect-[16/10] w-full bg-zinc-100 overflow-hidden">
+              <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
                 <Image
                   src="/media/gallery/town-baptist-youth-golden-jubilee.jpg"
                   alt="Town Baptist Church Youth Golden Jubilee Concert"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-mono text-white">
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
                   Concert Deployment
                 </span>
               </div>
@@ -342,8 +395,8 @@ export default async function HomePage() {
                 <h3 className="text-sm font-bold text-zinc-950 line-clamp-1">
                   Town Baptist Church Youth Golden Jubilee
                 </h3>
-                <p className="text-xs text-zinc-600 mt-1 line-clamp-2">
-                  Multi-thousand-watt live sound reinforcement, line array coverage, and FOH console engineering.
+                <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+                  Multi-thousand-watt live sound reinforcement, line array coverage, and digital FOH console engineering.
                 </p>
                 <div className="flex items-center gap-1 text-[11px] font-mono text-zinc-500 mt-3 pt-3 border-t border-zinc-100">
                   <MapPin className="w-3 h-3 text-amber-500" />
@@ -354,15 +407,15 @@ export default async function HomePage() {
 
             {/* Project 2 */}
             <div className="group rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md transition-all">
-              <div className="relative aspect-[16/10] w-full bg-zinc-100 overflow-hidden">
+              <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
                 <Image
                   src="/media/gallery/medziphema-sound-workshop.jpg"
                   alt="Sound System Management Workshop at Mission Centre Medziphema"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-mono text-white">
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
                   Church Clinic
                 </span>
               </div>
@@ -370,7 +423,7 @@ export default async function HomePage() {
                 <h3 className="text-sm font-bold text-zinc-950 line-clamp-1">
                   Church Sound Workshop Medziphema
                 </h3>
-                <p className="text-xs text-zinc-600 mt-1 line-clamp-2">
+                <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed">
                   2-Day intensive training on digital mixers, gain staging, and feedback-free church acoustics.
                 </p>
                 <div className="flex items-center gap-1 text-[11px] font-mono text-zinc-500 mt-3 pt-3 border-t border-zinc-100">
@@ -382,28 +435,112 @@ export default async function HomePage() {
 
             {/* Project 3 */}
             <div className="group rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md transition-all">
-              <div className="relative aspect-[16/10] w-full bg-zinc-100 overflow-hidden">
+              <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
                 <Image
                   src="/media/gallery/yamaha-tf3-live-mixing.jpg"
                   alt="Yamaha TF Series Digital Audio Mixing"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-mono text-white">
-                  Audio Engineering
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
+                  FOH Live Mixing
                 </span>
               </div>
               <div className="p-5 text-left">
                 <h3 className="text-sm font-bold text-zinc-950 line-clamp-1">
-                  Digital Mixing Consoles & Gear
+                  Yamaha TF3 Live Digital Mixing
                 </h3>
-                <p className="text-xs text-zinc-600 mt-1 line-clamp-2">
-                  Yamaha TF series 32-channel digital consoles, custom flight cases, and multitrack capture.
+                <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+                  32-channel digital console operations with parametric EQ tuning and live stereo multitrack capture.
                 </p>
                 <div className="flex items-center gap-1 text-[11px] font-mono text-zinc-500 mt-3 pt-3 border-t border-zinc-100">
                   <MapPin className="w-3 h-3 text-amber-500" />
-                  <span>Touring Inventory</span>
+                  <span>Live Console Control</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Project 4 */}
+            <div className="group rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md transition-all">
+              <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
+                <Image
+                  src="/media/gallery/pro-audio-live-sound-rig.jpg"
+                  alt="Tour-Grade Live Sound Rig & Stage Deployment"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
+                  Stage Reinforcement
+                </span>
+              </div>
+              <div className="p-5 text-left">
+                <h3 className="text-sm font-bold text-zinc-950 line-clamp-1">
+                  Tour-Grade Speaker Rig & Subs
+                </h3>
+                <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+                  High-headroom point-source clusters, stage monitors, and subwoofers engineered for live bands.
+                </p>
+                <div className="flex items-center gap-1 text-[11px] font-mono text-zinc-500 mt-3 pt-3 border-t border-zinc-100">
+                  <MapPin className="w-3 h-3 text-amber-500" />
+                  <span>Live Concert Rigs</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Project 5 */}
+            <div className="group rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md transition-all">
+              <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
+                <Image
+                  src="/media/gallery/custom-flight-cases-gear.jpg"
+                  alt="Custom Aluminum Flight Cases for Audio Gear"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
+                  Custom Fabrication
+                </span>
+              </div>
+              <div className="p-5 text-left">
+                <h3 className="text-sm font-bold text-zinc-950 line-clamp-1">
+                  Custom Heavy-Duty Road Cases
+                </h3>
+                <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+                  Industrial aluminum extrusions, shockproof EVA foam, and steel latches tailored for audio consoles.
+                </p>
+                <div className="flex items-center gap-1 text-[11px] font-mono text-zinc-500 mt-3 pt-3 border-t border-zinc-100">
+                  <MapPin className="w-3 h-3 text-amber-500" />
+                  <span>Gear Protection</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Project 6 */}
+            <div className="group rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md transition-all">
+              <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
+                <Image
+                  src="/media/events/church-worship-live-band.png"
+                  alt="Church Worship Band Live Sound Production"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
+                  Sanctuary Audio
+                </span>
+              </div>
+              <div className="p-5 text-left">
+                <h3 className="text-sm font-bold text-zinc-950 line-clamp-1">
+                  Worship Band Stage Audio
+                </h3>
+                <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+                  Balanced acoustic mixing, vocal intelligibility, and disciplined stage monitoring for worship teams.
+                </p>
+                <div className="flex items-center gap-1 text-[11px] font-mono text-zinc-500 mt-3 pt-3 border-t border-zinc-100">
+                  <MapPin className="w-3 h-3 text-amber-500" />
+                  <span>Church Ministries</span>
                 </div>
               </div>
             </div>
