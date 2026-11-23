@@ -90,7 +90,7 @@ export async function requireAuth(req?: NextRequest): Promise<{ user: AdminPaylo
   }
 
   const payload = await verifySessionToken(token);
-  if (!payload || payload.role !== "ADMIN") {
+  if (!payload || !["ADMIN", "SUPERADMIN", "MANAGER"].includes(payload.role)) {
     return {
       error: NextResponse.json({ error: "Unauthorized: Invalid or expired session" }, { status: 401 }),
     };
