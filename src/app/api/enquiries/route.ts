@@ -26,7 +26,12 @@ export async function POST(req: NextRequest) {
       phone,
       serviceType,
       eventDate,
+      startTime,
+      endTime,
       eventLocation,
+      venue,
+      city,
+      estimatedAudience,
       estimatedBudget,
       message,
     } = parsed.data;
@@ -37,26 +42,32 @@ export async function POST(req: NextRequest) {
       req.headers.get("x-real-ip") ||
       "127.0.0.1";
 
-    // 3. Save Enquiry via persistent contentStore (backed by Vercel Blob)
+    // 3. Save Enquiry via persistent contentStore (backed by Neon PostgreSQL + Vercel Blob)
     const booking = await createBooking({
       fullName: fullName.trim(),
       email: email.trim().toLowerCase(),
       phone: phone.trim(),
       serviceType: serviceType.trim(),
       eventDate: eventDate || null,
-      eventLocation: eventLocation ? eventLocation.trim() : null,
+      startTime: startTime || null,
+      endTime: endTime || null,
+      venue: venue || eventLocation || null,
+      eventLocation: eventLocation || venue || null,
+      city: city || "Dimapur",
+      estimatedAudience: estimatedAudience || null,
       estimatedBudget: estimatedBudget ? estimatedBudget.trim() : null,
       message: message.trim(),
       status: "NEW",
       ipAddress: ipAddress,
     });
 
-    console.log(`[BOOKING CREATED] ID: ${booking.id} from ${booking.fullName} (${booking.serviceType})`);
+    console.log(`[BOOKING CREATED] Ref: ${booking.referenceNumber || booking.id} from ${booking.fullName} (${booking.serviceType})`);
 
     return NextResponse.json(
       {
         success: true,
         enquiryId: booking.id,
+        referenceNumber: booking.referenceNumber || `UDS-${booking.id.slice(0, 8).toUpperCase()}`,
         message: "Enquiry successfully recorded in UD Sounds booking database.",
       },
       { status: 201 }

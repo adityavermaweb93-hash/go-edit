@@ -28,6 +28,15 @@ import {
   X,
   FileText,
   CalendarCheck,
+  Calendar,
+  Package,
+  Receipt,
+  Users,
+  FileEdit,
+  Globe,
+  ShieldCheck,
+  Activity,
+  Database,
 } from "lucide-react";
 
 interface WordPressAdminShellProps {
@@ -79,42 +88,99 @@ export default function WordPressAdminShell({
       icon: Gauge,
       href: "/admin",
       subItems: [
-        { label: "Home", href: "/admin" },
+        { label: "Overview", href: "/admin" },
         { label: "Site Health", href: "/admin#health" },
       ],
     },
     {
       divider: true,
-      label: "CONTENT",
+      label: "OPERATIONS",
     },
     {
-      label: "Event Bookings",
+      label: "Bookings & Inquiries",
       icon: CalendarCheck,
       href: "/admin/bookings",
       badge: counts.enquiries,
       subItems: [
-        { label: `All Bookings (${counts.enquiries})`, href: "/admin/bookings" },
-        { label: `Pending Review (${counts.newEnquiries})`, href: "/admin/bookings?status=NEW" },
-        { label: "Confirmed Events", href: "/admin/bookings?status=CONTACTED" },
-        { label: "Completed Events", href: "/admin/bookings?status=COMPLETED" },
+        { label: `All Inquiries (${counts.enquiries})`, href: "/admin/bookings" },
+        { label: `Pending Action (${counts.newEnquiries})`, href: "/admin/bookings?status=NEW" },
+        { label: "Confirmed Bookings", href: "/admin/bookings?status=CONFIRMED" },
       ],
     },
     {
-      label: "Audio Services",
+      label: "Event Calendar",
+      icon: Calendar,
+      href: "/admin/calendar",
+      subItems: [
+        { label: "Schedule & Timeline", href: "/admin/calendar" },
+        { label: "Conflict Checker", href: "/admin/calendar" },
+      ],
+    },
+    {
+      label: "Equipment Inventory",
+      icon: Package,
+      href: "/admin/equipment",
+      subItems: [
+        { label: "Inventory List", href: "/admin/equipment" },
+        { label: "Add New Gear", href: "/admin/equipment#new" },
+      ],
+    },
+    {
+      label: "Quotations",
+      icon: FileText,
+      href: "/admin/quotations",
+      subItems: [
+        { label: "All Quotations", href: "/admin/quotations" },
+        { label: "Build New Quote", href: "/admin/quotations?new=true" },
+      ],
+    },
+    {
+      label: "Invoices & Billing",
+      icon: Receipt,
+      href: "/admin/invoices",
+      subItems: [
+        { label: "Invoice Ledger", href: "/admin/invoices" },
+        { label: "Record Payment", href: "/admin/invoices" },
+      ],
+    },
+    {
+      label: "Customers",
+      icon: Users,
+      href: "/admin/customers",
+      subItems: [
+        { label: "Client Directory", href: "/admin/customers" },
+        { label: "Churches & Organizations", href: "/admin/customers" },
+      ],
+    },
+    {
+      divider: true,
+      label: "SHOWCASE & CONTENT",
+    },
+    {
+      label: "Services",
       icon: Sliders,
       href: "/admin/services",
       subItems: [
         { label: "All Services", href: "/admin/services" },
-        { label: "Add New Service", href: "/admin/services#new" },
+        { label: "Add Service", href: "/admin/services#new" },
       ],
     },
     {
-      label: "Case Studies",
+      label: "Projects & Concerts",
       icon: FolderGit2,
       href: "/admin/projects",
       subItems: [
-        { label: "All Projects", href: "/admin/projects" },
-        { label: "Add New Project", href: "/admin/projects#new" },
+        { label: "All Case Studies", href: "/admin/projects" },
+        { label: "Add Project", href: "/admin/projects#new" },
+      ],
+    },
+    {
+      label: "Gallery Media",
+      icon: ImageIcon,
+      href: "/admin/gallery",
+      subItems: [
+        { label: "Media Library", href: "/admin/gallery" },
+        { label: "Upload Photo", href: "/admin/gallery#upload" },
       ],
     },
     {
@@ -122,31 +188,81 @@ export default function WordPressAdminShell({
       icon: Film,
       href: "/admin/videos",
       subItems: [
-        { label: "All Reels", href: "/admin/videos" },
+        { label: "All Videos", href: "/admin/videos" },
         { label: "Add Video Link", href: "/admin/videos#new" },
       ],
     },
     {
-      label: "Media Library",
-      icon: ImageIcon,
-      href: "/admin/gallery",
+      label: "Website Content",
+      icon: FileEdit,
+      href: "/admin/content",
       subItems: [
-        { label: "All Media", href: "/admin/gallery" },
-        { label: "Upload Asset", href: "/admin/gallery#upload" },
+        { label: "Hero Banner", href: "/admin/content" },
+        { label: "About UD Sounds", href: "/admin/content" },
+      ],
+    },
+    {
+      label: "Testimonials",
+      icon: MessageSquare,
+      href: "/admin/testimonials",
+      subItems: [
+        { label: "Client Reviews", href: "/admin/testimonials" },
+        { label: "Add Review", href: "/admin/testimonials" },
+      ],
+    },
+    {
+      label: "FAQs",
+      icon: HelpCircle,
+      href: "/admin/faqs",
+      subItems: [
+        { label: "All Questions", href: "/admin/faqs" },
+        { label: "Add New FAQ", href: "/admin/faqs" },
+      ],
+    },
+    {
+      label: "SEO Management",
+      icon: Globe,
+      href: "/admin/seo",
+      subItems: [
+        { label: "Meta Tags & SERP", href: "/admin/seo" },
       ],
     },
     {
       divider: true,
-      label: "CONFIGURATION",
+      label: "SYSTEM",
     },
     {
-      label: "Settings",
+      label: "Administrators",
+      icon: ShieldCheck,
+      href: "/admin/admins",
+      subItems: [
+        { label: "Users & Roles", href: "/admin/admins" },
+      ],
+    },
+    {
+      label: "Activity Logs",
+      icon: Activity,
+      href: "/admin/activity",
+      subItems: [
+        { label: "Audit Trail", href: "/admin/activity" },
+      ],
+    },
+    {
+      label: "Backup & Restore",
+      icon: Database,
+      href: "/admin/backup",
+      subItems: [
+        { label: "Export JSON", href: "/admin/backup" },
+        { label: "Restore Data", href: "/admin/backup" },
+      ],
+    },
+    {
+      label: "General Settings",
       icon: Settings,
       href: "/admin/settings",
       subItems: [
-        { label: "General", href: "/admin/settings" },
-        { label: "Contact Info", href: "/admin/settings#contact" },
-        { label: "SEO & Meta", href: "/admin/settings#seo" },
+        { label: "General & Contacts", href: "/admin/settings" },
+        { label: "Social Links", href: "/admin/settings#contact" },
       ],
     },
   ];

@@ -33,7 +33,11 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
     phone: "",
     serviceType: initialService || serviceOptions[0],
     eventDate: "",
+    startTime: "",
+    endTime: "",
     eventLocation: "",
+    city: "Dimapur",
+    estimatedAudience: "200-500",
     estimatedBudget: "",
     message: "",
     privacyConsent: false,
@@ -75,8 +79,9 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
         throw new Error(data.error || "Failed to submit enquiry. Please check your inputs.");
       }
 
+      const refNum = data.referenceNumber || (data.enquiryId ? `UDS-2026-${data.enquiryId.slice(0, 4).toUpperCase()}` : "UDS-2026-LIVE");
       setSuccess(
-        `Thank you, ${formData.fullName}! Your booking enquiry (Ref #${data.enquiryId.slice(0, 8)}) has been saved in our system. The UD Sounds team will contact you shortly via phone/WhatsApp or email.`
+        `Thank you, ${formData.fullName}! Your booking enquiry has been saved under Reference #${refNum}. The UD Sounds team will review equipment availability and contact you shortly via WhatsApp or phone.`
       );
       // Reset form
       setFormData({
@@ -85,7 +90,11 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
         phone: "",
         serviceType: serviceOptions[0],
         eventDate: "",
+        startTime: "",
+        endTime: "",
         eventLocation: "",
+        city: "Dimapur",
+        estimatedAudience: "200-500",
         estimatedBudget: "",
         message: "",
         privacyConsent: false,
@@ -227,7 +236,7 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             {/* Event Date */}
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
@@ -244,16 +253,64 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
               </div>
             </div>
 
-            {/* Event Location */}
+            {/* Start Time */}
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
-                Venue / City
+                Start Time
+              </label>
+              <input
+                type="time"
+                value={formData.startTime}
+                onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
+              />
+            </div>
+
+            {/* End Time */}
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                End Time
+              </label>
+              <input
+                type="time"
+                value={formData.endTime}
+                onChange={(e) => setFormData({ ...formData, endTime: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            {/* City / District */}
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                City / District
+              </label>
+              <select
+                value={formData.city}
+                onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
+              >
+                <option value="Dimapur">Dimapur</option>
+                <option value="Medziphema">Medziphema</option>
+                <option value="Chumoukedima">Chumoukedima</option>
+                <option value="Kohima">Kohima</option>
+                <option value="Mokokchung">Mokokchung</option>
+                <option value="Wokha">Wokha</option>
+                <option value="Other Nagaland">Other Nagaland</option>
+              </select>
+            </div>
+
+            {/* Specific Venue */}
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                Specific Venue
               </label>
               <div className="relative">
                 <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 <input
                   type="text"
-                  placeholder="e.g. Dimapur / Kohima"
+                  placeholder="e.g. Town Hall / Church"
                   value={formData.eventLocation}
                   onChange={(e) => setFormData({ ...formData, eventLocation: e.target.value })}
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 placeholder-zinc-400 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
@@ -261,26 +318,22 @@ export default function EnquiryForm({ initialService = "", whatsappNumber }: Enq
               </div>
             </div>
 
-            {/* Estimated Budget */}
+            {/* Estimated Audience */}
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
-                Estimated Budget (Optional)
+                Est. Audience
               </label>
-              <div className="relative">
-                <DollarSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
-                <select
-                  value={formData.estimatedBudget}
-                  onChange={(e) => setFormData({ ...formData, estimatedBudget: e.target.value })}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
-                >
-                  <option value="">Select range...</option>
-                  {budgetRanges.map((b) => (
-                    <option key={b} value={b} className="bg-white text-zinc-900">
-                      {b}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <select
+                value={formData.estimatedAudience}
+                onChange={(e) => setFormData({ ...formData, estimatedAudience: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-900 text-sm focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 focus:bg-white transition-all"
+              >
+                <option value="50-200">50 - 200 people</option>
+                <option value="200-500">200 - 500 people</option>
+                <option value="500-1500">500 - 1,500 people</option>
+                <option value="1500-3000">1,500 - 3,000 people</option>
+                <option value="3000+">3,000+ Concert setup</option>
+              </select>
             </div>
           </div>
 

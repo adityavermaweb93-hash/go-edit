@@ -143,7 +143,7 @@ export default async function AboutPage() {
               </div>
               <div className="pt-6 mt-6 border-t border-zinc-100">
                 <Link
-                  href="/services#sound-system-rental"
+                  href="/services/sound-system-rental"
                   className="text-xs font-semibold text-zinc-950 hover:text-amber-600 transition-colors"
                 >
                   Explore Rental Capabilities &rarr;
@@ -164,7 +164,7 @@ export default async function AboutPage() {
               </div>
               <div className="pt-6 mt-6 border-t border-zinc-100">
                 <Link
-                  href="/services#sound-system-flight-cases-dealing"
+                  href="/services/custom-flight-cases"
                   className="text-xs font-semibold text-amber-600 hover:text-amber-700 transition-colors"
                 >
                   Explore Flight Cases &rarr;
@@ -185,7 +185,7 @@ export default async function AboutPage() {
               </div>
               <div className="pt-6 mt-6 border-t border-zinc-100">
                 <Link
-                  href="/services#church-sound-system-management-workshop"
+                  href="/services/church-audio-workshops"
                   className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 transition-colors"
                 >
                   Explore Workshop Curriculum &rarr;

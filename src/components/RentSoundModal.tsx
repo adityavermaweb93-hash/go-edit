@@ -46,7 +46,11 @@ export default function RentSoundModal() {
     phone: "",
     email: "",
     eventDate: "",
+    startTime: "",
+    endTime: "",
     eventLocation: "",
+    city: "Dimapur",
+    estimatedAudience: "200-500",
     serviceType: serviceOptions[0],
     message: "",
     privacyConsent: true,
@@ -139,8 +143,9 @@ export default function RentSoundModal() {
         throw new Error(data.error || "Failed to submit rental request.");
       }
 
+      const refNum = data.referenceNumber || (data.enquiryId ? `UDS-2026-${data.enquiryId.slice(0, 4).toUpperCase()}` : "UDS-2026-LIVE");
       setSuccess(
-        `Your sound rental request has been received (Ref #${data.enquiryId.slice(0, 8)})! The UD Sounds team will contact you shortly via WhatsApp or Phone.`
+        `Your sound rental request has been received with Reference #${refNum}! The UD Sounds production team will reach out via WhatsApp / Phone to confirm equipment availability.`
       );
 
       // Reset form
@@ -149,7 +154,11 @@ export default function RentSoundModal() {
         phone: "",
         email: "",
         eventDate: "",
+        startTime: "",
+        endTime: "",
         eventLocation: "",
+        city: "Dimapur",
+        estimatedAudience: "200-500",
         serviceType: serviceOptions[0],
         message: "",
         privacyConsent: true,
@@ -340,8 +349,8 @@ export default function RentSoundModal() {
                     </div>
                   </div>
 
-                  {/* Row 2: Event Date & Venue / Town */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {/* Row 2: Event Date & Timing */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div>
                       <label className="block text-xs font-bold text-zinc-800 mb-1.5 uppercase tracking-wider">
                         Event Date
@@ -361,13 +370,65 @@ export default function RentSoundModal() {
 
                     <div>
                       <label className="block text-xs font-bold text-zinc-800 mb-1.5 uppercase tracking-wider">
-                        Venue / Location
+                        Start Time
+                      </label>
+                      <input
+                        type="time"
+                        value={formData.startTime}
+                        onChange={(e) =>
+                          setFormData({ ...formData, startTime: e.target.value })
+                        }
+                        className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 text-zinc-950 placeholder-zinc-400 text-xs focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-zinc-800 mb-1.5 uppercase tracking-wider">
+                        End Time
+                      </label>
+                      <input
+                        type="time"
+                        value={formData.endTime}
+                        onChange={(e) =>
+                          setFormData({ ...formData, endTime: e.target.value })
+                        }
+                        className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 text-zinc-950 placeholder-zinc-400 text-xs focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 3: Venue, City & Audience */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div className="sm:col-span-1">
+                      <label className="block text-xs font-bold text-zinc-800 mb-1.5 uppercase tracking-wider">
+                        City / District
+                      </label>
+                      <select
+                        value={formData.city}
+                        onChange={(e) =>
+                          setFormData({ ...formData, city: e.target.value })
+                        }
+                        className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 text-zinc-950 text-xs bg-white focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                      >
+                        <option value="Dimapur">Dimapur</option>
+                        <option value="Medziphema">Medziphema</option>
+                        <option value="Chumoukedima">Chumoukedima</option>
+                        <option value="Kohima">Kohima</option>
+                        <option value="Mokokchung">Mokokchung</option>
+                        <option value="Wokha">Wokha</option>
+                        <option value="Other Nagaland">Other Nagaland</option>
+                      </select>
+                    </div>
+
+                    <div className="sm:col-span-1">
+                      <label className="block text-xs font-bold text-zinc-800 mb-1.5 uppercase tracking-wider">
+                        Specific Venue
                       </label>
                       <div className="relative">
                         <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                         <input
                           type="text"
-                          placeholder="Dimapur, Kohima, Medziphema..."
+                          placeholder="e.g. Town Hall / Church"
                           value={formData.eventLocation}
                           onChange={(e) =>
                             setFormData({ ...formData, eventLocation: e.target.value })
@@ -375,6 +436,25 @@ export default function RentSoundModal() {
                           className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-zinc-200 text-zinc-950 placeholder-zinc-400 text-xs focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
                         />
                       </div>
+                    </div>
+
+                    <div className="sm:col-span-1">
+                      <label className="block text-xs font-bold text-zinc-800 mb-1.5 uppercase tracking-wider">
+                        Est. Audience
+                      </label>
+                      <select
+                        value={formData.estimatedAudience}
+                        onChange={(e) =>
+                          setFormData({ ...formData, estimatedAudience: e.target.value })
+                        }
+                        className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 text-zinc-950 text-xs bg-white focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                      >
+                        <option value="50-200">50 - 200 people</option>
+                        <option value="200-500">200 - 500 people</option>
+                        <option value="500-1500">500 - 1,500 people</option>
+                        <option value="1500-3000">1,500 - 3,000 people</option>
+                        <option value="3000+">3,000+ Concert setup</option>
+                      </select>
                     </div>
                   </div>
 

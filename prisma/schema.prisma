@@ -1,6 +1,7 @@
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 generator client {
@@ -8,34 +9,210 @@ generator client {
   binaryTargets = ["native", "rhel-openssl-3.0.x", "linux-arm64-openssl-3.0.x", "debian-openssl-3.0.x"]
 }
 
-model User {
-  id           String   @id @default(uuid())
-  username     String   @unique
-  email        String   @unique
+model AdminUser {
+  id           String        @id @default(uuid())
+  username     String        @unique
+  email        String        @unique
   passwordHash String
   name         String
-  role         String   @default("ADMIN")
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  role         String        @default("ADMIN") // "SUPERADMIN" | "ADMIN" | "OPERATOR"
+  isActive     Boolean       @default(true)
+  lastLogin    DateTime?
+  activityLogs ActivityLog[]
+  assignedBookings Booking[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 }
 
-model SiteSetting {
-  id             String   @id @default("default")
-  businessName   String   @default("UD Sounds")
-  tagline        String   @default("Professional Sound System Rental, Audio Engineering & Church Audio Workshops")
-  aboutShort     String   @default("UD Sounds is a premier sound system rental, pro audio provider, and acoustic training specialist based in Nagaland, serving churches, live concerts, and institutions with crystal-clear audio reinforcement.")
-  aboutStory     String   @default("Founded on a passion for pristine acoustic fidelity and reliable stage production, UD Sounds delivers professional sound system rentals, custom equipment flight cases, and specialized sound system management workshops for churches and institutions across Dimapur, Medziphema, Kohima, and the Northeast region.")
-  email          String   @default("contact@udsounds.in")
-  phone          String   @default("+91 98620 00000")
-  whatsappNumber String   @default("+91 98620 00000")
-  address        String   @default("Dimapur")
-  city           String   @default("Dimapur")
-  state          String   @default("Nagaland")
-  country        String   @default("India")
-  instagramUrl   String   @default("https://www.instagram.com/ud_sounds/")
-  primaryColor   String   @default("#38bdf8")
-  accentColor    String   @default("#f59e0b")
-  updatedAt      DateTime @updatedAt
+model Customer {
+  id               String      @id @default(uuid())
+  fullName         String
+  email            String?
+  phone            String      @unique
+  whatsappNumber   String?
+  organization     String?     // e.g. "Town Baptist Church"
+  address          String?
+  city             String?     @default("Dimapur")
+  state            String?     @default("Nagaland")
+  notes            String?
+  bookings         Booking[]
+  quotations       Quotation[]
+  invoices         Invoice[]
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+}
+
+model EquipmentCategory {
+  id          String      @id @default(uuid())
+  name        String      @unique // e.g. "Line Array Speakers", "Digital Mixing Consoles"
+  slug        String      @unique
+  description String?
+  iconName    String?     @default("Speaker")
+  displayOrder Int        @default(0)
+  equipment   Equipment[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Equipment {
+  id               String              @id @default(uuid())
+  name             String              // e.g. "Yamaha TF3 24-Channel Digital Console"
+  slug             String              @unique
+  brand            String              // e.g. "Yamaha", "JBL", "RCF", "Shure"
+  model            String?             // e.g. "TF3"
+  category         EquipmentCategory   @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId       String
+  description      String
+  specifications   String              @default("[]") // JSON array of string specs or key-value objects
+  mainImage        String
+  additionalImages String              @default("[]") // JSON array of URLs
+  totalQuantity    Int                 @default(1)
+  availableQuantity Int                @default(1)
+  rentalPrice      Decimal?            @db.Decimal(10, 2)
+  showPrice        Boolean             @default(false)
+  status           String              @default("AVAILABLE") // "AVAILABLE" | "RENTED" | "MAINTENANCE"
+  isFeatured       Boolean             @default(false)
+  displayOrder     Int                 @default(0)
+  metaTitle        String?
+  metaDescription  String?
+  bookingItems     BookingEquipment[]
+  allocations      EquipmentAllocation[]
+  blockedDates     BlockedDate[]
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+}
+
+model Booking {
+  id                String                @id @default(uuid())
+  referenceNumber   String                @unique // e.g. "UDS-2026-1042"
+  customer          Customer?             @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerId        String?
+  fullName          String
+  email             String
+  phone             String
+  serviceType       String                // "Sound System Rental", "Church Workshop", "Flight Cases", etc.
+  eventDate         String?               // ISO Date string YYYY-MM-DD
+  startTime         String?               // e.g. "10:00 AM"
+  endTime           String?               // e.g. "08:00 PM"
+  venue             String?               // e.g. "Town Hall"
+  city              String?               @default("Dimapur")
+  estimatedAudience String?               // e.g. "500-1000 people"
+  estimatedBudget   String?               // e.g. "₹50,000"
+  message           String
+  status            String                @default("NEW") // "NEW" | "CONTACTED" | "QUOTED" | "CONFIRMED" | "COMPLETED" | "CANCELLED"
+  assignedAdmin     AdminUser?            @relation(fields: [assignedAdminId], references: [id], onDelete: SetNull)
+  assignedAdminId   String?
+  adminNotes        String?
+  ipAddress         String?
+  equipmentItems    BookingEquipment[]
+  allocations       EquipmentAllocation[]
+  quotations        Quotation[]
+  invoices          Invoice[]
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+}
+
+model BookingEquipment {
+  id          String    @id @default(uuid())
+  booking     Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  bookingId   String
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  equipmentId String
+  quantity    Int       @default(1)
+  rate        Decimal?  @db.Decimal(10, 2)
+  notes       String?
+}
+
+model EquipmentAllocation {
+  id          String    @id @default(uuid())
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  equipmentId String
+  booking     Booking?  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  bookingId   String?
+  startDate   DateTime
+  endDate     DateTime
+  quantity    Int       @default(1)
+  notes       String?
+  status      String    @default("CONFIRMED") // "PENDING" | "CONFIRMED" | "RELEASED"
+  createdAt   DateTime  @default(now())
+}
+
+model BlockedDate {
+  id          String     @id @default(uuid())
+  startDate   DateTime
+  endDate     DateTime
+  reason      String     // e.g. "Scheduled Maintenance", "Private Rehearsal"
+  equipment   Equipment? @relation(fields: [equipmentId], references: [id], onDelete: SetNull)
+  equipmentId String?
+  isFullBlock Boolean    @default(false) // Blocks whole inventory if true
+  createdAt   DateTime   @default(now())
+}
+
+model Quotation {
+  id              String          @id @default(uuid())
+  quotationNumber String          @unique // e.g. "QUO-2026-001"
+  booking         Booking?        @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  bookingId       String?
+  customer        Customer?       @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerId      String?
+  clientName      String
+  clientPhone     String
+  clientEmail     String?
+  eventName       String?
+  eventDate       String?
+  eventVenue      String?
+  status          String          @default("DRAFT") // "DRAFT" | "SENT" | "ACCEPTED" | "REJECTED" | "EXPIRED"
+  subtotal        Decimal         @default(0) @db.Decimal(10, 2)
+  discount        Decimal         @default(0) @db.Decimal(10, 2)
+  transportFee    Decimal         @default(0) @db.Decimal(10, 2)
+  technicianFee   Decimal         @default(0) @db.Decimal(10, 2)
+  taxRate         Decimal         @default(0) @db.Decimal(5, 2) // percentage
+  taxAmount       Decimal         @default(0) @db.Decimal(10, 2)
+  totalAmount     Decimal         @default(0) @db.Decimal(10, 2)
+  validUntil      DateTime?
+  terms           String?
+  notes           String?
+  pdfUrl          String?
+  items           QuotationItem[]
+  invoices        Invoice[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model QuotationItem {
+  id          String    @id @default(uuid())
+  quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+  quotationId String
+  itemType    String    @default("EQUIPMENT") // "EQUIPMENT" | "SERVICE" | "LOGISTICS" | "LABOUR"
+  description String
+  quantity    Int       @default(1)
+  unitPrice   Decimal   @default(0) @db.Decimal(10, 2)
+  totalPrice  Decimal   @default(0) @db.Decimal(10, 2)
+}
+
+model Invoice {
+  id            String     @id @default(uuid())
+  invoiceNumber String     @unique // e.g. "INV-2026-001"
+  quotation     Quotation? @relation(fields: [quotationId], references: [id], onDelete: SetNull)
+  quotationId   String?
+  booking       Booking?   @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  bookingId     String?
+  customer      Customer?  @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerId    String?
+  clientName    String
+  clientPhone   String
+  clientEmail   String?
+  totalAmount   Decimal    @default(0) @db.Decimal(10, 2)
+  amountPaid    Decimal    @default(0) @db.Decimal(10, 2)
+  balanceDue    Decimal    @default(0) @db.Decimal(10, 2)
+  status        String     @default("PENDING") // "PENDING" | "PARTIALLY_PAID" | "PAID" | "CANCELLED"
+  dueDate       DateTime?
+  paymentDate   DateTime?
+  paymentMethod String?    // "CASH" | "BANK_TRANSFER" | "UPI"
+  notes         String?
+  pdfUrl        String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
 }
 
 model Service {
@@ -50,6 +227,24 @@ model Service {
   isPublished  Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+model Project {
+  id             String   @id @default(uuid())
+  title          String
+  slug           String   @unique
+  category       String   // e.g. "Concert", "Church Jubilee", "Workshop", "Conference"
+  clientOrChurch String?
+  location       String
+  eventDate      String?
+  description    String
+  highlights     String   @default("[]") // JSON array
+  coverImage     String
+  galleryImages  String   @default("[]") // JSON array
+  displayOrder   Int      @default(0)
+  isPublished    Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }
 
 model GalleryItem {
@@ -67,54 +262,19 @@ model GalleryItem {
   updatedAt     DateTime @updatedAt
 }
 
-model Project {
-  id             String   @id @default(uuid())
-  title          String
-  slug           String   @unique
-  category       String   // e.g. "Concert", "Workshop", "Church Jubilee", "Community"
-  clientOrChurch String?
-  location       String
-  eventDate      String?
-  description    String
-  highlights     String   @default("[]") // JSON array
-  coverImage     String
-  galleryImages  String   @default("[]") // JSON array
-  displayOrder   Int      @default(0)
-  isPublished    Boolean  @default(true)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-}
-
 model Video {
-  id            String   @id @default(uuid())
-  title         String
-  platform      String   @default("INSTAGRAM_REEL") // "INSTAGRAM_REEL" | "YOUTUBE"
-  embedUrl      String
-  postUrl       String
-  thumbnailUrl  String
-  description   String
-  duration      String?
-  displayOrder  Int      @default(0)
-  isPublished   Boolean  @default(true)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-}
-
-model Enquiry {
-  id              String   @id @default(uuid())
-  fullName        String
-  email           String
-  phone           String
-  serviceType     String
-  eventDate       String?
-  eventLocation   String?
-  estimatedBudget String?
-  message         String
-  status          String   @default("NEW") // "NEW" | "IN_REVIEW" | "CONTACTED" | "COMPLETED" | "ARCHIVED"
-  adminNotes      String?
-  ipAddress       String?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id           String   @id @default(uuid())
+  title        String
+  platform     String   @default("INSTAGRAM_REEL") // "INSTAGRAM_REEL" | "YOUTUBE"
+  embedUrl     String
+  postUrl      String
+  thumbnailUrl String
+  description  String
+  duration     String?
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 model Testimonial {
@@ -125,21 +285,74 @@ model Testimonial {
   content      String
   rating       Int      @default(5)
   avatarUrl    String?
-  isVerified   Boolean  @default(false)
+  isVerified   Boolean  @default(true)
   isPublished  Boolean  @default(true)
   displayOrder Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
 
+model FAQ {
+  id           String   @id @default(uuid())
+  question     String
+  answer       String
+  category     String   @default("General") // "General" | "Rentals" | "Workshops" | "Flight Cases"
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSetting {
+  id             String   @id @default("default")
+  businessName   String   @default("UD Sounds")
+  tagline        String   @default("Tour-Grade Sound System Rentals & Church Audio Workshops in Nagaland")
+  aboutShort     String   @default("UD Sounds delivers professional live sound system rentals, custom flight cases, and specialized 2-Day Church Sound System Management Workshops across Dimapur, Medziphema & Kohima.")
+  aboutStory     String   @default("Founded in Medziphema, Nagaland, UD Sounds provides top-tier audio engineering, tour-grade line array setups, and ministry-focused sound training for churches, concerts, and regional events.")
+  email          String   @default("adityavermaweb93@gmail.com")
+  phone          String   @default("+91 94360 12345")
+  whatsappNumber String   @default("919436012345")
+  address        String   @default("Ward 5, Near Daily Market")
+  city           String   @default("Medziphema")
+  state          String   @default("Nagaland")
+  country        String   @default("India")
+  instagramUrl   String   @default("https://instagram.com/ud_sounds")
+  primaryColor   String   @default("#d97706")
+  accentColor    String   @default("#111827")
+  updatedAt      DateTime @updatedAt
+}
+
+model PageContent {
+  id          String   @id @default(uuid())
+  pageKey     String   @unique // e.g. "home_hero", "about_mission", "rental_intro"
+  headline    String
+  subheadline String?
+  bodyText    String?
+  ctaText     String?
+  ctaLink     String?
+  mediaUrl    String?
+  updatedAt   DateTime @updatedAt
+}
+
 model SeoMetadata {
   id              String   @id @default(uuid())
-  pageKey         String   @unique // "home", "about", "services", "gallery", "videos", "contact"
+  pageKey         String   @unique // "home", "about", "services", "gallery", "videos", "contact", "equipment"
   metaTitle       String
   metaDescription String
   canonicalUrl    String?
   ogImage         String?
   keywords        String?
-  createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+}
+
+model ActivityLog {
+  id          String     @id @default(uuid())
+  admin       AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  adminId     String?
+  action      String     // e.g. "UPDATE_SETTINGS", "CREATE_SERVICE", "UPDATE_BOOKING_STATUS"
+  entity      String     // "Booking", "Equipment", "Settings", etc.
+  entityId    String?
+  description String
+  ipAddress   String?
+  createdAt   DateTime   @default(now())
 }

@@ -2,7 +2,12 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { getSiteDatabase } from "@/lib/contentStore";
+import {
+  getSiteDatabase,
+  getEquipmentList,
+  getTestimonials,
+  getFaqs,
+} from "@/lib/contentStore";
 import EnquiryForm from "@/components/EnquiryForm";
 import {
   Calendar,
@@ -17,6 +22,9 @@ import {
   Clock,
   MapPin,
   Sparkles,
+  HelpCircle,
+  Quote,
+  Star,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -32,7 +40,13 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function HomePage() {
-  const db = await getSiteDatabase();
+  const [db, equipment, testimonials, faqs] = await Promise.all([
+    getSiteDatabase(),
+    getEquipmentList({ featuredOnly: true }),
+    getTestimonials(),
+    getFaqs(),
+  ]);
+
   const settings = db.settings;
   const services = db.services.filter((s) => s.isPublished).sort((a, b) => a.displayOrder - b.displayOrder);
   const projects = db.projects.filter((p) => p.isPublished).sort((a, b) => a.displayOrder - b.displayOrder);
@@ -84,7 +98,7 @@ export default async function HomePage() {
                 href="/services"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-zinc-800 bg-white hover:bg-zinc-100 border border-zinc-300 shadow-xs transition-all duration-200 text-center"
               >
-                <span>Explore Services</span>
+                <span>Explore Our Services</span>
                 <ArrowRight className="w-4 h-4 text-zinc-600" />
               </Link>
             </div>
@@ -105,7 +119,7 @@ export default async function HomePage() {
               </span>
               <span className="px-3 py-1 rounded-full bg-zinc-50 border border-zinc-200 flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                Nagaland
+                {settings?.city || "Medziphema"}, Nagaland
               </span>
             </div>
           </div>
@@ -166,7 +180,7 @@ export default async function HomePage() {
       {/* 2. CORE SERVICES (4 SHORT, PUNCHY CARDS)                       */}
       {/* ============================================================== */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="services">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14 text-left">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 mb-2">
               <Sliders className="w-4 h-4" />
@@ -189,12 +203,12 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {/* Dynamic Services Cards Connected to Backend */}
+        {/* Dynamic Services Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.slice(0, 4).map((srv, idx) => (
             <div
               key={srv.id || idx}
-              className="rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all overflow-hidden group"
+              className="rounded-2xl bg-zinc-50 border border-zinc-200/90 shadow-xs flex flex-col justify-between hover:border-zinc-300 hover:shadow-md transition-all overflow-hidden group text-left"
             >
               <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
                 <Image
@@ -223,7 +237,15 @@ export default async function HomePage() {
                 </div>
                 <div className="pt-4 mt-4 border-t border-zinc-200">
                   <Link
-                    href={`/services#${srv.slug}`}
+                    href={
+                      idx === 0
+                        ? "/services/sound-system-rental"
+                        : idx === 1
+                        ? "/services/church-audio-workshops"
+                        : idx === 2
+                        ? "/services/custom-flight-cases"
+                        : "/services/foh-audio-engineering"
+                    }
                     className="text-xs font-semibold text-zinc-950 hover:text-amber-600 flex items-center gap-1"
                   >
                     <span>Rental Details</span>
@@ -237,9 +259,125 @@ export default async function HomePage() {
       </section>
 
       {/* ============================================================== */}
-      {/* 3. VERIFIED WORK & RECENT DEPLOYMENTS                          */}
+      {/* 3. EQUIPMENT HIGHLIGHTS (NEW SECTION)                          */}
       {/* ============================================================== */}
       <section className="py-16 sm:py-20 bg-zinc-50 border-t border-b border-zinc-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 mb-2">
+                <Radio className="w-4 h-4" />
+                <span>Tour-Grade Hardware</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-zinc-950 tracking-tight">
+                Equipment Highlights
+              </h2>
+              <p className="text-zinc-600 text-xs sm:text-sm mt-1.5 max-w-xl">
+                Bench-tested digital mixing consoles, concert subwoofers, and custom touring flight cases.
+              </p>
+            </div>
+
+            <Link
+              href="/equipment"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-950 hover:text-amber-600 transition-colors shrink-0"
+            >
+              <span>Explore Full Catalogue</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {equipment.slice(0, 4).map((item) => (
+              <Link
+                key={item.id}
+                href={`/equipment/${item.slug}`}
+                className="group rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md hover:border-zinc-300 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative aspect-[16/10] w-full bg-zinc-900">
+                    <Image
+                      src={item.mainImage}
+                      alt={item.name}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white">
+                      {item.brand}
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-sm font-bold text-zinc-950 line-clamp-1 group-hover:text-amber-600 transition-colors">
+                      {item.name}
+                    </h3>
+                    <p className="text-xs text-zinc-600 mt-1.5 line-clamp-2">{item.description}</p>
+                  </div>
+                </div>
+                <div className="p-5 pt-0">
+                  <div className="pt-3 border-t border-zinc-100 flex items-center justify-between text-xs font-semibold text-zinc-900 group-hover:text-amber-600">
+                    <span>Specs</span>
+                    <span>&rarr;</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* 4. WHY CHOOSE UD SOUNDS (NEW SECTION)                          */}
+      {/* ============================================================== */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-left">
+        <div className="max-w-2xl mb-12">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 mb-2">
+            <ShieldCheck className="w-4 h-4" />
+            <span>Proven Reliability</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-zinc-950 tracking-tight">
+            Why Event Organizers Choose UD Sounds
+          </h2>
+          <p className="text-zinc-600 text-xs sm:text-sm mt-2 leading-relaxed">
+            We treat audio as an engineered discipline. Here is how we guarantee acoustic clarity for your platform.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="p-8 rounded-3xl bg-zinc-50 border border-zinc-200">
+            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-5 font-black text-lg">
+              01
+            </div>
+            <h3 className="text-base font-bold text-zinc-950 mb-2">Acoustic Clarity Over Mere Volume</h3>
+            <p className="text-xs text-zinc-600 leading-relaxed">
+              We tune every system to the room. Using high-pass filters, precise parametric EQ, and gain staging, every vocal syllable is intelligible without painful harshness or ear fatigue.
+            </p>
+          </div>
+
+          <div className="p-8 rounded-3xl bg-zinc-50 border border-zinc-200">
+            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-5 font-black text-lg">
+              02
+            </div>
+            <h3 className="text-base font-bold text-zinc-950 mb-2">Ministry & Church Sensitivity</h3>
+            <p className="text-xs text-zinc-600 leading-relaxed">
+              We understand church jubilees, praise teams, and prayer summits. Our engineers work respectfully with choir coordinators, eliminating feedback without interrupting worship.
+            </p>
+          </div>
+
+          <div className="p-8 rounded-3xl bg-zinc-50 border border-zinc-200">
+            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-5 font-black text-lg">
+              03
+            </div>
+            <h3 className="text-base font-bold text-zinc-950 mb-2">Rugged Road-Tested Mobility</h3>
+            <p className="text-xs text-zinc-600 leading-relaxed">
+              All consoles and processors travel in custom shock-mount flight cases built in our own workshop, ensuring zero equipment failures during rough Northeast road transit.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* 5. VERIFIED WORK & RECENT DEPLOYMENTS                          */}
+      {/* ============================================================== */}
+      <section className="py-16 sm:py-20 bg-zinc-50 border-t border-b border-zinc-200 text-left">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
             <div>
@@ -264,45 +402,131 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          {/* Dynamic Project Showcase Cards Connected to Backend */}
+          {/* Dynamic Project Showcase Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {projects.slice(0, 6).map((proj, idx) => (
-              <div
+              <Link
                 key={proj.id || idx}
-                className="group rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md transition-all"
+                href={`/projects/${proj.slug}`}
+                className="group rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
               >
-                <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
-                  <Image
-                    src={proj.coverImage || "/media/gallery/town-baptist-youth-golden-jubilee.jpg"}
-                    alt={proj.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
-                    {proj.category || "Pro Audio"}
-                  </span>
+                <div>
+                  <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
+                    <Image
+                      src={proj.coverImage || "/media/gallery/town-baptist-youth-golden-jubilee.jpg"}
+                      alt={proj.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white border border-white/10">
+                      {proj.category || "Pro Audio"}
+                    </span>
+                  </div>
+                  <div className="p-5 text-left">
+                    <h3 className="text-sm font-bold text-zinc-950 line-clamp-1 group-hover:text-amber-600 transition-colors">
+                      {proj.title}
+                    </h3>
+                    <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed line-clamp-2">
+                      {proj.description}
+                    </p>
+                  </div>
                 </div>
-                <div className="p-5 text-left">
-                  <h3 className="text-sm font-bold text-zinc-950 line-clamp-1">
-                    {proj.title}
-                  </h3>
-                  <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed line-clamp-2">
-                    {proj.description}
-                  </p>
-                  <div className="flex items-center gap-1 text-[11px] font-mono text-zinc-500 mt-3 pt-3 border-t border-zinc-100">
+                <div className="p-5 pt-0">
+                  <div className="flex items-center gap-1 text-[11px] font-mono text-zinc-500 pt-3 border-t border-zinc-100">
                     <MapPin className="w-3 h-3 text-amber-500" />
                     <span>{proj.location || "Nagaland"}</span>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
       {/* ============================================================== */}
-      {/* 4. EVENT BOOKING & QUOTE FORM                                  */}
+      {/* 6. VERIFIED TESTIMONIALS SECTION (NEW)                         */}
+      {/* ============================================================== */}
+      {testimonials.length > 0 && (
+        <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-left">
+          <div className="max-w-2xl mb-12">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 mb-2">
+              <Quote className="w-4 h-4" />
+              <span>Organizer Feedback</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-zinc-950 tracking-tight">
+              Verified Client Impressions
+            </h2>
+            <p className="text-zinc-600 text-xs sm:text-sm mt-2">
+              Feedback from youth committees, church pastors, and concert organizers.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <div
+                key={t.id}
+                className="p-7 rounded-3xl bg-zinc-50 border border-zinc-200 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-1 text-amber-500 mb-3">
+                    {[...Array(t.rating || 5)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-amber-500" />
+                    ))}
+                  </div>
+                  <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed italic">
+                    "{t.content}"
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-zinc-200">
+                  <h4 className="text-xs font-bold text-zinc-950">{t.clientName}</h4>
+                  <p className="text-[11px] text-zinc-500">{t.role || t.organization || "Event Organizer"}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ============================================================== */}
+      {/* 7. FAQS SECTION (NEW)                                          */}
+      {/* ============================================================== */}
+      {faqs.length > 0 && (
+        <section className="py-16 sm:py-20 bg-zinc-50 border-t border-b border-zinc-200 text-left">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-xl mx-auto mb-12">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 mb-2">
+                <HelpCircle className="w-4 h-4" />
+                <span>Frequently Asked Questions</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-zinc-950 tracking-tight">
+                Rental & Workshop Questions
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {faqs.map((f, i) => (
+                <div
+                  key={f.id || i}
+                  className="p-6 rounded-2xl bg-white border border-zinc-200 shadow-xs"
+                >
+                  <h3 className="text-sm sm:text-base font-bold text-zinc-950 flex items-start gap-2.5">
+                    <span className="text-amber-600 font-mono text-xs mt-1">Q.</span>
+                    <span>{f.question}</span>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-600 mt-2 pl-5 leading-relaxed">
+                    {f.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ============================================================== */}
+      {/* 8. EVENT BOOKING & QUOTE FORM                                  */}
       {/* ============================================================== */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="quote-form">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -363,7 +587,7 @@ export default async function HomePage() {
               <div className="mt-6 pt-5 border-t border-zinc-200 space-y-2.5 text-xs text-zinc-600">
                 <div className="flex items-center gap-2.5">
                   <MapPin className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>{settings?.city || "Dimapur"}, {settings?.state || "Nagaland"}</span>
+                  <span>{settings?.city || "Medziphema"}, {settings?.state || "Nagaland"}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -388,7 +612,7 @@ export default async function HomePage() {
                 Empower your sanctuary audio volunteers with practical console training on your own mixers.
               </p>
               <Link
-                href="/services#church-sound-system-management-workshop"
+                href="/services/church-audio-workshops"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 hover:text-amber-700 mt-3"
               >
                 <span>Read Workshop Syllabus</span>

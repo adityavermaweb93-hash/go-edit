@@ -139,6 +139,63 @@ export default async function AdminDashboardPage() {
             </span>
           </div>
         </div>
+
+        {/* Business Platform Quick Launch Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-4 border-t border-[#2c3338] mt-4">
+          <Link
+            href="/admin/calendar"
+            className="p-2.5 rounded bg-[#101520] border border-[#2c3338] hover:border-amber-500 text-center transition-colors block group"
+          >
+            <Calendar className="w-4 h-4 text-amber-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+            <span className="text-xs font-bold text-white block">Calendar</span>
+            <span className="text-[10px] text-zinc-500 block">Dates & Conflicts</span>
+          </Link>
+
+          <Link
+            href="/admin/equipment"
+            className="p-2.5 rounded bg-[#101520] border border-[#2c3338] hover:border-amber-500 text-center transition-colors block group"
+          >
+            <Sliders className="w-4 h-4 text-amber-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+            <span className="text-xs font-bold text-white block">Inventory</span>
+            <span className="text-[10px] text-zinc-500 block">10 Categories</span>
+          </Link>
+
+          <Link
+            href="/admin/quotations"
+            className="p-2.5 rounded bg-[#101520] border border-[#2c3338] hover:border-amber-500 text-center transition-colors block group"
+          >
+            <FileText className="w-4 h-4 text-amber-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+            <span className="text-xs font-bold text-white block">Quotations</span>
+            <span className="text-[10px] text-zinc-500 block">PDF & WhatsApp</span>
+          </Link>
+
+          <Link
+            href="/admin/invoices"
+            className="p-2.5 rounded bg-[#101520] border border-[#2c3338] hover:border-amber-500 text-center transition-colors block group"
+          >
+            <Activity className="w-4 h-4 text-amber-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+            <span className="text-xs font-bold text-white block">Invoices</span>
+            <span className="text-[10px] text-zinc-500 block">Billing & Receipts</span>
+          </Link>
+
+          <Link
+            href="/admin/customers"
+            className="p-2.5 rounded bg-[#101520] border border-[#2c3338] hover:border-amber-500 text-center transition-colors block group"
+          >
+            <PenTool className="w-4 h-4 text-amber-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+            <span className="text-xs font-bold text-white block">Customers</span>
+            <span className="text-[10px] text-zinc-500 block">Client Profiles</span>
+          </Link>
+
+          <Link
+            href="/admin/content"
+            className="p-2.5 rounded bg-[#101520] border border-[#2c3338] hover:border-amber-500 text-center transition-colors block group"
+          >
+            <Sparkles className="w-4 h-4 text-amber-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+            <span className="text-xs font-bold text-white block">Website CMS</span>
+            <span className="text-[10px] text-zinc-500 block">Live Editors</span>
+          </Link>
+        </div>
       </div>
 
       {/* ============================================================== */}

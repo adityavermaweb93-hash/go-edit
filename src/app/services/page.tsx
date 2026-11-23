@@ -284,22 +284,50 @@ export default async function ServicesPage() {
                 )}
 
                 <div className="pt-3 flex flex-wrap items-center gap-4">
-                  <Link
-                    href={`/contact?service=${encodeURIComponent(service.title)}`}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold text-white bg-zinc-950 hover:bg-zinc-800 transition-all shadow-md active:scale-95"
+                  {service.slug === "sound-system-rental" && (
+                    <Link
+                      href="/services/sound-system-rental"
+                      className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-xs font-bold text-zinc-950 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-all text-amber-900"
+                    >
+                      <span>Dedicated Rental Specs</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                  {service.slug === "church-sound-system-management-workshop" && (
+                    <Link
+                      href="/services/church-audio-workshops"
+                      className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-xs font-bold text-zinc-950 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-all text-amber-900"
+                    >
+                      <span>Complete Workshop Syllabus</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                  {service.slug === "sound-system-flight-cases-dealing" && (
+                    <Link
+                      href="/services/custom-flight-cases"
+                      className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-xs font-bold text-zinc-950 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-all text-amber-900"
+                    >
+                      <span>Custom Flight Case Fabrication</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                  {service.slug === "foh-live-mixing-audio-engineering" && (
+                    <Link
+                      href="/services/foh-audio-engineering"
+                      className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-xs font-bold text-zinc-950 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-all text-amber-900"
+                    >
+                      <span>FOH Engineering Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+
+                  <a
+                    href="#rent-sound"
+                    data-rent-sound="true"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold text-white bg-zinc-950 hover:bg-zinc-800 transition-all shadow-md active:scale-95 cursor-pointer"
                   >
                     <Volume2 className="w-4 h-4 text-amber-400" />
                     <span>Request a Quote for This Service</span>
-                  </Link>
-
-                  <a
-                    href="https://www.instagram.com/ud_sounds/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-zinc-800 bg-white hover:bg-zinc-100 border border-zinc-300 transition-colors shadow-xs"
-                  >
-                    <span>View Related Posts on IG</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>

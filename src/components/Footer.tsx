@@ -81,13 +81,13 @@ export default async function Footer() {
             <h4 className="text-xs font-bold tracking-widest uppercase text-zinc-950">Services</h4>
             <ul className="flex flex-col gap-2 text-sm">
               <li>
-                <Link href="/services#sound-system-rental" className="hover:text-zinc-950 transition-colors">
+                <Link href="/services/sound-system-rental" className="hover:text-zinc-950 transition-colors">
                   Sound System Rental
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services#church-sound-system-management-workshop"
+                  href="/services/church-audio-workshops"
                   className="hover:text-zinc-950 transition-colors"
                 >
                   Church Audio Workshops
@@ -95,7 +95,7 @@ export default async function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services#sound-system-flight-cases-dealing"
+                  href="/services/custom-flight-cases"
                   className="hover:text-zinc-950 transition-colors"
                 >
                   Custom Flight Cases
@@ -103,10 +103,10 @@ export default async function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services#foh-live-mixing-audio-engineering"
+                  href="/services/foh-audio-engineering"
                   className="hover:text-zinc-950 transition-colors"
                 >
-                  FOH Live Mixing
+                  FOH Audio Engineering
                 </Link>
               </li>
             </ul>
@@ -117,13 +117,13 @@ export default async function Footer() {
             <h4 className="text-xs font-bold tracking-widest uppercase text-zinc-950">Explore</h4>
             <ul className="flex flex-col gap-2 text-sm">
               <li>
-                <Link href="/services" className="hover:text-zinc-950 transition-colors">
-                  Audio Services & Equipment
+                <Link href="/equipment" className="hover:text-zinc-950 transition-colors">
+                  Equipment Catalogue
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-zinc-950 transition-colors">
-                  About {businessName}
+                <Link href="/gallery" className="hover:text-zinc-950 transition-colors">
+                  Concert Gallery & Projects
                 </Link>
               </li>
               <li>
@@ -132,8 +132,13 @@ export default async function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-zinc-950 transition-colors">
-                  Get a Quote / Booking
+                <Link href="/about" className="hover:text-zinc-950 transition-colors">
+                  About {businessName}
+                </Link>
+              </li>
+              <li>
+                <Link href="/quote" className="hover:text-zinc-950 transition-colors">
+                  Request a Quotation
                 </Link>
               </li>
             </ul>
@@ -176,8 +181,12 @@ export default async function Footer() {
         <div className="mt-14 pt-8 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <p>© {new Date().getFullYear()} {businessName}. Authentic brand identity sourced from @ud_sounds.</p>
           <div className="flex items-center gap-4">
-            <Link href="/contact" className="hover:text-zinc-900 transition-colors">
-              Privacy & Inquiries
+            <Link href="/privacy" className="hover:text-zinc-900 transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="text-zinc-300">•</span>
+            <Link href="/terms" className="hover:text-zinc-900 transition-colors">
+              Terms & Conditions
             </Link>
             <span className="text-zinc-300">•</span>
             <Link

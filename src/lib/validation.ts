@@ -6,7 +6,12 @@ export const EnquirySchema = z.object({
   phone: z.string().min(7, "Please provide a valid phone or WhatsApp number").max(20),
   serviceType: z.string().min(2, "Please select an event or service type"),
   eventDate: z.string().optional().nullable(),
+  startTime: z.string().optional().nullable(),
+  endTime: z.string().optional().nullable(),
   eventLocation: z.string().max(150).optional().nullable(),
+  venue: z.string().max(150).optional().nullable(),
+  city: z.string().max(100).optional().nullable(),
+  estimatedAudience: z.string().max(100).optional().nullable(),
   estimatedBudget: z.string().max(100).optional().nullable(),
   message: z.string().min(10, "Message must be at least 10 characters").max(2000),
   privacyConsent: z.boolean().refine((val) => val === true, {

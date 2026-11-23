@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
 
     let user: any = null;
     try {
-      user = await prisma.user.findFirst({
+      user = await prisma.adminUser.findFirst({
         where: {
           OR: [
             { username: username },

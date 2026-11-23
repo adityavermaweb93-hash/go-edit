@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getBookings } from "@/lib/contentStore";
+
+export const revalidate = 0;
 
 export async function GET(req: NextRequest) {
   const auth = await requireAuth(req);
@@ -9,15 +11,6 @@ export async function GET(req: NextRequest) {
   const url = new URL(req.url);
   const status = url.searchParams.get("status");
 
-  const whereClause: any = {};
-  if (status && status !== "ALL") {
-    whereClause.status = status;
-  }
-
-  const enquiries = await prisma.enquiry.findMany({
-    where: whereClause,
-    orderBy: { createdAt: "desc" },
-  });
-
+  const enquiries = await getBookings(status && status !== "ALL" ? { status } : undefined);
   return NextResponse.json({ enquiries });
 }

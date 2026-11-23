@@ -9,9 +9,12 @@ import { Menu, X, Instagram, Calendar } from "lucide-react";
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
+  { name: "Equipment", href: "/equipment" },
+  { name: "Gallery", href: "/gallery" },
+  { name: "Videos", href: "/videos" },
   { name: "About", href: "/about" },
-  { name: "Videos / Reels", href: "/videos" },
-  { name: "Contact & Booking", href: "/contact" },
+  { name: "Quote", href: "/quote" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
