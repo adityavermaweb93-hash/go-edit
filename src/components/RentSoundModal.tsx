@@ -22,15 +22,16 @@ import {
 
 const serviceOptions = [
   "Sound System Rental",
+  "The Jam Room (Rehearse • Record • Perform)",
   "Sound System Management Workshop for Churches & Institutions",
   "Sound System & Custom Flight Cases",
   "Front of House (FOH) Live Mixing & Audio Engineering",
   "Other Pro Audio Inquiries",
 ];
 
-export function openRentSoundModal() {
+export function openRentSoundModal(initialData?: Record<string, any>) {
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("open-rent-sound-modal"));
+    window.dispatchEvent(new CustomEvent("open-rent-sound-modal", { detail: initialData }));
   }
 }
 
@@ -59,7 +60,14 @@ export default function RentSoundModal() {
 
   // Listen for global trigger events and hash anchors
   useEffect(() => {
-    const handleOpen = () => {
+    const handleOpen = (e?: Event) => {
+      const customEvt = e as CustomEvent;
+      if (customEvt && customEvt.detail) {
+        setFormData((prev) => ({
+          ...prev,
+          ...customEvt.detail,
+        }));
+      }
       setError(null);
       setIsOpen(true);
     };

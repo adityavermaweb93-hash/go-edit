@@ -25,6 +25,7 @@ import {
   HelpCircle,
   Quote,
   Star,
+  MessageCircle,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -121,6 +122,14 @@ export default async function HomePage() {
                 <MapPin className="w-3.5 h-3.5 text-amber-500" />
                 {settings?.city || "Medziphema"}, Nagaland
               </span>
+              <a
+                href="#jam-room"
+                data-jam-room="true"
+                className="px-3 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-950 font-bold flex items-center gap-1.5 hover:bg-amber-100 transition-colors cursor-pointer"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+                The Jam Room (New Launch)
+              </a>
             </div>
           </div>
 
@@ -171,6 +180,99 @@ export default async function HomePage() {
                   </span>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* NEW LAUNCH SPOTLIGHT: THE JAM ROOM BY UD SOUNDS                 */}
+      {/* ============================================================== */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto -mt-6 sm:-mt-8 mb-4 sm:mb-8 relative z-20">
+        <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 text-white p-6 sm:p-8 md:p-10 border border-amber-500/30 shadow-2xl overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 blur-3xl pointer-events-none" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 text-left">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <span>Newly Launched Studio in Dimapur</span>
+              </div>
+
+              <div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight uppercase">
+                  THE <span className="text-red-500">JAM ROOM</span> BY UD SOUNDS
+                </h2>
+                <p className="text-amber-400 font-semibold text-xs sm:text-sm mt-1">
+                  Rehearse • Record • Perform — Feel the Sound... Live the Experience...
+                </p>
+              </div>
+
+              <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed max-w-xl">
+                State-of-the-art acoustic rehearsal & recording facility in Kuda Village equipped with Pearl acoustic drum kit, Yamaha digital console, pro dynamic & condenser microphones, and acoustic soundproofing.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-zinc-300 pt-1">
+                <span className="flex items-center gap-1.5 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  Premium Sound Equipment
+                </span>
+                <span className="flex items-center gap-1.5 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  Professional Mic Setup
+                </span>
+                <span className="flex items-center gap-1.5 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  Private Sound Room
+                </span>
+                <span className="flex items-center gap-1.5 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  Bands, Choirs & Groups
+                </span>
+              </div>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a
+                  href="#jam-room"
+                  data-jam-room="true"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 shadow-md transition-all active:scale-95 text-center cursor-pointer"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>Open Jam Room Pop-up & Details</span>
+                </a>
+
+                <a
+                  href="https://wa.me/919436012345?text=Hi%20UD%20Sounds!%20I%20am%20interested%20in%20booking%20a%20slot%20at%20THE%20JAM%20ROOM%20(Kuda%20Village)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 shadow-sm transition-all text-center"
+                >
+                  <MessageCircle className="w-4 h-4 fill-white text-emerald-600" />
+                  <span>Book via WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col items-center justify-center">
+              <a
+                href="#jam-room"
+                data-jam-room="true"
+                className="relative w-full max-w-sm aspect-[4/5] rounded-2xl overflow-hidden border-2 border-amber-500/40 shadow-2xl group cursor-pointer block"
+              >
+                <Image
+                  src="/media/jam-room/the-jam-room-poster.jpg"
+                  alt="The Jam Room by UD Sounds Official Launch Poster"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 1024px) 100vw, 400px"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent flex items-end p-4">
+                  <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                    <span>Click to view launch poster & details</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
             </div>
           </div>
         </div>

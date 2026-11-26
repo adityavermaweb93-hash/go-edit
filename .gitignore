@@ -38,3 +38,7 @@ dev.db-journal
 .data
 .env*
 data-backup-*.json
+*.zip
+*.php
+msj-2027-calendar-popup/
+snippets-html-only.html

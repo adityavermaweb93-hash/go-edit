@@ -45,11 +45,35 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         scrolled || isOpen
-          ? "bg-white/98 border-b border-zinc-200 shadow-sm py-3"
-          : "bg-white/90 backdrop-blur-md border-b border-zinc-100 py-3.5 sm:py-4"
+          ? "bg-white/98 border-b border-zinc-200 shadow-sm"
+          : "bg-white/95 backdrop-blur-md border-b border-zinc-100"
       }`}
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Top Mini Announcement Bar for Jam Room */}
+      <div className="bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 text-white text-[11px] sm:text-xs py-1.5 px-3 sm:px-4 border-b border-amber-500/25 flex items-center justify-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+          <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-amber-500 text-zinc-950">
+            NEW
+          </span>
+        </div>
+        <p className="truncate text-zinc-300 font-medium">
+          <strong className="text-white">The Jam Room</strong> by UD Sounds is now open at Kuda Village, Dimapur!
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            if (typeof window !== "undefined") {
+              window.dispatchEvent(new CustomEvent("open-jam-room-modal"));
+            }
+          }}
+          className="ml-1 text-amber-400 hover:text-amber-300 font-bold underline underline-offset-2 shrink-0 cursor-pointer text-[11px]"
+        >
+          View & Book &rarr;
+        </button>
+      </div>
+
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
         <div className="flex items-center justify-between gap-4">
           {/* Brand Logo & Name */}
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
@@ -186,6 +210,23 @@ export default function Navbar() {
               })}
 
               <div className="pt-4 mt-2 border-t border-zinc-200 flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    if (typeof window !== "undefined") {
+                      window.dispatchEvent(new CustomEvent("open-jam-room-modal"));
+                    }
+                  }}
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-amber-950 bg-amber-400 hover:bg-amber-300 shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
+                >
+                  <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                  <span>The Jam Room (Kuda Village)</span>
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-black text-white">
+                    NEW
+                  </span>
+                </button>
+
                 <a
                   href="https://www.instagram.com/ud_sounds/"
                   target="_blank"

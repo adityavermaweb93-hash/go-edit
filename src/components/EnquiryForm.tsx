@@ -10,6 +10,7 @@ interface EnquiryFormProps {
 
 const serviceOptions = [
   "Sound System Rental",
+  "The Jam Room (Rehearse • Record • Perform)",
   "Sound System Management Workshop for Churches & Institutions",
   "Sound System & Custom Flight Cases",
   "Front of House (FOH) Live Mixing & Audio Engineering",

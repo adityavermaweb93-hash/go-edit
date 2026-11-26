@@ -95,6 +95,25 @@ export const fallbackServices = [
     displayOrder: 4,
     isPublished: true,
   },
+  {
+    id: "srv-5",
+    title: "The Jam Room (Rehearse • Record • Perform)",
+    slug: "the-jam-room-by-ud-sounds",
+    shortDesc:
+      "Acoustically treated private rehearsal and recording studio at The Courtyard, Kuda Village (Near Greenwood School), Dimapur.",
+    fullDesc:
+      "The Jam Room by UD Sounds is a dedicated pro audio facility built for bands, church worship teams, choirs, and solo artists to rehearse, record, and perform. Equipped with a Pearl acoustic drum kit, high-headroom PA speakers, Yamaha digital console, dynamic & condenser microphones, and comfortable isolation acoustics.",
+    features: JSON.stringify([
+      "Premium Sound Equipment & Yamaha digital mixing desk",
+      "Professional Mic Setup with vocal & instrument microphones",
+      "Private & comfortable acoustically isolated sound room",
+      "Pearl acoustic drum kit, keyboard feeds & guitar backline",
+      "Hourly rehearsal slots & multitrack live recording options",
+    ]),
+    imageUrl: "/media/jam-room/the-jam-room-poster.jpg",
+    displayOrder: 5,
+    isPublished: true,
+  },
 ];
 
 export const fallbackGallery = [

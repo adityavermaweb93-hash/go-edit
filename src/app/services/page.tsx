@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   MapPin,
   ChevronRight,
+  MessageCircle,
 } from "lucide-react";
 
 const SITE_URL =
@@ -216,6 +217,60 @@ export default async function ServicesPage() {
 
       {/* Services List */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 mb-24">
+        {/* NEW LAUNCH SPOTLIGHT: The Jam Room */}
+        <div className="rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 text-white p-6 sm:p-10 border border-amber-500/30 shadow-xl overflow-hidden relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <span>Newly Launched Facility</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
+                THE <span className="text-red-500">JAM ROOM</span> BY UD SOUNDS
+              </h2>
+              <p className="text-amber-400 font-semibold text-xs sm:text-sm">
+                Rehearse • Record • Perform — The Courtyard, Kuda Village (Near Greenwood School), Dimapur
+              </p>
+              <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                Professional private rehearsal & studio recording room featuring calibrated sound system equipment, pro mic setup, Pearl acoustic drums, Yamaha digital mixing desk, and comfortable acoustic treatment. Perfect for live bands, church worship teams, and gospel choirs.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <a
+                  href="#jam-room"
+                  data-jam-room="true"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 transition-all cursor-pointer"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>Open Jam Room Pop-up & Details</span>
+                </a>
+                <a
+                  href="https://wa.me/919436012345?text=Hi%20UD%20Sounds!%20I%20am%20interested%20in%20booking%20a%20slot%20at%20THE%20JAM%20ROOM%20(Kuda%20Village)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-all"
+                >
+                  <MessageCircle className="w-4 h-4 fill-white text-emerald-600" />
+                  <span>WhatsApp Inquiry</span>
+                </a>
+              </div>
+            </div>
+            <div className="lg:col-span-5 flex justify-center">
+              <a
+                href="#jam-room"
+                data-jam-room="true"
+                className="relative w-full max-w-xs aspect-[4/5] rounded-2xl overflow-hidden border border-amber-500/40 shadow-lg group cursor-pointer block"
+              >
+                <Image
+                  src="/media/jam-room/the-jam-room-poster.jpg"
+                  alt="The Jam Room Launch Poster"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="320px"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
         {services.map((service: any, index: number) => {
           let features: string[] = [];
           try {

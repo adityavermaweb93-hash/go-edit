@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RentSoundModal from "@/components/RentSoundModal";
+import JamRoomModal from "@/components/JamRoomModal";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes("localhost")
@@ -206,6 +207,7 @@ export default function RootLayout({
         <main className="min-h-screen overflow-x-hidden w-full max-w-[100vw]">{children}</main>
         <Footer />
         <RentSoundModal />
+        <JamRoomModal />
       </body>
     </html>
   );
