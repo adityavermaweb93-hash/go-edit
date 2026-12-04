@@ -1,0 +1,524 @@
+/* SDS Crane Services - Industrial Theme Styles */
+:root {
+	--sds-navy: #101C2C;
+	--sds-yellow: #F5B92E;
+	--sds-white: #FFFFFF;
+	--sds-grey: #F4F5F7;
+	--sds-charcoal: #202936;
+	--sds-muted: #5a6575;
+	--sds-border: #dde2e8;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	color: var(--sds-charcoal);
+	background: var(--sds-white);
+	line-height: 1.6;
+}
+
+.sds-container {
+	width: 100%;
+	max-width: 1220px;
+	margin: 0 auto;
+	padding: 0 20px;
+	box-sizing: border-box;
+}
+
+.sds-container--narrow {
+	max-width: 880px;
+}
+
+/* Header & Topbar */
+.sds-header {
+	position: sticky;
+	top: 0;
+	z-index: 999;
+	background: var(--sds-white);
+	box-shadow: 0 2px 14px rgba(16, 28, 44, 0.08);
+}
+
+.sds-topbar {
+	background: var(--sds-navy);
+	color: rgba(255, 255, 255, 0.88);
+	font-size: 0.82rem;
+	padding: 6px 0;
+}
+
+.sds-topbar__inner {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.sds-topbar__contacts {
+	display: flex;
+	gap: 18px;
+}
+
+.sds-topbar a {
+	color: var(--sds-yellow);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.sds-navbar {
+	padding: 12px 0;
+}
+
+.sds-navbar__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.sds-brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-decoration: none;
+	color: var(--sds-navy);
+}
+
+.sds-brand__logo {
+	width: 48px;
+	height: 48px;
+	object-fit: contain;
+	border-radius: 6px;
+}
+
+.sds-brand__text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.2;
+}
+
+.sds-brand__text strong {
+	font-size: 1.05rem;
+	font-weight: 800;
+}
+
+.sds-brand__text small {
+	font-size: 0.74rem;
+	color: var(--sds-muted);
+	font-weight: 600;
+}
+
+.sds-nav__list {
+	display: flex;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	gap: 20px;
+}
+
+.sds-nav__list a {
+	text-decoration: none;
+	color: var(--sds-navy);
+	font-weight: 600;
+	font-size: 0.92rem;
+	padding: 6px 2px;
+	border-bottom: 2px solid transparent;
+	transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sds-nav__list a:hover {
+	color: #0b1420;
+	border-bottom-color: var(--sds-yellow);
+}
+
+.sds-header__cta {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.sds-header__call {
+	color: var(--sds-navy);
+	font-weight: 700;
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+
+.sds-hamburger {
+	display: none;
+	background: transparent;
+	border: 1px solid var(--sds-border);
+	border-radius: 6px;
+	padding: 8px;
+	cursor: pointer;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.sds-hamburger span {
+	display: block;
+	width: 22px;
+	height: 2px;
+	background: var(--sds-navy);
+}
+
+/* Hero Section */
+.sds-hero {
+	position: relative;
+	min-height: 76vh;
+	display: flex;
+	align-items: center;
+	background-size: cover;
+	background-position: center;
+	color: var(--sds-white);
+	padding: 80px 0;
+}
+
+.sds-hero__overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(105deg, rgba(16, 28, 44, 0.9) 0%, rgba(16, 28, 44, 0.72) 55%, rgba(16, 28, 44, 0.45) 100%);
+}
+
+.sds-hero__content {
+	position: relative;
+	z-index: 2;
+	max-width: 760px;
+}
+
+.sds-eyebrow {
+	display: inline-block;
+	background: rgba(245, 185, 46, 0.16);
+	color: var(--sds-yellow);
+	border: 1px solid rgba(245, 185, 46, 0.4);
+	padding: 6px 14px;
+	border-radius: 999px;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	margin-bottom: 18px;
+}
+
+.sds-hero__title {
+	margin: 0 0 16px;
+	font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+	line-height: 1.12;
+	font-weight: 800;
+	color: var(--sds-white);
+	letter-spacing: -0.02em;
+}
+
+.sds-hero__subtitle {
+	margin: 0 0 28px;
+	font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+	color: rgba(255, 255, 255, 0.9);
+	max-width: 620px;
+}
+
+.sds-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+
+/* Sections */
+.sds-section {
+	padding: 72px 0;
+}
+
+.sds-section--white { background: var(--sds-white); }
+.sds-section--grey { background: var(--sds-grey); }
+.sds-section--navy { background: var(--sds-navy); color: var(--sds-white); }
+
+.sds-section__head {
+	text-align: center;
+	max-width: 700px;
+	margin: 0 auto 44px;
+}
+
+.sds-section__tag {
+	display: inline-block;
+	color: var(--sds-navy);
+	background: rgba(245, 185, 46, 0.22);
+	padding: 4px 12px;
+	border-radius: 4px;
+	font-size: 0.78rem;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	margin-bottom: 10px;
+}
+
+.sds-section__title {
+	margin: 0 0 12px;
+	font-size: clamp(1.7rem, 3vw, 2.35rem);
+	color: var(--sds-navy);
+	line-height: 1.2;
+}
+
+.sds-section__sub {
+	margin: 0;
+	color: var(--sds-muted);
+	font-size: 1.02rem;
+}
+
+.sds-section__cta {
+	text-align: center;
+	margin-top: 36px;
+}
+
+/* Split Intro */
+.sds-split {
+	display: grid;
+	grid-template-columns: 1.1fr 0.9fr;
+	gap: 44px;
+	align-items: center;
+}
+
+.sds-lead {
+	color: var(--sds-charcoal);
+	font-size: 1.02rem;
+	line-height: 1.75;
+	margin: 0 0 24px;
+}
+
+.sds-split__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.sds-split__media img {
+	width: 100%;
+	border-radius: 12px;
+	box-shadow: 0 18px 40px rgba(16, 28, 44, 0.14);
+	object-fit: cover;
+	max-height: 460px;
+	display: block;
+}
+
+/* Why Choose Us Pillars */
+.sds-pillar-card {
+	background: var(--sds-grey);
+	border: 1px solid var(--sds-border);
+	border-radius: 10px;
+	padding: 26px;
+	transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sds-pillar-card:hover {
+	transform: translateY(-3px);
+	border-color: var(--sds-yellow);
+}
+
+.sds-pillar-num {
+	display: inline-block;
+	font-size: 0.85rem;
+	font-weight: 800;
+	color: var(--sds-navy);
+	background: var(--sds-yellow);
+	padding: 4px 10px;
+	border-radius: 4px;
+	margin-bottom: 12px;
+}
+
+.sds-pillar-card h3 {
+	margin: 0 0 8px;
+	color: var(--sds-navy);
+	font-size: 1.15rem;
+}
+
+.sds-pillar-card p {
+	margin: 0;
+	color: var(--sds-muted);
+	font-size: 0.94rem;
+}
+
+/* CTA Banner */
+.sds-cta-banner {
+	text-align: center;
+}
+
+.sds-cta-banner h2 {
+	color: var(--sds-white);
+	font-size: clamp(1.7rem, 3vw, 2.4rem);
+	margin: 0 0 12px;
+}
+
+.sds-cta-banner p {
+	color: rgba(255, 255, 255, 0.85);
+	margin: 0 0 28px;
+	font-size: 1.05rem;
+}
+
+.sds-cta-banner__actions {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+
+/* Page Banner & Contact */
+.sds-page-banner {
+	background: var(--sds-navy);
+	color: var(--sds-white);
+	padding: 56px 0;
+}
+
+.sds-page-banner h1 {
+	margin: 0 0 8px;
+	color: var(--sds-white);
+}
+
+.sds-page-banner p {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.sds-contact-grid {
+	display: grid;
+	grid-template-columns: 0.85fr 1.15fr;
+	gap: 32px;
+	align-items: start;
+}
+
+.sds-contact-info {
+	background: var(--sds-white);
+	border: 1px solid var(--sds-border);
+	border-radius: 10px;
+	padding: 28px;
+}
+
+/* Footer */
+.sds-footer {
+	background: var(--sds-navy);
+	color: rgba(255, 255, 255, 0.82);
+	padding-top: 56px;
+}
+
+.sds-footer__grid {
+	display: grid;
+	grid-template-columns: 1.3fr 0.8fr 0.9fr 1.2fr;
+	gap: 32px;
+	padding-bottom: 44px;
+}
+
+.sds-footer__brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.sds-footer__brand h3,
+.sds-footer h4 {
+	color: var(--sds-white);
+	margin: 0 0 14px;
+}
+
+.sds-footer__brand h3 {
+	margin: 0;
+}
+
+.sds-footer__links,
+.sds-footer__contact {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+	font-size: 0.92rem;
+}
+
+.sds-footer a {
+	color: rgba(255, 255, 255, 0.85);
+	text-decoration: none;
+}
+
+.sds-footer a:hover {
+	color: var(--sds-yellow);
+}
+
+.sds-footer__socials {
+	display: flex;
+	gap: 14px;
+	margin-top: 16px;
+}
+
+.sds-footer__socials a {
+	color: var(--sds-yellow);
+	font-weight: 600;
+	font-size: 0.88rem;
+}
+
+.sds-footer__bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	padding: 18px 0;
+	text-align: center;
+	font-size: 0.86rem;
+}
+
+.sds-footer__bottom p {
+	margin: 0;
+}
+
+@media (max-width: 1024px) {
+	.sds-header__call {
+		display: none;
+	}
+
+	.sds-nav {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		background: var(--sds-white);
+		border-top: 1px solid var(--sds-border);
+		box-shadow: 0 12px 24px rgba(16, 28, 44, 0.12);
+		padding: 16px 20px;
+	}
+
+	.sds-nav.is-open {
+		display: block;
+	}
+
+	.sds-nav__list {
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.sds-hamburger {
+		display: flex;
+	}
+
+	.sds-split,
+	.sds-contact-grid,
+	.sds-footer__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 640px) {
+	.sds-topbar {
+		display: none;
+	}
+
+	.sds-header__quote {
+		padding: 9px 14px;
+		font-size: 0.85rem;
+	}
+
+	.sds-hero {
+		min-height: 62vh;
+		padding: 56px 0;
+	}
+
+	.sds-section {
+		padding: 52px 0;
+	}
+}

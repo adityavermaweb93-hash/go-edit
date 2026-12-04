@@ -6,15 +6,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**.cdninstagram.com",
+        hostname: "sdscraneservices.in",
       },
       {
         protocol: "https",
-        hostname: "**.fbcdn.net",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
+        hostname: "**.sdscraneservices.in",
       },
     ],
   },

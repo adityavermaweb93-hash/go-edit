@@ -9,17 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#090a0f",
-        surface: "#11131a",
-        surfaceElevated: "#181a24",
-        surfaceBorder: "rgba(255, 255, 255, 0.08)",
-        brand: {
-          blue: "#38bdf8",
-          blueDark: "#0284c7",
-          amber: "#f59e0b",
-          amberDark: "#d97706",
-          charcoal: "#18181b",
-          dark: "#0a0b10",
+        sds: {
+          navy: "#101C2C",
+          navyLight: "#1b2d45",
+          yellow: "#F5B92E",
+          yellowHover: "#e0a61d",
+          grey: "#F4F5F7",
+          charcoal: "#202936",
+          muted: "#5a6575",
+          border: "#dde2e8",
         },
       },
       fontFamily: {
@@ -32,9 +30,6 @@ const config: Config = {
           "Arial",
           "sans-serif",
         ],
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
       },
     },
   },
