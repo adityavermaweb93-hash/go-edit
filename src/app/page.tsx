@@ -5,12 +5,13 @@ import {
   SDS_WHY_CHOOSE,
   SDS_PROJECTS,
   SDS_STATS,
-  SDS_TESTIMONIALS,
 } from "@/lib/sdsData";
 import SdsEquipmentSection from "@/components/sds/SdsEquipmentSection";
 import SdsFaqSection from "@/components/sds/SdsFaqSection";
 import SdsQuoteForm from "@/components/sds/SdsQuoteForm";
 import SdsBookButton from "@/components/sds/SdsBookButton";
+import SdsAnimations from "@/components/sds/SdsAnimations";
+import SdsTestimonialsSlider from "@/components/sds/SdsTestimonialsSlider";
 
 export default function HomePage() {
   const telHref = `tel:${SDS_COMPANY.phonePrimary.replace(/[^0-9+]/g, "")}`;
@@ -20,11 +21,14 @@ export default function HomePage() {
 
   return (
     <>
+      <SdsAnimations />
       {/* Section 1: Hero Section */}
-      <section
-        className="relative min-h-[75vh] flex items-center bg-cover bg-center text-white py-20"
-        style={{ backgroundImage: `url('${SDS_COMPANY.heroImage}')` }}
-      >
+      <section className="relative min-h-[75vh] flex items-center overflow-hidden text-white py-20">
+        <div
+          className="sds-hero__bg absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('${SDS_COMPANY.heroImage}')` }}
+          aria-hidden="true"
+        />
         <div
           className="absolute inset-0"
           style={{
@@ -38,9 +42,12 @@ export default function HomePage() {
               Lucknow &amp; Uttar Pradesh &bull; Crane Rental &amp; Fabrication
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white mb-5">
-              HEAVY LIFTING. RELIABLE SOLUTIONS.
+              <span className="sds-hero__title-main block">HEAVY LIFTING.</span>
+              <span className="sds-hero__title-accent block text-sds-yellow">
+                RELIABLE SOLUTIONS.
+              </span>
             </h1>
-            <p className="text-lg sm:text-xl text-white/90 max-w-2xl mb-8 leading-relaxed">
+            <p className="sds-hero__subtitle text-lg sm:text-xl text-white/90 max-w-2xl mb-8 leading-relaxed">
               Your trusted partner for crane rentals, JCB services and industrial
               fabrication solutions.
             </p>
@@ -60,7 +67,7 @@ export default function HomePage() {
       {/* Section 2: Company Introduction */}
       <section className="py-16 sm:py-20 bg-white" id="about">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 sds-about-copy">
             <span className="inline-block bg-sds-yellow/20 text-sds-navy px-3 py-1 rounded text-xs font-extrabold uppercase tracking-wider mb-3">
               About SDS Crane Services
             </span>
@@ -85,7 +92,7 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 sds-about-media">
             <img
               src={SDS_COMPANY.aboutImage}
               alt="SDS Crane Services heavy lifting site operations"
@@ -116,7 +123,7 @@ export default function HomePage() {
             {SDS_SERVICES.map((svc) => (
               <article
                 key={svc.slug}
-                className="bg-white border border-sds-border rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col group"
+                className="sds-service-card bg-white border border-sds-border rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:border-sds-yellow hover:-translate-y-1.5 transition-all duration-300 flex flex-col group"
               >
                 <div className="aspect-[16/10] bg-sds-grey overflow-hidden">
                   <img
@@ -169,7 +176,7 @@ export default function HomePage() {
             {SDS_WHY_CHOOSE.map((item, idx) => (
               <div
                 key={item.title}
-                className="bg-sds-grey border border-sds-border rounded-xl p-6 hover:border-sds-yellow transition-colors"
+                className="sds-pillar-card bg-sds-grey border border-sds-border rounded-xl p-6 hover:border-sds-yellow transition-colors"
               >
                 <span className="inline-block bg-sds-yellow text-sds-navy text-xs font-extrabold px-2.5 py-1 rounded mb-3">
                   {String(idx + 1).padStart(2, "0")}
@@ -225,7 +232,7 @@ export default function HomePage() {
             {SDS_PROJECTS.slice(0, 6).map((proj) => (
               <article
                 key={proj.slug}
-                className="bg-white border border-sds-border rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col group"
+                className="sds-project-card bg-white border border-sds-border rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col group"
               >
                 <div className="relative aspect-[16/10] bg-sds-grey overflow-hidden">
                   <img
@@ -274,7 +281,7 @@ export default function HomePage() {
               key={st.label}
               className="bg-white/5 border border-white/15 rounded-xl p-6 text-center"
             >
-              <div className="text-3xl sm:text-4xl font-extrabold text-sds-yellow mb-1.5">
+              <div className="sds-stat-num text-3xl sm:text-4xl font-extrabold text-sds-yellow mb-1.5">
                 {st.value}
               </div>
               <div className="text-sm text-white/90 font-medium">{st.label}</div>
@@ -298,28 +305,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SDS_TESTIMONIALS.map((rev) => (
-              <article
-                key={rev.name}
-                className="bg-white border border-sds-border rounded-xl p-6 shadow-sm flex flex-col"
-              >
-                <div
-                  className="text-sds-yellow text-lg mb-3"
-                  aria-label={`${rev.rating} out of 5 stars`}
-                >
-                  {"★".repeat(rev.rating)}
-                </div>
-                <blockquote className="text-sds-charcoal italic text-sm sm:text-base leading-relaxed mb-5 flex-1">
-                  “{rev.text}”
-                </blockquote>
-                <div className="text-sm">
-                  <strong className="block text-sds-navy">{rev.name}</strong>
-                  <span className="text-xs text-sds-muted">{rev.source}</span>
-                </div>
-              </article>
-            ))}
-          </div>
+          <SdsTestimonialsSlider />
 
           <div className="text-center mt-10">
             <Link

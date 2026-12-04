@@ -4,8 +4,8 @@ import { getSiteDatabase } from "@/lib/contentStore";
 import WordPressAdminShell from "@/components/WordPressAdminShell";
 
 export const metadata = {
-  title: "Dashboard ‹ UD Sounds — WordPress",
-  description: "Administrative control panel for UD Sounds live audio reinforcement and event production.",
+  title: "Dashboard ‹ SDS Crane Services",
+  description: "Administrative control panel for SDS Crane Services.",
   robots: {
     index: false,
     follow: false,
@@ -32,8 +32,8 @@ export default async function AdminLayout({
     <WordPressAdminShell
       user={{
         username: session?.username || "admin",
-        email: session?.email || "admin@udsounds.in",
-        name: "UD Sounds Admin",
+        email: session?.email || "sdscraneservices@gmail.com",
+        name: "SDS Crane Admin",
       }}
       counts={counts}
     >

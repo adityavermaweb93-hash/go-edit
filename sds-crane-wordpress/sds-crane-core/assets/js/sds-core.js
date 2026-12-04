@@ -16,6 +16,12 @@
 					var cat = item.getAttribute('data-category');
 					item.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
 				});
+
+				var swiperEl = group.querySelector('.swiper');
+				if (swiperEl && swiperEl.swiper) {
+					swiperEl.swiper.update();
+					swiperEl.swiper.slideTo(0);
+				}
 			});
 		});
 	});
