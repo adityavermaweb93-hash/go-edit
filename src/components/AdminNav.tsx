@@ -54,18 +54,18 @@ export default function AdminNav() {
         {/* Brand & Badge */}
         <div className="flex items-center gap-3">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="relative w-8 h-8 rounded-full overflow-hidden border border-amber-400/50 bg-zinc-900">
+            <div className="relative w-8 h-8 rounded-full overflow-hidden border border-amber-400/50 bg-white">
               <Image
-                src="/media/logo/ud-sounds-logo.jpg"
-                alt="UD Sounds Admin"
+                src="https://sdscraneservices.in/wp-content/uploads/sites/7/2022/08/cropped-sds-logo-modified.png"
+                alt="SDS Crane Services Admin"
                 fill
-                className="object-cover"
+                className="object-contain"
               />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
                 <span className="text-sm font-black uppercase tracking-wider text-white">
-                  UD Sounds
+                  SDS Crane Services
                 </span>
                 <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
                   ADMIN

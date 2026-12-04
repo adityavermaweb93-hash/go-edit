@@ -61,12 +61,12 @@ export default function AdminLoginPage() {
 
         {/* Brand Header */}
         <div className="text-center flex flex-col items-center mb-6 sm:mb-8">
-          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-amber-400/50 bg-zinc-950 mb-3 shadow-lg">
+          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-amber-400/50 bg-white mb-3 shadow-lg p-1">
             <Image
-              src="/media/logo/ud-sounds-logo.jpg"
-              alt="UD Sounds"
+              src="https://sdscraneservices.in/wp-content/uploads/sites/7/2022/08/cropped-sds-logo-modified.png"
+              alt="SDS Crane Services"
               fill
-              className="object-cover"
+              className="object-contain"
             />
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white tracking-wide uppercase">Admin Portal</h1>

@@ -828,7 +828,7 @@ export default function QuotationsClient({
                 <div className="flex items-center gap-3">
                   <div className="relative w-14 h-14 rounded-full overflow-hidden border border-zinc-300 bg-white">
                     <Image
-                      src="/media/logo/ud-sounds-logo.jpg"
+                      src="https://sdscraneservices.in/wp-content/uploads/sites/7/2022/08/cropped-sds-logo-modified.png"
                       alt="UD Sounds Logo"
                       fill
                       className="object-cover"

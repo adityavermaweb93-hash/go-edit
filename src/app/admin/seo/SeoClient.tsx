@@ -63,7 +63,7 @@ export default function SeoClient({ initialSeoList }: { initialSeoList: SeoRecor
   const [form, setForm] = useState({
     metaTitle: activeExisting?.metaTitle || activeDefault?.title || "",
     metaDescription: activeExisting?.metaDescription || activeDefault?.desc || "",
-    ogImage: activeExisting?.ogImage || "/media/logo/ud-sounds-logo.jpg",
+    ogImage: activeExisting?.ogImage || "https://sdscraneservices.in/wp-content/uploads/sites/7/2022/08/cropped-sds-logo-modified.png",
   });
 
   const [saving, setSaving] = useState(false);

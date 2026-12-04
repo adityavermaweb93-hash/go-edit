@@ -358,12 +358,12 @@ export default function WordPressAdminShell({
             <span className="hidden sm:inline text-xs text-[#c3c4c7]">
               Howdy, <strong className="text-white">{user.name || user.username}</strong>
             </span>
-            <div className="w-5 h-5 rounded-full bg-[#3c434a] border border-[#50575e] overflow-hidden relative">
+            <div className="w-5 h-5 rounded-full bg-white border border-[#50575e] overflow-hidden relative">
               <Image
-                src="/media/logo/ud-sounds-logo.jpg"
-                alt="Avatar"
+                src="https://sdscraneservices.in/wp-content/uploads/sites/7/2022/08/cropped-sds-logo-modified.png"
+                alt="SDS Crane Services"
                 fill
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           </div>
