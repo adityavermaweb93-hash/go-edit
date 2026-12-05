@@ -47,7 +47,7 @@ export default function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full py-20 sm:py-28">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-6 py-16 sm:py-28">
           <div className="max-w-3xl">
             <p className="text-sds-yellow font-bold text-xs sm:text-sm uppercase tracking-[0.2em] mb-4">
               SDS Crane Services &bull; Lucknow, Uttar Pradesh
@@ -79,7 +79,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Moving Horizontal Service Text Strip */}
-      <div className="sds-marquee-wrap bg-sds-yellow text-sds-black py-3 overflow-hidden border-y border-sds-yellowHover">
+      <div className="sds-marquee-wrap w-full max-w-full bg-sds-yellow text-sds-black py-3 overflow-hidden border-y border-sds-yellowHover">
         <div className="sds-marquee-track">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <span
@@ -94,8 +94,8 @@ export default function HomePage() {
       </div>
 
       {/* 3. Equipment Section */}
-      <section className="py-10 sm:py-18 bg-sds-dark" id="equipment">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="py-10 sm:py-18 bg-sds-dark w-full overflow-hidden" id="equipment">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-sds-border pb-6">
             <div>
               <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
@@ -117,8 +117,8 @@ export default function HomePage() {
       </section>
 
       {/* 4. Why Choose Us (Industrial Split Layout) */}
-      <section className="py-10 sm:py-18 bg-sds-charcoal border-y border-sds-border" id="why-us">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <section className="py-10 sm:py-18 bg-sds-charcoal border-y border-sds-border w-full overflow-hidden" id="why-us">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5 sds-reveal">
             <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
               Industrial Standards
@@ -161,8 +161,8 @@ export default function HomePage() {
       </section>
 
       {/* 5. Project Gallery */}
-      <section className="py-10 sm:py-18 bg-sds-dark" id="projects">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="py-10 sm:py-18 bg-sds-dark w-full overflow-hidden" id="projects">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 border-b border-sds-border pb-4">
             <div>
               <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-1">
@@ -184,8 +184,8 @@ export default function HomePage() {
       </section>
 
       {/* 6. Animated Statistics Strip */}
-      <section className="py-14 bg-sds-black border-y border-sds-border" id="stats">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <section className="py-12 bg-sds-black border-y border-sds-border w-full overflow-hidden" id="stats">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           {SDS_STATS.map((st) => (
             <div key={st.label} className="border-l border-sds-border first:border-l-0 pl-4">
               <div className="sds-stat-num text-3xl sm:text-4xl font-black text-sds-yellow mb-1">
@@ -200,8 +200,8 @@ export default function HomePage() {
       </section>
 
       {/* 7. Client Reviews */}
-      <section className="py-16 sm:py-20 bg-sds-dark border-b border-sds-border" id="testimonials">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="py-12 sm:py-20 bg-sds-dark border-b border-sds-border w-full overflow-hidden" id="testimonials">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6">
           <div className="mb-8">
             <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
               Verified Feedback
@@ -215,8 +215,8 @@ export default function HomePage() {
       </section>
 
       {/* 8. Contact & Quotation Section */}
-      <section className="py-16 sm:py-24 bg-sds-black" id="quote">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="py-12 sm:py-20 bg-sds-black w-full overflow-hidden" id="quote">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-6">
             <div>
               <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">

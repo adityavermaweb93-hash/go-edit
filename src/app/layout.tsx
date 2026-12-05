@@ -89,9 +89,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-sds-dark text-sds-light antialiased selection:bg-sds-yellow selection:text-sds-black">
+      <body className="min-h-screen w-full overflow-x-hidden flex flex-col bg-sds-dark text-sds-light antialiased selection:bg-sds-yellow selection:text-sds-black">
         <SdsHeader />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 w-full overflow-x-hidden">{children}</main>
         <SdsFooter />
         <SdsFloatingActions />
         <SdsBookNowModal />
