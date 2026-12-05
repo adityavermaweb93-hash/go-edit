@@ -19,7 +19,7 @@ export default function SdsFloatingActions() {
       >
         <a
           href={telHref}
-          className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-sds-navy text-sds-yellow border border-sds-yellow/40 font-bold text-sm shadow-lg hover:-translate-y-0.5 transition-transform"
+          className="inline-flex items-center gap-2 px-4 py-3 rounded-sm bg-sds-charcoal text-sds-yellow border border-sds-yellow/50 font-bold text-xs uppercase tracking-wider shadow-xl hover:-translate-y-0.5 transition-transform"
           aria-label="Call SDS Crane Services"
         >
           <Phone className="w-4 h-4 shrink-0" />
@@ -29,7 +29,7 @@ export default function SdsFloatingActions() {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] text-white font-bold text-sm shadow-lg hover:-translate-y-0.5 transition-transform"
+          className="inline-flex items-center gap-2 px-4 py-3 rounded-sm bg-[#25D366] text-white font-bold text-xs uppercase tracking-wider shadow-xl hover:-translate-y-0.5 transition-transform"
           aria-label="WhatsApp SDS Crane Services"
         >
           <MessageCircle className="w-4 h-4 shrink-0" />
@@ -39,21 +39,21 @@ export default function SdsFloatingActions() {
 
       {/* Mobile Sticky Bottom Action Bar */}
       <div
-        className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-sds-border shadow-[0_-4px_20px_rgba(16,28,44,0.12)] grid grid-cols-3 divide-x divide-sds-border"
+        className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-sds-black border-t border-sds-border shadow-[0_-6px_24px_rgba(0,0,0,0.5)] grid grid-cols-3 divide-x divide-sds-border"
         aria-label="Mobile Quick Actions"
       >
         <a
           href={telHref}
-          className="flex items-center justify-center gap-1.5 py-3 text-sds-navy font-bold text-xs active:bg-sds-grey"
+          className="flex items-center justify-center gap-1.5 py-3.5 text-white font-bold text-xs uppercase tracking-wider active:bg-sds-charcoal"
         >
-          <Phone className="w-4 h-4 text-sds-navy" />
-          <span>Call</span>
+          <Phone className="w-4 h-4 text-sds-yellow" />
+          <span>Call Now</span>
         </a>
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 py-3 text-[#145a32] font-bold text-xs active:bg-sds-grey"
+          className="flex items-center justify-center gap-1.5 py-3.5 text-white font-bold text-xs uppercase tracking-wider active:bg-sds-charcoal"
         >
           <MessageCircle className="w-4 h-4 text-[#25D366]" />
           <span>WhatsApp</span>
@@ -61,10 +61,10 @@ export default function SdsFloatingActions() {
         <button
           type="button"
           onClick={() => openBookNowModal()}
-          className="flex items-center justify-center gap-1.5 py-3 bg-sds-yellow text-sds-navy font-extrabold text-xs active:bg-sds-yellowHover"
+          className="flex items-center justify-center gap-1.5 py-3.5 bg-sds-yellow text-sds-black font-extrabold text-xs uppercase tracking-wider active:bg-sds-yellowHover"
         >
           <CalendarCheck className="w-4 h-4" />
-          <span>Book Now</span>
+          <span>Quote</span>
         </button>
       </div>
     </>

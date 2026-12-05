@@ -84,13 +84,15 @@ export default function SdsQuoteForm({
     }
   }
 
+  const inputCls =
+    "w-full px-3.5 py-2.5 rounded-sm bg-sds-dark border border-sds-border text-white placeholder:text-sds-muted/70 text-base sm:text-sm focus:outline-none focus:border-sds-yellow";
+
   return (
     <div
       id="sds-quote-form"
-      className="bg-white border border-sds-border rounded-xl p-6 sm:p-8 shadow-md"
+      className="bg-sds-charcoal border border-sds-border rounded-sm p-6 sm:p-8"
     >
-      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-        {/* Honeypot */}
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div className="sr-only" aria-hidden="true">
           <label htmlFor="sds_website_hp">Website</label>
           <input
@@ -105,7 +107,7 @@ export default function SdsQuoteForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="sds_name" className="block text-sm font-semibold text-sds-navy mb-1.5">
+            <label htmlFor="sds_name" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
               Customer Name *
             </label>
             <input
@@ -115,13 +117,13 @@ export default function SdsQuoteForm({
               placeholder="Your full name"
               value={form.customerName}
               onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
+              className={inputCls}
             />
           </div>
 
           <div>
-            <label htmlFor="sds_company" className="block text-sm font-semibold text-sds-navy mb-1.5">
-              Company Name (Optional)
+            <label htmlFor="sds_company" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
+              Company Name
             </label>
             <input
               id="sds_company"
@@ -129,12 +131,12 @@ export default function SdsQuoteForm({
               placeholder="Company or organization"
               value={form.companyName}
               onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
+              className={inputCls}
             />
           </div>
 
           <div>
-            <label htmlFor="sds_phone" className="block text-sm font-semibold text-sds-navy mb-1.5">
+            <label htmlFor="sds_phone" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
               Phone Number *
             </label>
             <input
@@ -144,12 +146,12 @@ export default function SdsQuoteForm({
               placeholder="+91 XXXXX XXXXX"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
+              className={inputCls}
             />
           </div>
 
           <div>
-            <label htmlFor="sds_email" className="block text-sm font-semibold text-sds-navy mb-1.5">
+            <label htmlFor="sds_email" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
               Email Address *
             </label>
             <input
@@ -159,12 +161,12 @@ export default function SdsQuoteForm({
               placeholder="you@company.com"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
+              className={inputCls}
             />
           </div>
 
           <div>
-            <label htmlFor="sds_service" className="block text-sm font-semibold text-sds-navy mb-1.5">
+            <label htmlFor="sds_service" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
               Service Required *
             </label>
             <select
@@ -172,7 +174,7 @@ export default function SdsQuoteForm({
               required
               value={form.serviceRequired}
               onChange={(e) => setForm({ ...form, serviceRequired: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm bg-white focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
+              className={inputCls}
             >
               <option value="">Select a service</option>
               {SDS_SERVICES.map((s) => (
@@ -185,21 +187,21 @@ export default function SdsQuoteForm({
           </div>
 
           <div>
-            <label htmlFor="sds_equipment" className="block text-sm font-semibold text-sds-navy mb-1.5">
+            <label htmlFor="sds_equipment" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
               Equipment Required
             </label>
             <input
               id="sds_equipment"
               type="text"
-              placeholder="e.g., Telescopic Crane, JCB, Rough Terrain Crane"
+              placeholder="e.g., Telescopic Crane, JCB"
               value={form.equipmentRequired}
               onChange={(e) => setForm({ ...form, equipmentRequired: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
+              className={inputCls}
             />
           </div>
 
           <div>
-            <label htmlFor="sds_location" className="block text-sm font-semibold text-sds-navy mb-1.5">
+            <label htmlFor="sds_location" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
               Project Location *
             </label>
             <input
@@ -209,12 +211,12 @@ export default function SdsQuoteForm({
               placeholder="City / Site address"
               value={form.projectLocation}
               onChange={(e) => setForm({ ...form, projectLocation: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
+              className={inputCls}
             />
           </div>
 
           <div>
-            <label htmlFor="sds_duration" className="block text-sm font-semibold text-sds-navy mb-1.5">
+            <label htmlFor="sds_duration" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
               Rental Duration
             </label>
             <input
@@ -223,42 +225,29 @@ export default function SdsQuoteForm({
               placeholder="e.g., 1 Day, 1 Week, 1 Month"
               value={form.rentalDuration}
               onChange={(e) => setForm({ ...form, rentalDuration: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="sds_date" className="block text-sm font-semibold text-sds-navy mb-1.5">
-              Required Date
-            </label>
-            <input
-              id="sds_date"
-              type="date"
-              value={form.requiredDate}
-              onChange={(e) => setForm({ ...form, requiredDate: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
+              className={inputCls}
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="sds_details" className="block text-sm font-semibold text-sds-navy mb-1.5">
+          <label htmlFor="sds_details" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
             Project Details
           </label>
           <textarea
             id="sds_details"
-            rows={4}
+            rows={3}
             placeholder="Share lifting weight, site conditions, or fabrication scope..."
             value={form.projectDetails}
             onChange={(e) => setForm({ ...form, projectDetails: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-md border border-sds-border text-sds-charcoal text-sm focus:outline-none focus:border-sds-navy focus:ring-2 focus:ring-sds-yellow/40"
+            className={inputCls}
           />
         </div>
 
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center px-7 py-3.5 rounded-md bg-sds-yellow hover:bg-sds-yellowHover text-sds-navy font-bold text-base transition-all shadow-sm disabled:opacity-60"
+          className="w-full sm:w-auto px-8 py-3.5 rounded-sm bg-sds-yellow hover:bg-sds-yellowHover text-sds-black font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors disabled:opacity-60"
         >
           {status === "submitting" ? "Sending..." : "Request a Quote"}
         </button>
@@ -266,10 +255,10 @@ export default function SdsQuoteForm({
         {feedback && (
           <div
             role={status === "error" ? "alert" : "status"}
-            className={`p-3.5 rounded-md text-sm font-semibold ${
+            className={`p-3.5 rounded-sm text-sm font-semibold ${
               status === "success"
-                ? "bg-emerald-50 text-emerald-900 border border-emerald-200"
-                : "bg-red-50 text-red-900 border border-red-200"
+                ? "bg-emerald-950/70 text-emerald-200 border border-emerald-700"
+                : "bg-red-950/70 text-red-200 border border-red-700"
             }`}
           >
             {feedback}

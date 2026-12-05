@@ -10,34 +10,48 @@ export default function SdsAnimations() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Subtle hero image settle (never hides text at opacity: 0)
-      if (document.querySelector(".sds-hero__bg")) {
+      const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+
+      // 1. Hero smooth background zoom
+      const heroBg = document.querySelector(".sds-hero__bg");
+      if (heroBg) {
         gsap.fromTo(
-          ".sds-hero__bg",
-          { scale: 1.04 },
-          { scale: 1, duration: 1.8, ease: "power2.out" }
+          heroBg,
+          { scale: 1.07 },
+          { scale: 1.0, duration: 2.4, ease: "power2.out" }
         );
+
+        // Subtle parallax on desktop scroll
+        if (isDesktop) {
+          gsap.to(heroBg, {
+            yPercent: 14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".sds-hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        }
       }
 
-      // Subtle upward settle on cards without opacity: 0 so nothing ever appears blank
-      [".sds-service-card", ".sds-project-card"].forEach((selector) => {
-        const els = document.querySelectorAll(selector);
-        if (!els.length) return;
-        gsap.from(els, {
-          y: 14,
-          duration: 0.45,
-          stagger: 0.07,
+      // 2. Subtle upward settle on section elements (never hides at opacity: 0)
+      document.querySelectorAll(".sds-reveal").forEach((el) => {
+        gsap.from(el, {
+          y: 18,
+          duration: 0.5,
           ease: "power2.out",
           clearProps: "transform",
           scrollTrigger: {
-            trigger: els[0],
-            start: "top 95%",
+            trigger: el,
+            start: "top 92%",
             once: true,
           },
         });
       });
 
-      // Verified numeric stats counter
+      // 3. Verified numeric statistics counters
       document.querySelectorAll(".sds-stat-num").forEach((el) => {
         const raw = (el.textContent || "").trim();
         const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
@@ -50,9 +64,9 @@ export default function SdsAnimations() {
 
         gsap.to(counter, {
           val: target,
-          duration: 1.2,
+          duration: 1.3,
           ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top 95%", once: true },
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
           onUpdate: () => {
             el.textContent =
               (isFloat ? counter.val.toFixed(1) : Math.round(counter.val)) + suffix;

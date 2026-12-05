@@ -6,27 +6,26 @@ export default function SdsFooter() {
   const tel2 = `tel:${SDS_COMPANY.phoneSecondary.replace(/[^0-9+]/g, "")}`;
 
   return (
-    <footer className="bg-sds-navy text-white/80 pt-14">
+    <footer className="bg-sds-black text-sds-muted border-t border-sds-border pt-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
         <div>
           <div className="flex items-center gap-3 mb-4">
             <img
               src={SDS_COMPANY.logo}
               alt={SDS_COMPANY.name}
-              width={52}
-              height={52}
-              className="w-12 h-12 object-contain rounded-md bg-white p-1"
+              width={48}
+              height={48}
+              className="w-11 h-11 object-contain rounded bg-white p-1"
             />
-            <h3 className="text-white font-extrabold text-lg">
+            <h3 className="text-white font-extrabold text-base uppercase tracking-wide">
               {SDS_COMPANY.name}
             </h3>
           </div>
-          <p className="text-sm leading-relaxed text-white/75 mb-4">
-            Based in Lucknow, Uttar Pradesh — your trusted partner for Telescopic
-            Cranes, Rough Terrain Cranes, JCB rentals, and Steel Welding &amp;
-            Fabrication.
+          <p className="text-sm leading-relaxed text-sds-muted mb-5">
+            Heavy lifting, crane rentals, JCB earthmoving, and industrial steel
+            fabrication in Lucknow and across Uttar Pradesh.
           </p>
-          <div className="flex gap-4 text-xs font-bold text-sds-yellow">
+          <div className="flex gap-4 text-xs font-bold uppercase tracking-wider text-sds-yellow">
             <a href={SDS_COMPANY.socials.facebook} target="_blank" rel="noopener noreferrer" className="hover:underline">
               Facebook
             </a>
@@ -40,20 +39,24 @@ export default function SdsFooter() {
         </div>
 
         <div>
-          <h4 className="text-white font-bold text-base mb-4">Quick Links</h4>
+          <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-4">
+            Navigation
+          </h4>
           <ul className="space-y-2.5 text-sm">
             <li><Link href="/" className="hover:text-sds-yellow transition-colors">Home</Link></li>
-            <li><Link href="/about" className="hover:text-sds-yellow transition-colors">About Us</Link></li>
+            <li><Link href="/equipment" className="hover:text-sds-yellow transition-colors">Equipment</Link></li>
             <li><Link href="/services" className="hover:text-sds-yellow transition-colors">Services</Link></li>
-            <li><Link href="/equipment" className="hover:text-sds-yellow transition-colors">Our Equipment</Link></li>
             <li><Link href="/projects" className="hover:text-sds-yellow transition-colors">Projects</Link></li>
             <li><Link href="/gallery" className="hover:text-sds-yellow transition-colors">Gallery</Link></li>
-            <li><Link href="/contact" className="hover:text-sds-yellow transition-colors">Contact Us</Link></li>
+            <li><Link href="/about" className="hover:text-sds-yellow transition-colors">About Us</Link></li>
+            <li><Link href="/contact" className="hover:text-sds-yellow transition-colors">Contact</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-white font-bold text-base mb-4">Our Services</h4>
+          <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-4">
+            Services
+          </h4>
           <ul className="space-y-2.5 text-sm">
             {SDS_SERVICES.map((svc) => (
               <li key={svc.slug}>
@@ -66,7 +69,9 @@ export default function SdsFooter() {
         </div>
 
         <div>
-          <h4 className="text-white font-bold text-base mb-4">Contact Information</h4>
+          <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-4">
+            Headquarters
+          </h4>
           <ul className="space-y-2.5 text-sm">
             <li>
               <strong className="text-white">Phone:</strong>{" "}
@@ -89,7 +94,7 @@ export default function SdsFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-5 pb-20 sm:pb-5 text-center text-xs text-white/65">
+      <div className="border-t border-sds-border py-5 pb-20 sm:pb-5 text-center text-xs text-sds-muted">
         <div className="max-w-7xl mx-auto px-4">
           &copy; {new Date().getFullYear()} {SDS_COMPANY.name}. All rights reserved.
         </div>

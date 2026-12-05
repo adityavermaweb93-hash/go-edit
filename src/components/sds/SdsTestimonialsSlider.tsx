@@ -47,18 +47,18 @@ export default function SdsTestimonialsSlider() {
       >
         {SDS_TESTIMONIALS.map((rev) => (
           <SwiperSlide key={rev.name} className="!h-auto flex">
-            <article className="bg-white border border-sds-border rounded-xl p-6 shadow-sm flex flex-col w-full">
+            <article className="bg-sds-charcoal border border-sds-border rounded-sm p-6 flex flex-col w-full">
               <div
-                className="text-sds-yellow text-lg mb-3"
+                className="text-sds-yellow text-base mb-3"
                 aria-label={`${rev.rating} out of 5 stars`}
               >
                 {"★".repeat(rev.rating)}
               </div>
-              <blockquote className="text-sds-charcoal italic text-sm sm:text-base leading-relaxed mb-5 flex-1">
+              <blockquote className="text-sds-light text-sm sm:text-base leading-relaxed mb-5 flex-1">
                 “{rev.text}”
               </blockquote>
-              <div className="text-sm">
-                <strong className="block text-sds-navy">{rev.name}</strong>
+              <div className="text-sm border-t border-sds-border pt-3">
+                <strong className="block text-white">{rev.name}</strong>
                 <span className="text-xs text-sds-muted">{rev.source}</span>
               </div>
             </article>
@@ -72,7 +72,7 @@ export default function SdsTestimonialsSlider() {
           <button
             type="button"
             onClick={toggleAutoplay}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-sds-border text-xs font-bold text-sds-navy hover:border-sds-navy"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-sds-charcoal border border-sds-border text-xs font-bold uppercase tracking-wider text-sds-light hover:border-sds-yellow"
             aria-pressed={paused}
           >
             {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
@@ -80,14 +80,14 @@ export default function SdsTestimonialsSlider() {
           </button>
           <button
             type="button"
-            className="sds-test-prev w-10 h-10 rounded-full bg-white border border-sds-border flex items-center justify-center text-sds-navy hover:bg-sds-navy hover:text-sds-yellow transition-colors"
+            className="sds-test-prev w-10 h-10 rounded-sm bg-sds-charcoal border border-sds-border flex items-center justify-center text-white hover:border-sds-yellow hover:text-sds-yellow transition-colors"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             type="button"
-            className="sds-test-next w-10 h-10 rounded-full bg-white border border-sds-border flex items-center justify-center text-sds-navy hover:bg-sds-navy hover:text-sds-yellow transition-colors"
+            className="sds-test-next w-10 h-10 rounded-sm bg-sds-charcoal border border-sds-border flex items-center justify-center text-white hover:border-sds-yellow hover:text-sds-yellow transition-colors"
             aria-label="Next testimonial"
           >
             <ChevronRight className="w-5 h-5" />

@@ -3,16 +3,45 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #202936;
+  --background: #0c0f14;
+  --foreground: #f3f4f6;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
   color: var(--foreground);
   background-color: var(--background);
   overflow-x: hidden;
+}
+
+@keyframes sdsMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.sds-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sdsMarquee 28s linear infinite;
+}
+
+.sds-marquee-wrap:hover .sds-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sds-marquee-track {
+    animation: none;
+  }
 }

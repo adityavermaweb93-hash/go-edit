@@ -89,7 +89,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-white text-sds-charcoal antialiased">
+      <body className="min-h-screen flex flex-col bg-sds-dark text-sds-light antialiased selection:bg-sds-yellow selection:text-sds-black">
         <SdsHeader />
         <main className="flex-1">{children}</main>
         <SdsFooter />

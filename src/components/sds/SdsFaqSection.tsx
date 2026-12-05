@@ -8,19 +8,16 @@ export default function SdsFaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <div className="space-y-3">
+    <div className="divide-y divide-sds-border border-y border-sds-border">
       {SDS_FAQS.map((faq, idx) => {
         const isOpen = openIdx === idx;
         return (
-          <div
-            key={faq.question}
-            className="bg-white border border-sds-border rounded-lg overflow-hidden"
-          >
+          <div key={faq.question}>
             <button
               type="button"
               onClick={() => setOpenIdx(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sds-navy text-base hover:bg-sds-grey/50 transition-colors"
+              className="w-full py-4 text-left flex items-center justify-between gap-4 font-bold text-white text-sm sm:text-base hover:text-sds-yellow transition-colors"
             >
               <span>{faq.question}</span>
               <Plus
@@ -30,7 +27,7 @@ export default function SdsFaqSection() {
               />
             </button>
             {isOpen && (
-              <div className="px-5 pb-4 text-sm sm:text-base text-sds-muted leading-relaxed">
+              <div className="pb-4 text-sm text-sds-muted leading-relaxed">
                 {faq.answer}
               </div>
             )}

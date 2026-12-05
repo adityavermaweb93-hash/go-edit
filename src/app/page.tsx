@@ -1,20 +1,25 @@
 import Link from "next/link";
-import { Phone, ShieldCheck, Wrench, Clock, HardHat, CheckCircle2, Building2 } from "lucide-react";
+import { Phone, MessageCircle, MapPin, ArrowRight } from "lucide-react";
 import {
   SDS_COMPANY,
-  SDS_SERVICES,
   SDS_WHY_CHOOSE,
-  SDS_PROJECTS,
   SDS_STATS,
 } from "@/lib/sdsData";
 import SdsEquipmentSection from "@/components/sds/SdsEquipmentSection";
+import SdsGallerySection from "@/components/sds/SdsGallerySection";
 import SdsFaqSection from "@/components/sds/SdsFaqSection";
 import SdsQuoteForm from "@/components/sds/SdsQuoteForm";
 import SdsBookButton from "@/components/sds/SdsBookButton";
 import SdsAnimations from "@/components/sds/SdsAnimations";
 import SdsTestimonialsSlider from "@/components/sds/SdsTestimonialsSlider";
 
-const PILLAR_ICONS = [Wrench, HardHat, Clock, Building2, ShieldCheck, CheckCircle2];
+const MARQUEE_ITEMS = [
+  "Telescopic Cranes",
+  "Rough Terrain Cranes",
+  "JCB Earthmoving Services",
+  "Steel Work & Fabrication",
+  "Lucknow & Uttar Pradesh",
+];
 
 export default function HomePage() {
   const telHref = `tel:${SDS_COMPANY.phonePrimary.replace(/[^0-9+]/g, "")}`;
@@ -26,10 +31,10 @@ export default function HomePage() {
     <>
       <SdsAnimations />
 
-      {/* Hero Section */}
-      <section className="relative min-h-[68vh] flex items-center overflow-hidden text-white py-16 sm:py-24">
+      {/* 1. Hero Section */}
+      <section className="sds-hero relative min-h-[78vh] flex items-center overflow-hidden bg-sds-black">
         <div
-          className="sds-hero__bg absolute inset-0 bg-cover bg-center"
+          className="sds-hero__bg absolute inset-0 bg-cover bg-center will-change-transform"
           style={{ backgroundImage: `url('${SDS_COMPANY.heroImage}')` }}
           aria-hidden="true"
         />
@@ -37,337 +42,250 @@ export default function HomePage() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(95deg, rgba(16, 28, 44, 0.88) 0%, rgba(16, 28, 44, 0.65) 55%, rgba(16, 28, 44, 0.35) 100%)",
+              "linear-gradient(95deg, rgba(7, 9, 12, 0.92) 0%, rgba(7, 9, 12, 0.72) 55%, rgba(7, 9, 12, 0.4) 100%)",
           }}
+          aria-hidden="true"
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-          <div className="max-w-2xl">
-            <p className="text-sds-yellow font-semibold text-sm tracking-wide uppercase mb-3">
-              Chinhat, Lucknow &bull; Serving Uttar Pradesh
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full py-20 sm:py-28">
+          <div className="max-w-3xl">
+            <p className="text-sds-yellow font-bold text-xs sm:text-sm uppercase tracking-[0.2em] mb-4">
+              SDS Crane Services &bull; Lucknow, Uttar Pradesh
             </p>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-white mb-4">
-              <span className="sds-hero__title-main">Heavy Lifting. </span>
-              <span className="sds-hero__title-accent text-sds-yellow">
-                Reliable Solutions.
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05] text-white uppercase mb-5">
+              POWERING PROJECTS.{" "}
+              <span className="text-sds-yellow block sm:inline">
+                LIFTING POSSIBILITIES.
               </span>
             </h1>
-            <p className="sds-hero__subtitle text-base sm:text-lg text-white/90 mb-7 leading-relaxed">
-              Your trusted partner for crane rentals, JCB services and industrial
-              fabrication solutions.
+            <p className="text-base sm:text-xl text-sds-light/85 max-w-xl mb-8 leading-relaxed">
+              Reliable telescopic cranes, rough terrain cranes, JCB earthmoving,
+              and industrial steel fabrication across Uttar Pradesh.
             </p>
-            <div className="sds-hero__actions flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3.5">
+              <a
+                href="#equipment"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-sds-yellow hover:bg-sds-yellowHover text-sds-black font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors"
+              >
+                <span>Explore Equipment</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
               <SdsBookButton
-                label="Book Now"
-                className="px-6 py-3 rounded bg-sds-yellow hover:bg-sds-yellowHover text-sds-navy font-bold text-sm sm:text-base transition-colors"
+                label="Request a Quote"
+                className="px-6 py-3.5 rounded-sm border border-white/60 text-white hover:border-sds-yellow hover:text-sds-yellow font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
               />
-              <a
-                href={telHref}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded border border-white/75 text-white hover:bg-white hover:text-sds-navy font-semibold text-sm sm:text-base transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                {SDS_COMPANY.phonePrimary}
-              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Company Introduction */}
-      <section className="py-14 sm:py-18 bg-white border-b border-sds-border" id="about">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 sds-about-copy">
-            <h2 className="text-2xl sm:text-3xl font-bold text-sds-navy mb-4 leading-snug">
-              Powering Projects with Reliable Lifting Solutions
-            </h2>
-            <p className="text-sds-charcoal text-base leading-relaxed mb-6">
-              {SDS_COMPANY.aboutText}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/about"
-                className="px-5 py-2.5 rounded bg-sds-navy hover:bg-sds-navyLight text-white font-semibold text-sm transition-colors"
-              >
-                About Our Company
-              </Link>
-              <a
-                href="#services"
-                className="px-5 py-2.5 rounded border border-sds-border hover:border-sds-navy text-sds-navy font-semibold text-sm transition-colors"
-              >
-                Explore Services
-              </a>
-            </div>
-          </div>
-          <div className="lg:col-span-5 sds-about-media">
-            <img
-              src={SDS_COMPANY.aboutImage}
-              alt="SDS Crane Services lifting operation on site"
-              loading="lazy"
-              className="w-full max-h-[380px] object-cover rounded-lg border border-sds-border"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Our Services */}
-      <section className="py-14 sm:py-18 bg-sds-grey" id="services">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-sds-navy">
-                Our Services
-              </h2>
-              <p className="text-sds-muted text-sm sm:text-base mt-1">
-                Crane rental, JCB earthmoving, and custom steel fabrication across UP.
-              </p>
-            </div>
-            <Link
-              href="/services"
-              className="text-sm font-semibold text-sds-navy hover:underline shrink-0"
+      {/* 2. Moving Horizontal Service Text Strip */}
+      <div className="sds-marquee-wrap bg-sds-yellow text-sds-black py-3 overflow-hidden border-y border-sds-yellowHover">
+        <div className="sds-marquee-track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span
+              key={`${item}-${idx}`}
+              className="inline-flex items-center gap-6 px-6 text-xs sm:text-sm font-black uppercase tracking-widest whitespace-nowrap"
             >
-              View all services &rarr;
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SDS_SERVICES.map((svc) => (
-              <article
-                key={svc.slug}
-                className="sds-service-card bg-white border border-sds-border rounded-lg overflow-hidden hover:border-sds-navy/40 transition-all flex flex-col group"
-              >
-                <div className="aspect-[16/9] bg-sds-grey overflow-hidden">
-                  <img
-                    src={svc.image}
-                    alt={svc.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-5 sm:p-6 flex flex-col flex-1">
-                  <h3 className="text-lg sm:text-xl font-bold text-sds-navy mb-2">
-                    {svc.title}
-                  </h3>
-                  <p className="text-sm text-sds-muted leading-relaxed mb-5 flex-1">
-                    {svc.shortDesc}
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <SdsBookButton
-                      label="Book Now"
-                      service={svc.title}
-                      className="px-4 py-2 rounded bg-sds-yellow hover:bg-sds-yellowHover text-sds-navy font-bold text-sm transition-colors"
-                    />
-                    <Link
-                      href="/services"
-                      className="px-4 py-2 rounded border border-sds-border hover:border-sds-navy text-sds-navy font-semibold text-sm transition-colors"
-                    >
-                      Details
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+              <span>{item}</span>
+              <span aria-hidden="true">&bull;</span>
+            </span>
+          ))}
         </div>
-      </section>
+      </div>
 
-      {/* Why Choose SDS Crane Services */}
-      <section className="py-14 sm:py-16 bg-white border-y border-sds-border" id="why-us">
+      {/* 3. Equipment Section */}
+      <section className="py-16 sm:py-24 bg-sds-dark" id="equipment">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-sds-navy mb-8">
-            Why Contractors Choose SDS Crane Services
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SDS_WHY_CHOOSE.map((item, idx) => {
-              const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
-              return (
-                <div
-                  key={item.title}
-                  className="sds-pillar-card flex items-start gap-3.5 p-4 rounded-lg border border-sds-border bg-white"
-                >
-                  <div className="w-10 h-10 rounded bg-sds-grey flex items-center justify-center shrink-0 text-sds-navy">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-sds-navy mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-sds-muted leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Equipment */}
-      <section className="py-14 sm:py-18 bg-sds-grey" id="equipment">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-sds-border pb-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-sds-navy">
-                Our Equipment
-              </h2>
-              <p className="text-sds-muted text-sm sm:text-base mt-1">
-                Well-maintained cranes, JCBs, and fabrication units ready for dispatch.
+              <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
+                Heavy Fleet &amp; Fabrication
               </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
+                Our Equipment &amp; Services
+              </h2>
             </div>
             <Link
               href="/equipment"
-              className="text-sm font-semibold text-sds-navy hover:underline shrink-0"
+              className="text-xs font-bold uppercase tracking-wider text-sds-yellow hover:underline shrink-0"
             >
-              Full catalogue &rarr;
+              Full Equipment Catalogue &rarr;
             </Link>
           </div>
           <SdsEquipmentSection />
         </div>
       </section>
 
-      {/* Projects */}
-      <section className="py-14 sm:py-18 bg-white" id="projects">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-sds-navy">
-                Recent Projects
-              </h2>
-              <p className="text-sds-muted text-sm sm:text-base mt-1">
-                Infrastructure, government, and industrial sites across Lucknow &amp; UP.
-              </p>
-            </div>
-            <Link
-              href="/projects"
-              className="text-sm font-semibold text-sds-navy hover:underline shrink-0"
-            >
-              All {SDS_PROJECTS.length} projects &rarr;
-            </Link>
+      {/* 4. Why Choose Us (Industrial Split Layout) */}
+      <section className="py-16 sm:py-24 bg-sds-charcoal border-y border-sds-border" id="why-us">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 sds-reveal">
+            <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
+              Industrial Standards
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mb-4">
+              Built for Heavy Site Demands
+            </h2>
+            <p className="text-sm sm:text-base text-sds-muted leading-relaxed mb-6">
+              {SDS_COMPANY.aboutText}
+            </p>
+            <img
+              src={SDS_COMPANY.aboutImage}
+              alt="SDS Crane Services site operations"
+              loading="lazy"
+              className="w-full h-64 sm:h-72 object-cover rounded-sm border border-sds-border"
+            />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SDS_PROJECTS.slice(0, 6).map((proj) => (
-              <article
-                key={proj.slug}
-                className="sds-project-card bg-white border border-sds-border rounded-lg overflow-hidden flex flex-col group"
+          <div className="lg:col-span-7 divide-y divide-sds-border border-y border-sds-border">
+            {SDS_WHY_CHOOSE.slice(0, 5).map((item, idx) => (
+              <div
+                key={item.title}
+                className="sds-reveal py-5 flex items-start gap-5 group"
               >
-                <div className="aspect-[16/10] bg-sds-grey overflow-hidden">
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-5 flex flex-col flex-1">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <h3 className="text-base font-bold text-sds-navy">
-                      {proj.title}
-                    </h3>
-                    <span className="text-xs text-sds-muted shrink-0">
-                      {proj.location}
-                    </span>
-                  </div>
+                <span className="text-sds-yellow font-black text-lg tabular-nums shrink-0 pt-0.5">
+                  0{idx + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold text-white group-hover:text-sds-yellow transition-colors mb-1">
+                    {item.title}
+                  </h3>
                   <p className="text-sm text-sds-muted leading-relaxed">
-                    {proj.description}
+                    {item.desc}
                   </p>
                 </div>
-              </article>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Statistics Strip */}
-      <section className="py-10 bg-sds-navy text-white" id="stats">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+      {/* 5. Project Gallery */}
+      <section className="py-16 sm:py-24 bg-sds-dark" id="projects">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-sds-border pb-6">
+            <div>
+              <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
+                Field Proven
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
+                Project Gallery
+              </h2>
+            </div>
+            <Link
+              href="/projects"
+              className="text-xs font-bold uppercase tracking-wider text-sds-yellow hover:underline shrink-0"
+            >
+              View Authorized Projects &rarr;
+            </Link>
+          </div>
+          <SdsGallerySection />
+        </div>
+      </section>
+
+      {/* 6. Animated Statistics Strip */}
+      <section className="py-14 bg-sds-black border-y border-sds-border" id="stats">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
           {SDS_STATS.map((st) => (
-            <div key={st.label}>
-              <div className="sds-stat-num text-2xl sm:text-3xl font-bold text-sds-yellow mb-1">
+            <div key={st.label} className="border-l border-sds-border first:border-l-0 pl-4">
+              <div className="sds-stat-num text-3xl sm:text-4xl font-black text-sds-yellow mb-1">
                 {st.value}
               </div>
-              <div className="text-xs sm:text-sm text-white/80">{st.label}</div>
+              <div className="text-xs uppercase tracking-wider font-semibold text-sds-muted">
+                {st.label}
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-14 sm:py-16 bg-sds-grey" id="testimonials">
+      {/* 7. Client Reviews */}
+      <section className="py-16 sm:py-20 bg-sds-dark border-b border-sds-border" id="testimonials">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-sds-navy">
-                Client Reviews
-              </h2>
-              <p className="text-sds-muted text-sm sm:text-base mt-1">
-                Rated 4.9/5 on Google Reviews.
-              </p>
-            </div>
-            <Link
-              href="/gallery"
-              className="text-sm font-semibold text-sds-navy hover:underline shrink-0"
-            >
-              View project gallery &rarr;
-            </Link>
+          <div className="mb-8">
+            <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
+              Verified Feedback
+            </p>
+            <h2 className="text-3xl font-extrabold text-white uppercase tracking-tight">
+              Client Reviews
+            </h2>
           </div>
           <SdsTestimonialsSlider />
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="py-14 sm:py-16 bg-white border-t border-sds-border" id="faq">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-sds-navy mb-6">
-            Frequently Asked Questions
-          </h2>
-          <SdsFaqSection />
-        </div>
-      </section>
+      {/* 8. Contact & Quotation Section */}
+      <section className="py-16 sm:py-24 bg-sds-black" id="quote">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
+                Direct Dispatch Desk
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mb-3">
+                Request a Quotation
+              </h2>
+              <p className="text-sm sm:text-base text-sds-muted leading-relaxed">
+                Need a crane, JCB, or fabrication crew on site? Call us directly
+                or submit your project requirements.
+              </p>
+            </div>
 
-      {/* Quote Form */}
-      <section className="py-14 sm:py-16 bg-sds-grey" id="quote">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-sds-navy mb-2">
-            Request a Quotation
-          </h2>
-          <p className="text-sds-muted text-sm sm:text-base mb-6">
-            Share your project details or call {SDS_COMPANY.phonePrimary} for immediate availability.
-          </p>
-          <SdsQuoteForm />
-        </div>
-      </section>
+            <div className="space-y-4 border-t border-sds-border pt-6 text-sm">
+              <div className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-sds-yellow shrink-0 mt-0.5" />
+                <div>
+                  <strong className="block text-white uppercase text-xs tracking-wider mb-1">
+                    Call 24/7 (Mon–Sat)
+                  </strong>
+                  <a href={telHref} className="text-sds-yellow font-bold text-base hover:underline">
+                    {SDS_COMPANY.phonePrimary}
+                  </a>{" "}
+                  <span className="text-sds-muted">/ {SDS_COMPANY.phoneSecondary}</span>
+                </div>
+              </div>
 
-      {/* Final Call to Action */}
-      <section className="py-12 bg-sds-navy text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-1.5">
-              Need Reliable Crane Rental Services for Your Next Project?
-            </h2>
-            <p className="text-white/80 text-sm sm:text-base">
-              Contact SDS Crane Services today to discuss your site requirements.
-            </p>
+              <div className="flex items-start gap-3">
+                <MessageCircle className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5" />
+                <div>
+                  <strong className="block text-white uppercase text-xs tracking-wider mb-1">
+                    WhatsApp Enquiry
+                  </strong>
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-sds-yellow font-semibold underline"
+                  >
+                    Message us on WhatsApp &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-sds-yellow shrink-0 mt-0.5" />
+                <div>
+                  <strong className="block text-white uppercase text-xs tracking-wider mb-1">
+                    Yard &amp; Office
+                  </strong>
+                  <p className="text-sds-muted leading-relaxed">
+                    {SDS_COMPANY.address}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+                Quick Answers
+              </h3>
+              <SdsFaqSection />
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <a
-              href={telHref}
-              className="px-5 py-3 rounded bg-sds-yellow hover:bg-sds-yellowHover text-sds-navy font-bold text-sm transition-colors"
-            >
-              Call Now
-            </a>
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-3 rounded border border-white/75 text-white hover:bg-white hover:text-sds-navy font-semibold text-sm transition-colors"
-            >
-              WhatsApp Us
-            </a>
-            <SdsBookButton
-              label="Book Now"
-              className="px-5 py-3 rounded border border-white/75 text-white hover:bg-white hover:text-sds-navy font-semibold text-sm transition-colors"
-            />
+
+          <div className="lg:col-span-7">
+            <SdsQuoteForm />
           </div>
         </div>
       </section>
