@@ -6,14 +6,15 @@ import { SDS_GALLERY } from "@/lib/sdsData";
 
 const CATEGORIES = ["All", "Cranes", "JCB", "Projects", "Fabrication"] as const;
 
-export default function SdsGallerySection() {
+export default function SdsGallerySection({ limit }: { limit?: number }) {
   const [filter, setFilter] = useState<string>("All");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const visible =
+  const filtered =
     filter === "All"
       ? SDS_GALLERY
       : SDS_GALLERY.filter((item) => item.category === filter);
+  const visible = limit ? filtered.slice(0, limit) : filtered;
 
   useEffect(() => {
     if (lightboxIdx === null) return;

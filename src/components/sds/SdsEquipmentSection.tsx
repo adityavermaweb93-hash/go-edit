@@ -37,7 +37,7 @@ export default function SdsEquipmentSection() {
         {visible.map((item) => (
           <article
             key={item.id}
-            className="sds-reveal relative min-h-[340px] sm:min-h-[380px] bg-sds-charcoal border border-sds-border hover:border-sds-yellow border-l-4 border-l-sds-yellow rounded-sm overflow-hidden group flex flex-col justify-end transition-colors"
+            className="sds-reveal relative min-h-[260px] sm:min-h-[340px] bg-sds-charcoal border border-sds-border hover:border-sds-yellow border-l-4 border-l-sds-yellow rounded-sm overflow-hidden group flex flex-col justify-end transition-colors"
           >
             <img
               src={item.image}
@@ -60,7 +60,7 @@ export default function SdsEquipmentSection() {
               <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
                 {item.name}
               </h3>
-              <p className="text-sm text-sds-light/80 mb-4 max-w-lg leading-relaxed">
+              <p className="hidden sm:block text-sm text-sds-light/80 mb-4 max-w-lg leading-relaxed">
                 {item.specs}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">

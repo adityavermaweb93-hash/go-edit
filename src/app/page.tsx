@@ -32,7 +32,7 @@ export default function HomePage() {
       <SdsAnimations />
 
       {/* 1. Hero Section */}
-      <section className="sds-hero relative min-h-[78vh] flex items-center overflow-hidden bg-sds-black">
+      <section className="sds-hero relative min-h-[62vh] sm:min-h-[75vh] flex items-center overflow-hidden bg-sds-black">
         <div
           className="sds-hero__bg absolute inset-0 bg-cover bg-center will-change-transform"
           style={{ backgroundImage: `url('${SDS_COMPANY.heroImage}')` }}
@@ -58,9 +58,8 @@ export default function HomePage() {
                 LIFTING POSSIBILITIES.
               </span>
             </h1>
-            <p className="text-base sm:text-xl text-sds-light/85 max-w-xl mb-8 leading-relaxed">
-              Reliable telescopic cranes, rough terrain cranes, JCB earthmoving,
-              and industrial steel fabrication across Uttar Pradesh.
+            <p className="text-sm sm:text-lg text-sds-light/85 max-w-lg mb-6 leading-relaxed">
+              Cranes, JCB &amp; steel fabrication across Lucknow and UP.
             </p>
             <div className="flex flex-wrap items-center gap-3.5">
               <a
@@ -95,7 +94,7 @@ export default function HomePage() {
       </div>
 
       {/* 3. Equipment Section */}
-      <section className="py-16 sm:py-24 bg-sds-dark" id="equipment">
+      <section className="py-10 sm:py-18 bg-sds-dark" id="equipment">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-sds-border pb-6">
             <div>
@@ -118,23 +117,23 @@ export default function HomePage() {
       </section>
 
       {/* 4. Why Choose Us (Industrial Split Layout) */}
-      <section className="py-16 sm:py-24 bg-sds-charcoal border-y border-sds-border" id="why-us">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section className="py-10 sm:py-18 bg-sds-charcoal border-y border-sds-border" id="why-us">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5 sds-reveal">
             <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
               Industrial Standards
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mb-4">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mb-3">
               Built for Heavy Site Demands
             </h2>
-            <p className="text-sm sm:text-base text-sds-muted leading-relaxed mb-6">
+            <p className="hidden sm:block text-sm sm:text-base text-sds-muted leading-relaxed mb-6">
               {SDS_COMPANY.aboutText}
             </p>
             <img
               src={SDS_COMPANY.aboutImage}
               alt="SDS Crane Services site operations"
               loading="lazy"
-              className="w-full h-64 sm:h-72 object-cover rounded-sm border border-sds-border"
+              className="w-full h-48 sm:h-72 object-cover rounded-sm border border-sds-border"
             />
           </div>
 
@@ -142,16 +141,16 @@ export default function HomePage() {
             {SDS_WHY_CHOOSE.slice(0, 5).map((item, idx) => (
               <div
                 key={item.title}
-                className="sds-reveal py-5 flex items-start gap-5 group"
+                className="sds-reveal py-3.5 sm:py-5 flex items-start gap-4 group"
               >
-                <span className="text-sds-yellow font-black text-lg tabular-nums shrink-0 pt-0.5">
+                <span className="text-sds-yellow font-black text-base sm:text-lg tabular-nums shrink-0 pt-0.5">
                   0{idx + 1}
                 </span>
                 <div>
-                  <h3 className="text-lg font-bold text-white group-hover:text-sds-yellow transition-colors mb-1">
+                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-sds-yellow transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-sds-muted leading-relaxed">
+                  <p className="hidden sm:block text-sm text-sds-muted leading-relaxed mt-1">
                     {item.desc}
                   </p>
                 </div>
@@ -162,14 +161,14 @@ export default function HomePage() {
       </section>
 
       {/* 5. Project Gallery */}
-      <section className="py-16 sm:py-24 bg-sds-dark" id="projects">
+      <section className="py-10 sm:py-18 bg-sds-dark" id="projects">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-sds-border pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 border-b border-sds-border pb-4">
             <div>
-              <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-2">
+              <p className="text-sds-yellow text-xs font-bold uppercase tracking-widest mb-1">
                 Field Proven
               </p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
                 Project Gallery
               </h2>
             </div>
@@ -177,10 +176,10 @@ export default function HomePage() {
               href="/projects"
               className="text-xs font-bold uppercase tracking-wider text-sds-yellow hover:underline shrink-0"
             >
-              View Authorized Projects &rarr;
+              View All Projects &rarr;
             </Link>
           </div>
-          <SdsGallerySection />
+          <SdsGallerySection limit={6} />
         </div>
       </section>
 
@@ -276,7 +275,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="hidden lg:block pt-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
                 Quick Answers
               </h3>
