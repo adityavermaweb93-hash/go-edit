@@ -52,6 +52,7 @@ export async function POST(req: NextRequest) {
         id: user.id,
         name: user.name,
         email: user.email,
+        role: user.role,
         churchName: user.churchName,
         avatarUrl: user.avatarUrl,
         createdAt: user.createdAt,

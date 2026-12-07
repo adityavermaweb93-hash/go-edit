@@ -46,6 +46,7 @@ export async function POST(req: NextRequest) {
         id: true,
         name: true,
         email: true,
+        role: true,
         churchName: true,
         avatarUrl: true,
         createdAt: true,
