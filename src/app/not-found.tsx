@@ -1,37 +1,34 @@
-import React from "react";
 import Link from "next/link";
-import { VolumeX, Home } from "lucide-react";
+import { GoEditLogo } from "@/components/goedit/GoEditLogo";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 bg-white">
-      <div className="max-w-md w-full text-center p-8 rounded-3xl bg-white border border-zinc-200 shadow-xl">
-        <div className="w-16 h-16 rounded-full bg-red-50 border border-red-200 text-red-500 flex items-center justify-center mx-auto mb-6 shadow-sm">
-          <VolumeX className="w-8 h-8" />
+    <div className="min-h-screen flex items-center justify-center bg-go-bg p-4">
+      <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-card border border-go-border">
+        <div className="flex justify-center mb-5">
+          <GoEditLogo size="md" showTagline />
         </div>
-
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-700 px-3 py-1 rounded bg-zinc-100 border border-zinc-200">
-          Error 404 • Channel Muted
+        <span className="inline-block rounded-full bg-go-limeSoft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-go-charcoal">
+          404 • Page Not Found
         </span>
-
-        <h1 className="text-3xl font-black text-zinc-950 mt-4 mb-2">Track Not Found</h1>
-        <p className="text-sm text-zinc-600 leading-relaxed mb-8">
-          The page or audio resource you are seeking does not exist on the UD Sounds console or may have been relocated.
+        <h1 className="mt-3 text-xl font-bold text-go-charcoal">
+          We couldn&apos;t find that page
+        </h1>
+        <p className="mt-1.5 text-sm text-go-muted">
+          The design or page you&apos;re looking for may have moved.
         </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-bold text-white bg-zinc-950 hover:bg-zinc-800 transition-all shadow-md active:scale-95"
+            className="rounded-xl bg-go-charcoal px-5 py-2.5 text-xs font-semibold text-white hover:bg-black transition"
           >
-            <Home className="w-4 h-4 text-amber-400" />
-            <span>Return to Home</span>
+            Return to Studio
           </Link>
           <Link
-            href="/services"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-semibold text-zinc-800 bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 transition-colors"
+            href="/go-admin"
+            className="rounded-xl border border-go-border bg-go-bg px-5 py-2.5 text-xs font-semibold text-go-charcoal hover:bg-go-surfaceAlt transition"
           >
-            <span>Explore Services</span>
+            Go to WP-Admin
           </Link>
         </div>
       </div>
