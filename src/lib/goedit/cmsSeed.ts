@@ -63,11 +63,17 @@ async function runSeed() {
     });
   }
 
-  // 3. Templates
-  const tplCount = await prisma.goEditTemplateRecord.count();
-  if (tplCount === 0) {
+  // 3. Templates (upsert missing starter templates by slug)
+  const existingTemplates = await prisma.goEditTemplateRecord.findMany({
+    select: { slug: true },
+  });
+  const existingSlugs = new Set(existingTemplates.map((t) => t.slug));
+  const missingTemplates = GOEDIT_TEMPLATES.filter(
+    (t) => !existingSlugs.has(t.id)
+  );
+  if (missingTemplates.length > 0) {
     await prisma.goEditTemplateRecord.createMany({
-      data: GOEDIT_TEMPLATES.map((t) => ({
+      data: missingTemplates.map((t) => ({
         slug: t.id,
         name: t.name,
         group: t.group,
