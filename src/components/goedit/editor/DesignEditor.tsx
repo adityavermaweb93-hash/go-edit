@@ -176,6 +176,7 @@ export function DesignEditor({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [shareToast, setShareToast] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const [showFrameGallery, setShowFrameGallery] = useState(false);
 
   // Undo / Redo history
   const historyRef = useRef<string[]>([]);
@@ -788,8 +789,99 @@ export function DesignEditor({
     setMobileDrawerOpen(false);
   }
 
-  // Add Image to canvas
+  // Add Image to canvas (or fill selected frame if a Rect/Circle is selected)
+  async function fillSelectedFrameWithImage(url: string) {
+    const canvas = fabricRef.current;
+    if (!canvas) return false;
+    const active = canvas.getActiveObject();
+    const activeType = active?.type?.toLowerCase();
+    if (!active || (activeType !== "rect" && activeType !== "circle")) {
+      return false;
+    }
+
+    const frameLeft = active.left || 0;
+    const frameTop = active.top || 0;
+    const frameW = active.getScaledWidth();
+    const frameH = active.getScaledHeight();
+    const rx = (active as Rect).rx || 0;
+    const stroke = typeof active.stroke === "string" ? active.stroke : undefined;
+    const strokeWidth = active.strokeWidth || 0;
+
+    // Remove any placeholder text sitting inside this frame box
+    const allObjs = canvas.getObjects();
+    for (const o of allObjs) {
+      const t = o.type?.toLowerCase();
+      if (t === "textbox" || t === "i-text" || t === "text") {
+        const txt = ((o as Textbox).text || "").toLowerCase();
+        const ox = (o.left || 0) + o.getScaledWidth() / 2;
+        const oy = (o.top || 0) + o.getScaledHeight() / 2;
+        const insideFrame =
+          ox >= frameLeft &&
+          ox <= frameLeft + frameW &&
+          oy >= frameTop &&
+          oy <= frameTop + frameH;
+        if (
+          insideFrame &&
+          (txt.includes("photo") ||
+            txt.includes("frame") ||
+            txt.includes("replace") ||
+            txt.includes("drop image"))
+        ) {
+          canvas.remove(o);
+        }
+      }
+    }
+
+    const img = await FabricImage.fromURL(url, { crossOrigin: "anonymous" });
+    const imgW = img.width || frameW;
+    const imgH = img.height || frameH;
+    const scale = Math.max(frameW / imgW, frameH / imgH);
+
+    const clip =
+      activeType === "circle"
+        ? new Circle({
+            radius: Math.min(frameW, frameH) / 2 / scale,
+            originX: "center",
+            originY: "center",
+          })
+        : new Rect({
+            width: frameW / scale,
+            height: frameH / scale,
+            rx: rx / scale,
+            ry: rx / scale,
+            originX: "center",
+            originY: "center",
+          });
+
+    img.set({
+      left: frameLeft + frameW / 2,
+      top: frameTop + frameH / 2,
+      originX: "center",
+      originY: "center",
+      scaleX: scale,
+      scaleY: scale,
+      clipPath: clip,
+      ...(stroke && strokeWidth ? { stroke, strokeWidth: strokeWidth / scale } : {}),
+    });
+
+    const idx = canvas.getObjects().indexOf(active);
+    canvas.remove(active);
+    canvas.insertAt(Math.max(0, idx), img);
+    canvas.setActiveObject(img);
+    canvas.requestRenderAll();
+    setShowFrameGallery(false);
+    syncInspector();
+    recordChange();
+    return true;
+  }
+
   async function addImageFromUrl(url: string) {
+    const filled = await fillSelectedFrameWithImage(url);
+    if (filled) {
+      setMobileDrawerOpen(false);
+      return;
+    }
+
     const canvas = fabricRef.current;
     if (!canvas) return;
     const img = await FabricImage.fromURL(url, { crossOrigin: "anonymous" });
@@ -1811,6 +1903,72 @@ export function DesignEditor({
                 {/* SHAPE INSPECTOR */}
                 {inspector.kind === "shape" && (
                   <div className="space-y-4">
+                    {/* Insert Photo into Frame */}
+                    <div className="rounded-xl border border-go-lime/50 bg-go-limeSoft/40 p-3 space-y-2.5">
+                      <p className="text-[11px] font-bold text-go-charcoal flex items-center gap-1.5">
+                        <ImageIcon className="w-3.5 h-3.5 text-go-lime" />
+                        Use as Photo Frame
+                      </p>
+                      <label className="cursor-pointer w-full flex items-center justify-center gap-1.5 rounded-lg bg-go-charcoal py-2 text-[11px] font-semibold text-white hover:bg-black transition">
+                        <Upload className="w-3.5 h-3.5 text-go-limeBright" />
+                        Upload Photo from Device
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => handleFileUpload(e, "PHOTO")}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setShowFrameGallery((v) => !v)}
+                        className="w-full rounded-lg border border-go-border bg-white py-1.5 text-[11px] font-semibold text-go-charcoal hover:border-go-lime transition"
+                      >
+                        {showFrameGallery
+                          ? "Hide Gallery"
+                          : "Choose from Uploads / Gallery"}
+                      </button>
+
+                      {showFrameGallery && (
+                        <div className="grid grid-cols-3 gap-1.5 pt-1 max-h-40 overflow-y-auto">
+                          {assets.map((asset) => (
+                            <button
+                              key={asset.id}
+                              type="button"
+                              onClick={() =>
+                                fillSelectedFrameWithImage(asset.dataUrl)
+                              }
+                              className="aspect-square rounded-lg overflow-hidden border border-go-border hover:border-go-lime"
+                              title={asset.name}
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={asset.dataUrl}
+                                alt={asset.name}
+                                className="w-full h-full object-cover"
+                              />
+                            </button>
+                          ))}
+                          {BUILTIN_PHOTOS.map((p) => (
+                            <button
+                              key={p.id}
+                              type="button"
+                              onClick={() => fillSelectedFrameWithImage(p.url)}
+                              className="aspect-square rounded-lg overflow-hidden border border-go-border hover:border-go-lime"
+                              title={p.name}
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={p.url}
+                                alt={p.name}
+                                className="w-full h-full object-cover"
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <label className="block font-semibold mb-1">
