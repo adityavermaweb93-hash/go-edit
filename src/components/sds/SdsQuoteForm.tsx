@@ -14,14 +14,11 @@ export default function SdsQuoteForm({
 }: SdsQuoteFormProps) {
   const [form, setForm] = useState({
     customerName: "",
-    companyName: "",
     phone: "",
     email: "",
     serviceRequired: defaultService,
     equipmentRequired: defaultEquipment,
     projectLocation: "",
-    rentalDuration: "",
-    requiredDate: "",
     projectDetails: "",
     websiteHoneypot: "",
   });
@@ -52,29 +49,29 @@ export default function SdsQuoteForm({
       const res = await fetch("/api/sds-quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          email: form.email || "enquiry@sdscraneservices.in",
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
         setStatus("error");
-        setFeedback(data.error || "Please check all required fields and try again.");
+        setFeedback(data.error || "Please fill in your name, phone, service, and location.");
         return;
       }
       setStatus("success");
       setFeedback(
         data.message ||
-          "Thank you! Your quotation request has been received. Our team will contact you shortly."
+          "Thank you! Your enquiry has been received. Our team will call you shortly."
       );
       setForm({
         customerName: "",
-        companyName: "",
         phone: "",
         email: "",
         serviceRequired: "",
         equipmentRequired: "",
         projectLocation: "",
-        rentalDuration: "",
-        requiredDate: "",
         projectDetails: "",
         websiteHoneypot: "",
       });
@@ -90,7 +87,7 @@ export default function SdsQuoteForm({
   return (
     <div
       id="sds-quote-form"
-      className="bg-sds-charcoal border border-sds-border rounded-sm p-6 sm:p-8"
+      className="bg-sds-charcoal border border-sds-border rounded-sm p-5 sm:p-7"
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div className="sr-only" aria-hidden="true">
@@ -108,29 +105,15 @@ export default function SdsQuoteForm({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="sds_name" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
-              Customer Name *
+              Your Name *
             </label>
             <input
               id="sds_name"
               type="text"
               required
-              placeholder="Your full name"
+              placeholder="Full name"
               value={form.customerName}
               onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-              className={inputCls}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="sds_company" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
-              Company Name
-            </label>
-            <input
-              id="sds_company"
-              type="text"
-              placeholder="Company or organization"
-              value={form.companyName}
-              onChange={(e) => setForm({ ...form, companyName: e.target.value })}
               className={inputCls}
             />
           </div>
@@ -146,21 +129,6 @@ export default function SdsQuoteForm({
               placeholder="+91 XXXXX XXXXX"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              className={inputCls}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="sds_email" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
-              Email Address *
-            </label>
-            <input
-              id="sds_email"
-              type="email"
-              required
-              placeholder="you@company.com"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
               className={inputCls}
             />
           </div>
@@ -187,20 +155,6 @@ export default function SdsQuoteForm({
           </div>
 
           <div>
-            <label htmlFor="sds_equipment" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
-              Equipment Required
-            </label>
-            <input
-              id="sds_equipment"
-              type="text"
-              placeholder="e.g., Telescopic Crane, JCB"
-              value={form.equipmentRequired}
-              onChange={(e) => setForm({ ...form, equipmentRequired: e.target.value })}
-              className={inputCls}
-            />
-          </div>
-
-          <div>
             <label htmlFor="sds_location" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
               Project Location *
             </label>
@@ -214,30 +168,16 @@ export default function SdsQuoteForm({
               className={inputCls}
             />
           </div>
-
-          <div>
-            <label htmlFor="sds_duration" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
-              Rental Duration
-            </label>
-            <input
-              id="sds_duration"
-              type="text"
-              placeholder="e.g., 1 Day, 1 Week, 1 Month"
-              value={form.rentalDuration}
-              onChange={(e) => setForm({ ...form, rentalDuration: e.target.value })}
-              className={inputCls}
-            />
-          </div>
         </div>
 
         <div>
           <label htmlFor="sds_details" className="block text-xs font-bold uppercase tracking-wider text-sds-light mb-1.5">
-            Project Details
+            Project Details (Optional)
           </label>
           <textarea
             id="sds_details"
-            rows={3}
-            placeholder="Share lifting weight, site conditions, or fabrication scope..."
+            rows={2}
+            placeholder="Brief details or required dates..."
             value={form.projectDetails}
             onChange={(e) => setForm({ ...form, projectDetails: e.target.value })}
             className={inputCls}
@@ -247,7 +187,7 @@ export default function SdsQuoteForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full sm:w-auto px-8 py-3.5 rounded-sm bg-sds-yellow hover:bg-sds-yellowHover text-sds-black font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors disabled:opacity-60"
+          className="w-full sm:w-auto px-7 py-3 rounded-sm bg-sds-yellow hover:bg-sds-yellowHover text-sds-black font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors disabled:opacity-60"
         >
           {status === "submitting" ? "Sending..." : "Request a Quote"}
         </button>
@@ -255,7 +195,7 @@ export default function SdsQuoteForm({
         {feedback && (
           <div
             role={status === "error" ? "alert" : "status"}
-            className={`p-3.5 rounded-sm text-sm font-semibold ${
+            className={`p-3 rounded-sm text-sm font-semibold ${
               status === "success"
                 ? "bg-emerald-950/70 text-emerald-200 border border-emerald-700"
                 : "bg-red-950/70 text-red-200 border border-red-700"
