@@ -65,6 +65,10 @@ export const metadata: Metadata = {
   title: "Go-edit — Create. Customize. Share.",
   description:
     "Modern church programme, conference poster, worship flyer, and graphic design studio.",
+  icons: {
+    icon: "/go-edit-logo.jpg",
+    apple: "/go-edit-logo.jpg",
+  },
 };
 
 export const viewport: Viewport = {
