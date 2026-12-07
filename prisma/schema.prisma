@@ -356,3 +356,178 @@ model ActivityLog {
   ipAddress   String?
   createdAt   DateTime   @default(now())
 }
+
+// ==========================================
+// GO-EDIT GRAPHIC DESIGN PLATFORM MODELS
+// ==========================================
+
+model GoEditUser {
+  id           String                @id @default(uuid())
+  name         String
+  email        String                @unique
+  passwordHash String
+  role         String                @default("USER") // "ADMIN" | "EDITOR" | "USER"
+  churchName   String?
+  avatarUrl    String?
+  designs      GoEditDesign[]
+  folders      GoEditFolder[]
+  assets       GoEditAsset[]
+  favourites   GoEditFavourite[]
+  resets       GoEditPasswordReset[]
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+
+  @@map("goedit_users")
+}
+
+model GoEditFolder {
+  id        String         @id @default(uuid())
+  name      String
+  color     String         @default("#84CC16")
+  userId    String
+  user      GoEditUser     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  designs   GoEditDesign[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@map("goedit_folders")
+}
+
+model GoEditDesign {
+  id             String        @id @default(uuid())
+  title          String
+  category       String        @default("Custom")
+  templateId     String?
+  width          Int           @default(1080)
+  height         Int           @default(1080)
+  dimensionLabel String        @default("Square (1080 × 1080)")
+  canvasJson     String        // Structured Fabric.js JSON
+  thumbnail      String?       // Data URL or image URL preview
+  status         String        @default("DRAFT") // "DRAFT" | "SAVED" | "TRASH"
+  isFavourite    Boolean       @default(false)
+  folderId       String?
+  folder         GoEditFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  userId         String
+  user           GoEditUser    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastEditedAt   DateTime      @default(now())
+  trashedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([userId, status])
+  @@map("goedit_designs")
+}
+
+model GoEditAsset {
+  id        String     @id @default(uuid())
+  name      String
+  assetType String     @default("PHOTO") // "PHOTO" | "LOGO" | "BACKGROUND" | "ELEMENT"
+  mimeType  String     @default("image/png")
+  dataUrl   String     // Base64 data URL or Vercel Blob URL
+  width     Int?
+  height    Int?
+  userId    String
+  user      GoEditUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime   @default(now())
+
+  @@index([userId, assetType])
+  @@map("goedit_assets")
+}
+
+model GoEditFavourite {
+  id         String     @id @default(uuid())
+  userId     String
+  user       GoEditUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  templateId String
+  createdAt  DateTime   @default(now())
+
+  @@unique([userId, templateId])
+  @@map("goedit_favourites")
+}
+
+model GoEditPasswordReset {
+  id        String     @id @default(uuid())
+  userId    String
+  user      GoEditUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String     @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime   @default(now())
+
+  @@map("goedit_password_resets")
+}
+
+model GoEditTemplateRecord {
+  id             String   @id @default(uuid())
+  slug           String   @unique
+  name           String
+  group          String   // "Church Programmes" | "Conferences" | "Church Events" | "Other Designs"
+  category       String
+  width          Int      @default(794)
+  height         Int      @default(1123)
+  orientation    String   @default("Portrait")
+  dimensionLabel String   @default("A4 Portrait (794 × 1123)")
+  accentColor    String   @default("#D4A843")
+  bgColor        String   @default("#FFFFFF")
+  tags           String   @default("")
+  canvasJson     String   // JSON stringified Fabric.js canvas
+  popular        Boolean  @default(false)
+  featured       Boolean  @default(false)
+  status         String   @default("PUBLISHED") // "PUBLISHED" | "DRAFT"
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([status, group])
+  @@map("goedit_templates")
+}
+
+model GoEditCategory {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  group     String   // "Church Programmes" | "Conferences" | "Church Events" | "Other Designs"
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@map("goedit_categories")
+}
+
+model GoEditElementItem {
+  id          String   @id @default(uuid())
+  name        String
+  itemType    String   // "VECTOR" | "VERSE" | "BACKGROUND"
+  group       String   // "Shapes" | "Lines" | "Floral" | "Christian" | "Borders" | "Scripture" | "Solid" | "Paper" | "Dark" | "Gradient" | "Abstract"
+  payloadJson String   // JSON config for vector/verse/background
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@index([itemType, isActive])
+  @@map("goedit_elements")
+}
+
+model GoEditMediaAsset {
+  id        String   @id @default(uuid())
+  name      String
+  category  String   @default("General")
+  mimeType  String   @default("image/png")
+  dataUrl   String
+  createdAt DateTime @default(now())
+
+  @@map("goedit_media_library")
+}
+
+model GoEditSiteSettings {
+  id              String   @id @default("default")
+  appName         String   @default("Go-edit")
+  tagline         String   @default("Create. Customize. Share.")
+  heroBadge       String   @default("Church Graphic Design Studio")
+  heroTitle       String   @default("Design inspiring church programmes, posters & flyers in minutes.")
+  heroSubtitle    String   @default("Start with a curated template or a blank canvas. Customize typography, scripture, colours, and church photos—then export print-ready PDFs or high-res images.")
+  accentColor     String   @default("#84CC16")
+  accentBright    String   @default("#A3E635")
+  announcementBar String?
+  allowGuestMode  Boolean  @default(true)
+  allowSignup     Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+
+  @@map("goedit_settings")
+}
