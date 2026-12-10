@@ -11,6 +11,7 @@ import {
   Line,
   Path,
   Rect,
+  Shadow,
   Textbox,
   Triangle,
   filters,
@@ -48,6 +49,13 @@ import {
   Crop,
   RotateCw,
   X,
+  FlipHorizontal2,
+  FlipVertical2,
+  Lock,
+  Unlock,
+  Grid3x3,
+  ChevronsUp,
+  ChevronsDown,
 } from "lucide-react";
 import {
   BACKGROUND_PRESETS,
@@ -108,6 +116,11 @@ interface InspectorState {
   brightness: number;
   contrast: number;
   filterPreset: "none" | "grayscale" | "sepia";
+  // Shadow & Lock
+  hasShadow: boolean;
+  shadowColor: string;
+  shadowBlur: number;
+  locked: boolean;
 }
 
 const DEFAULT_INSPECTOR: InspectorState = {
@@ -129,6 +142,10 @@ const DEFAULT_INSPECTOR: InspectorState = {
   brightness: 0,
   contrast: 0,
   filterPreset: "none",
+  hasShadow: false,
+  shadowColor: "#000000",
+  shadowBlur: 12,
+  locked: false,
 };
 
 export function DesignEditor({
@@ -177,6 +194,7 @@ export function DesignEditor({
   const [shareToast, setShareToast] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [showFrameGallery, setShowFrameGallery] = useState(false);
+  const [showGrid, setShowGrid] = useState(false);
 
   // Undo / Redo history
   const historyRef = useRef<string[]>([]);
@@ -196,12 +214,23 @@ export function DesignEditor({
     }
 
     const type = (obj.type || "").toLowerCase();
+    const sh = obj.shadow as Shadow | null | undefined;
+    const commonShadow = {
+      hasShadow: Boolean(sh),
+      shadowColor: sh?.color || "#000000",
+      shadowBlur: sh?.blur ?? 12,
+      locked: Boolean(obj.lockMovementX && obj.lockMovementY),
+    };
+
     if (type === "textbox" || type === "i-text" || type === "text") {
       const tb = obj as Textbox;
       setInspector({
         ...DEFAULT_INSPECTOR,
+        ...commonShadow,
         kind: "text",
         fill: typeof tb.fill === "string" ? tb.fill : "#14181F",
+        stroke: typeof tb.stroke === "string" ? tb.stroke : "#000000",
+        strokeWidth: tb.strokeWidth ?? 0,
         opacity: tb.opacity ?? 1,
         angle: Math.round(tb.angle ?? 0),
         fontFamily: tb.fontFamily || "Plus Jakarta Sans, sans-serif",
@@ -217,6 +246,7 @@ export function DesignEditor({
       const img = obj as FabricImage;
       setInspector({
         ...DEFAULT_INSPECTOR,
+        ...commonShadow,
         kind: "image",
         stroke: typeof img.stroke === "string" ? img.stroke : "#D4A843",
         strokeWidth: img.strokeWidth ?? 0,
@@ -226,6 +256,7 @@ export function DesignEditor({
     } else {
       setInspector({
         ...DEFAULT_INSPECTOR,
+        ...commonShadow,
         kind: "shape",
         fill: typeof obj.fill === "string" ? obj.fill : "#14181F",
         stroke: typeof obj.stroke === "string" ? obj.stroke : "#D4A843",
@@ -1005,6 +1036,27 @@ export function DesignEditor({
       obj.set({ rx: patch.rx, ry: patch.rx });
     }
 
+    // Shadow
+    if (
+      patch.hasShadow !== undefined ||
+      patch.shadowColor !== undefined ||
+      patch.shadowBlur !== undefined
+    ) {
+      if (next.hasShadow) {
+        obj.set(
+          "shadow",
+          new Shadow({
+            color: next.shadowColor || "#000000",
+            blur: next.shadowBlur ?? 12,
+            offsetX: 0,
+            offsetY: 4,
+          })
+        );
+      } else {
+        obj.set("shadow", null);
+      }
+    }
+
     // Text specific
     if (next.kind === "text") {
       const tb = obj as Textbox;
@@ -1100,12 +1152,59 @@ export function DesignEditor({
     recordChange();
   }
 
-  function moveLayer(dir: "forward" | "backward") {
+  function moveLayer(dir: "forward" | "backward" | "front" | "back") {
     const canvas = fabricRef.current;
     const obj = canvas?.getActiveObject();
     if (!canvas || !obj) return;
     if (dir === "forward") canvas.bringObjectForward(obj);
-    else canvas.sendObjectBackwards(obj);
+    else if (dir === "backward") canvas.sendObjectBackwards(obj);
+    else if (dir === "front") canvas.bringObjectToFront(obj);
+    else canvas.sendObjectToBack(obj);
+    canvas.requestRenderAll();
+    recordChange();
+  }
+
+  function flipActive(axis: "X" | "Y") {
+    const canvas = fabricRef.current;
+    const obj = canvas?.getActiveObject();
+    if (!canvas || !obj) return;
+    if (axis === "X") obj.set("flipX", !obj.flipX);
+    else obj.set("flipY", !obj.flipY);
+    canvas.requestRenderAll();
+    recordChange();
+  }
+
+  function toggleLockActive() {
+    const canvas = fabricRef.current;
+    const obj = canvas?.getActiveObject();
+    if (!canvas || !obj) return;
+    const nextLocked = !(obj.lockMovementX && obj.lockMovementY);
+    obj.set({
+      lockMovementX: nextLocked,
+      lockMovementY: nextLocked,
+      lockScalingX: nextLocked,
+      lockScalingY: nextLocked,
+      lockRotation: nextLocked,
+      hasControls: !nextLocked,
+    });
+    setInspector((prev) => ({ ...prev, locked: nextLocked }));
+    canvas.requestRenderAll();
+    recordChange();
+  }
+
+  function transformTextCase(mode: "upper" | "lower" | "title") {
+    const canvas = fabricRef.current;
+    const obj = canvas?.getActiveObject();
+    if (!canvas || !obj) return;
+    const tb = obj as Textbox;
+    const raw = tb.text || "";
+    const nextText =
+      mode === "upper"
+        ? raw.toUpperCase()
+        : mode === "lower"
+        ? raw.toLowerCase()
+        : raw.replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+    tb.set("text", nextText);
     canvas.requestRenderAll();
     recordChange();
   }
@@ -1211,6 +1310,18 @@ export function DesignEditor({
             title="Zoom in"
           >
             <ZoomIn className="w-4 h-4" />
+          </button>
+          <button
+            onClick={() => setShowGrid((g) => !g)}
+            className={`rounded-lg p-1.5 transition ${
+              showGrid
+                ? "bg-go-charcoal text-white"
+                : "text-go-ink hover:bg-go-surfaceAlt"
+            }`}
+            title="Toggle alignment grid"
+            aria-pressed={showGrid}
+          >
+            <Grid3x3 className="w-4 h-4" />
           </button>
         </div>
 
@@ -1613,8 +1724,22 @@ export function DesignEditor({
               </div>
             </div>
           )}
-          <div className="shadow-2xl ring-1 ring-black/10 bg-white">
+          <div className="relative shadow-2xl ring-1 ring-black/10 bg-white">
             <canvas ref={canvasElRef} />
+            {showGrid && (
+              <div
+                className="pointer-events-none absolute inset-0 z-10"
+                aria-hidden="true"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to right, rgba(212,168,67,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(212,168,67,0.35) 1px, transparent 1px)",
+                  backgroundSize: "33.333% 33.333%",
+                }}
+              >
+                <div className="absolute inset-y-0 left-1/2 w-px bg-sky-400/60" />
+                <div className="absolute inset-x-0 top-1/2 h-px bg-sky-400/60" />
+              </div>
+            )}
           </div>
         </main>
 
@@ -1667,7 +1792,7 @@ export function DesignEditor({
               </div>
             ) : (
               <>
-                {/* Quick Actions: Duplicate, Delete, Layers */}
+                {/* Quick Actions: Duplicate, Delete, Layers, Lock */}
                 <div className="grid grid-cols-4 gap-1.5">
                   <button
                     onClick={duplicateSelected}
@@ -1700,6 +1825,43 @@ export function DesignEditor({
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span className="text-[10px] mt-1">Delete</span>
+                  </button>
+                  <button
+                    onClick={() => moveLayer("front")}
+                    className="flex flex-col items-center rounded-lg border border-go-border p-2 hover:bg-go-surfaceAlt"
+                    title="Bring to Front"
+                  >
+                    <ChevronsUp className="w-3.5 h-3.5" />
+                    <span className="text-[10px] mt-1">Front</span>
+                  </button>
+                  <button
+                    onClick={() => moveLayer("back")}
+                    className="flex flex-col items-center rounded-lg border border-go-border p-2 hover:bg-go-surfaceAlt"
+                    title="Send to Back"
+                  >
+                    <ChevronsDown className="w-3.5 h-3.5" />
+                    <span className="text-[10px] mt-1">Back</span>
+                  </button>
+                  <button
+                    onClick={toggleLockActive}
+                    className={`col-span-2 flex items-center justify-center gap-1.5 rounded-lg border p-2 text-[11px] font-semibold ${
+                      inspector.locked
+                        ? "bg-amber-50 border-amber-400 text-amber-800"
+                        : "border-go-border hover:bg-go-surfaceAlt"
+                    }`}
+                    title="Lock or unlock position"
+                  >
+                    {inspector.locked ? (
+                      <>
+                        <Lock className="w-3.5 h-3.5" />
+                        Locked
+                      </>
+                    ) : (
+                      <>
+                        <Unlock className="w-3.5 h-3.5" />
+                        Lock
+                      </>
+                    )}
                   </button>
                 </div>
 
@@ -1896,6 +2058,66 @@ export function DesignEditor({
                         }
                         className="w-full accent-go-lime"
                       />
+                    </div>
+
+                    {/* Text Case Transform */}
+                    <div>
+                      <label className="block font-semibold mb-1.5">Text Case</label>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => transformTextCase("upper")}
+                          className="rounded-lg border border-go-border py-1.5 text-[11px] font-bold hover:bg-go-surfaceAlt"
+                        >
+                          AA
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => transformTextCase("lower")}
+                          className="rounded-lg border border-go-border py-1.5 text-[11px] font-bold hover:bg-go-surfaceAlt"
+                        >
+                          aa
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => transformTextCase("title")}
+                          className="rounded-lg border border-go-border py-1.5 text-[11px] font-bold hover:bg-go-surfaceAlt"
+                        >
+                          Aa
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Text Outline */}
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      <div>
+                        <label className="block font-semibold mb-1">Outline</label>
+                        <input
+                          type="color"
+                          value={inspector.stroke}
+                          onChange={(e) =>
+                            updateActiveProp({ stroke: e.target.value })
+                          }
+                          className="w-full h-8 rounded-lg border border-go-border cursor-pointer"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-semibold mb-1">
+                          Width ({inspector.strokeWidth}px)
+                        </label>
+                        <input
+                          type="range"
+                          min={0}
+                          max={10}
+                          value={inspector.strokeWidth}
+                          onChange={(e) =>
+                            updateActiveProp({
+                              strokeWidth: Number(e.target.value),
+                            })
+                          }
+                          className="w-full accent-go-lime mt-2"
+                        />
+                      </div>
                     </div>
                   </div>
                 )}
@@ -2158,6 +2380,80 @@ export function DesignEditor({
                       }
                       className="w-full accent-go-lime"
                     />
+                  </div>
+
+                  {/* Flip Horizontal / Vertical */}
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => flipActive("X")}
+                      className="flex items-center justify-center gap-1.5 rounded-lg border border-go-border py-2 text-[11px] font-semibold hover:bg-go-surfaceAlt"
+                    >
+                      <FlipHorizontal2 className="w-3.5 h-3.5" />
+                      Flip H
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => flipActive("Y")}
+                      className="flex items-center justify-center gap-1.5 rounded-lg border border-go-border py-2 text-[11px] font-semibold hover:bg-go-surfaceAlt"
+                    >
+                      <FlipVertical2 className="w-3.5 h-3.5" />
+                      Flip V
+                    </button>
+                  </div>
+
+                  {/* Drop Shadow */}
+                  <div className="pt-2 border-t border-go-border space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold">Drop Shadow</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateActiveProp({ hasShadow: !inspector.hasShadow })
+                        }
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-bold border ${
+                          inspector.hasShadow
+                            ? "bg-go-charcoal text-white border-go-charcoal"
+                            : "border-go-border text-go-muted"
+                        }`}
+                      >
+                        {inspector.hasShadow ? "On" : "Off"}
+                      </button>
+                    </div>
+                    {inspector.hasShadow && (
+                      <div className="grid grid-cols-2 gap-2 items-center">
+                        <div>
+                          <label className="block text-[10px] font-semibold mb-1">
+                            Color
+                          </label>
+                          <input
+                            type="color"
+                            value={inspector.shadowColor}
+                            onChange={(e) =>
+                              updateActiveProp({ shadowColor: e.target.value })
+                            }
+                            className="w-full h-8 rounded-lg border border-go-border cursor-pointer"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-semibold mb-1">
+                            Blur ({inspector.shadowBlur}px)
+                          </label>
+                          <input
+                            type="range"
+                            min={0}
+                            max={36}
+                            value={inspector.shadowBlur}
+                            onChange={(e) =>
+                              updateActiveProp({
+                                shadowBlur: Number(e.target.value),
+                              })
+                            }
+                            className="w-full accent-go-lime"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </>
