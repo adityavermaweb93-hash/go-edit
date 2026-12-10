@@ -4,6 +4,7 @@ import { CHRISTMAS_BORDER_TEMPLATES } from "./christmasBorderTemplates";
 import { GOOD_FRIDAY_VISUAL_TEMPLATES } from "./goodFridayTemplates";
 import { EASTER_SUNDAY_VISUAL_TEMPLATES } from "./easterSundayTemplates";
 import { NEW_YEAR_VISUAL_TEMPLATES } from "./newYearTemplates";
+import { EXPANSION_TEMPLATES } from "./expansionTemplates";
 
 // Helper builders for clean, valid Fabric.js v7 JSON objects
 function rectObj(opts: {
@@ -176,6 +177,7 @@ export const TEMPLATE_CATEGORY_GROUPS: {
       "Youth Fellowship",
       "Children's Ministry",
       "Church Retreat",
+      "Ordination Services",
     ],
   },
   {
@@ -202,18 +204,32 @@ export const TEMPLATE_CATEGORY_GROUPS: {
       "Gospel Meeting",
       "Special Worship Night",
       "Church Dedication",
+      "Church Announcements",
     ],
   },
   {
     group: "Other Designs",
     categories: [
       "Event Invitations",
+      "Birthday Invitations",
       "Birthday Posters",
       "Wedding Invitations",
+      "Graduation",
+      "Anniversaries",
+      "Funeral and Memorial Services",
+      "Community Events",
+      "School Events",
+      "Business Advertisements",
+      "Product Promotions",
       "Certificates",
       "Social Media Posts",
+      "Instagram Posts",
       "Instagram Stories",
+      "Facebook Covers",
       "YouTube Thumbnails",
+      "YouTube Channel Banners",
+      "Promotional Banners",
+      "Business Cards",
       "Announcements",
       "Bible Verse Posters",
       "Church Newsletters",
@@ -3473,4 +3489,5 @@ export const GOEDIT_TEMPLATES: GoEditTemplate[] = [
   ...GOOD_FRIDAY_VISUAL_TEMPLATES,
   ...EASTER_SUNDAY_VISUAL_TEMPLATES,
   ...NEW_YEAR_VISUAL_TEMPLATES,
+  ...EXPANSION_TEMPLATES,
 ];

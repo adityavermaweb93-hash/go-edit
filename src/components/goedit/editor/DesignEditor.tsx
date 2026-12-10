@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  ActiveSelection,
   Canvas,
   Circle,
   FabricImage,
@@ -56,6 +57,10 @@ import {
   Grid3x3,
   ChevronsUp,
   ChevronsDown,
+  LayoutGrid,
+  BookOpen,
+  Briefcase,
+  Sparkles,
 } from "lucide-react";
 import {
   BACKGROUND_PRESETS,
@@ -75,6 +80,11 @@ import {
 import { TemplatePreview } from "../TemplatePreview";
 import { ExportModal } from "./ExportModal";
 import { PreviewModal } from "./PreviewModal";
+import { LayerPanel } from "./LayerPanel";
+import { CollageTab } from "./CollageTab";
+import { ProgrammeBuilderTab } from "./ProgrammeBuilderTab";
+import { BrandKitTab } from "./BrandKitTab";
+import { AiAssistantTab } from "./AiAssistantTab";
 
 type LeftTab =
   | "templates"
@@ -82,7 +92,11 @@ type LeftTab =
   | "text"
   | "uploads"
   | "backgrounds"
-  | "photos";
+  | "photos"
+  | "collage"
+  | "programme"
+  | "brandkit"
+  | "ai";
 
 interface DesignEditorProps {
   designId?: string;
@@ -110,11 +124,14 @@ interface InspectorState {
   textAlign: string;
   charSpacing: number;
   lineHeight: number;
+  textBgColor: string;
   // Shape
   rx: number;
   // Image
   brightness: number;
   contrast: number;
+  saturation: number;
+  blur: number;
   filterPreset: "none" | "grayscale" | "sepia";
   // Shadow & Lock
   hasShadow: boolean;
@@ -138,9 +155,12 @@ const DEFAULT_INSPECTOR: InspectorState = {
   textAlign: "left",
   charSpacing: 0,
   lineHeight: 1.25,
+  textBgColor: "",
   rx: 0,
   brightness: 0,
   contrast: 0,
+  saturation: 0,
+  blur: 0,
   filterPreset: "none",
   hasShadow: false,
   shadowColor: "#000000",
@@ -195,6 +215,11 @@ export function DesignEditor({
   const [isReady, setIsReady] = useState(false);
   const [showFrameGallery, setShowFrameGallery] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
+  const [snapToGrid, setSnapToGrid] = useState(false);
+  const snapToGridRef = useRef(false);
+  snapToGridRef.current = snapToGrid;
+  const [layerRevision, setLayerRevision] = useState(0);
+  const [customFonts, setCustomFonts] = useState<{ label: string; value: string }[]>([]);
 
   // Undo / Redo history
   const historyRef = useRef<string[]>([]);
@@ -241,6 +266,7 @@ export function DesignEditor({
         textAlign: tb.textAlign || "left",
         charSpacing: tb.charSpacing || 0,
         lineHeight: tb.lineHeight || 1.25,
+        textBgColor: typeof tb.backgroundColor === "string" ? tb.backgroundColor : "",
       });
     } else if (type === "image") {
       const img = obj as FabricImage;
@@ -297,12 +323,21 @@ export function DesignEditor({
 
   // Generate clean export DataURL at full resolution
   const getExportDataUrl = useCallback(
-    (options: { format: "png" | "jpeg"; multiplier: number; quality: number }) => {
+    (options: {
+      format: "png" | "jpeg";
+      multiplier: number;
+      quality: number;
+      transparent?: boolean;
+    }) => {
       const canvas = fabricRef.current;
       if (!canvas) return null;
       const prevZoom = canvas.getZoom();
+      const prevBg = canvas.backgroundColor;
       const active = canvas.getActiveObject();
       canvas.discardActiveObject();
+      if (options.transparent && options.format === "png") {
+        canvas.backgroundColor = "transparent";
+      }
       canvas.setZoom(1);
       canvas.setDimensions({ width: docWidth, height: docHeight });
       canvas.requestRenderAll();
@@ -313,6 +348,9 @@ export function DesignEditor({
         quality: options.quality,
       });
 
+      if (options.transparent && options.format === "png") {
+        canvas.backgroundColor = prevBg;
+      }
       canvas.setZoom(prevZoom);
       canvas.setDimensions({
         width: Math.round(docWidth * prevZoom),
@@ -604,15 +642,26 @@ export function DesignEditor({
       fabricCanvas.on("selection:created", syncInspector);
       fabricCanvas.on("selection:updated", syncInspector);
       fabricCanvas.on("selection:cleared", syncInspector);
+      fabricCanvas.on("object:moving", (opt) => {
+        if (!snapToGridRef.current || !opt.target) return;
+        const grid = 20;
+        opt.target.set({
+          left: Math.round((opt.target.left || 0) / grid) * grid,
+          top: Math.round((opt.target.top || 0) / grid) * grid,
+        });
+      });
       fabricCanvas.on("object:modified", () => {
         syncInspector();
         recordChange();
+        setLayerRevision((r) => r + 1);
       });
       fabricCanvas.on("object:added", () => {
         if (!isRestoringRef.current) recordChange();
+        setLayerRevision((r) => r + 1);
       });
       fabricCanvas.on("object:removed", () => {
         if (!isRestoringRef.current) recordChange();
+        setLayerRevision((r) => r + 1);
       });
 
       if (mounted) setIsReady(true);
@@ -1076,6 +1125,8 @@ export function DesignEditor({
       next.kind === "image" &&
       (patch.brightness !== undefined ||
         patch.contrast !== undefined ||
+        patch.saturation !== undefined ||
+        patch.blur !== undefined ||
         patch.filterPreset !== undefined)
     ) {
       const img = obj as FabricImage;
@@ -1086,6 +1137,10 @@ export function DesignEditor({
         list.push(new filters.Brightness({ brightness: next.brightness }));
       if (next.contrast !== 0)
         list.push(new filters.Contrast({ contrast: next.contrast }));
+      if (next.saturation !== 0)
+        list.push(new filters.Saturation({ saturation: next.saturation }));
+      if (next.blur > 0)
+        list.push(new filters.Blur({ blur: next.blur }));
       img.filters = list;
       img.applyFilters();
     }
@@ -1150,6 +1205,99 @@ export function DesignEditor({
     obj.setCoords();
     canvas.requestRenderAll();
     recordChange();
+  }
+
+  function distributeSelected(axis: "horizontal" | "vertical") {
+    const canvas = fabricRef.current;
+    if (!canvas) return;
+    const sel = canvas.getActiveObject();
+    if (!(sel instanceof ActiveSelection)) return;
+    const objs = [...sel.getObjects()];
+    if (objs.length < 3) return;
+    if (axis === "horizontal") {
+      objs.sort((a, b) => (a.left || 0) - (b.left || 0));
+      const minX = objs[0].left || 0;
+      const maxX = objs[objs.length - 1].left || 0;
+      const step = (maxX - minX) / (objs.length - 1);
+      objs.forEach((o, i) => {
+        o.set("left", minX + step * i);
+        o.setCoords();
+      });
+    } else {
+      objs.sort((a, b) => (a.top || 0) - (b.top || 0));
+      const minY = objs[0].top || 0;
+      const maxY = objs[objs.length - 1].top || 0;
+      const step = (maxY - minY) / (objs.length - 1);
+      objs.forEach((o, i) => {
+        o.set("top", minY + step * i);
+        o.setCoords();
+      });
+    }
+    canvas.requestRenderAll();
+    recordChange();
+  }
+
+  function applyTextGradient(from: string, to: string) {
+    const canvas = fabricRef.current;
+    const obj = canvas?.getActiveObject();
+    if (!canvas || !obj) return;
+    const w = obj.width || 240;
+    const h = obj.height || 80;
+    const grad = new Gradient({
+      type: "linear",
+      coords: { x1: 0, y1: 0, x2: w, y2: h },
+      colorStops: [
+        { offset: 0, color: from },
+        { offset: 1, color: to },
+      ],
+    });
+    obj.set("fill", grad);
+    canvas.requestRenderAll();
+    recordChange();
+  }
+
+  function applyImageMask(shape: "none" | "circle" | "rounded") {
+    const canvas = fabricRef.current;
+    const obj = canvas?.getActiveObject();
+    if (!canvas || !obj || obj.type?.toLowerCase() !== "image") return;
+    if (shape === "none") {
+      obj.set("clipPath", undefined);
+    } else if (shape === "circle") {
+      const r = Math.min(obj.width || 200, obj.height || 200) / 2;
+      obj.set(
+        "clipPath",
+        new Circle({ radius: r, originX: "center", originY: "center" })
+      );
+    } else {
+      obj.set(
+        "clipPath",
+        new Rect({
+          width: obj.width || 200,
+          height: obj.height || 200,
+          rx: 40,
+          ry: 40,
+          originX: "center",
+          originY: "center",
+        })
+      );
+    }
+    canvas.requestRenderAll();
+    recordChange();
+  }
+
+  async function handleCustomFontUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const fontName = file.name.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9 _-]/g, "");
+    const buf = await file.arrayBuffer();
+    const face = new FontFace(fontName, buf);
+    await face.load();
+    document.fonts.add(face);
+    setCustomFonts((prev) => [
+      ...prev.filter((f) => f.value !== fontName),
+      { label: `${fontName} (Custom)`, value: fontName },
+    ]);
+    e.target.value = "";
   }
 
   function moveLayer(dir: "forward" | "backward" | "front" | "back") {
@@ -1229,6 +1377,10 @@ export function DesignEditor({
     { id: "uploads", label: "Uploads", icon: Upload },
     { id: "backgrounds", label: "Background", icon: Palette },
     { id: "photos", label: "Photos", icon: ImageIcon },
+    { id: "collage", label: "Collage", icon: LayoutGrid },
+    { id: "programme", label: "Programme", icon: BookOpen },
+    { id: "brandkit", label: "Brand Kit", icon: Briefcase },
+    { id: "ai", label: "AI Assist", icon: Sparkles },
   ];
 
   return (
@@ -1590,6 +1742,33 @@ export function DesignEditor({
                       </button>
                     ))}
                   </div>
+                  <div className="grid grid-cols-2 gap-1.5 mt-1.5">
+                    <button
+                      type="button"
+                      onClick={() => distributeSelected("horizontal")}
+                      className="rounded-lg border border-go-border py-1 text-[10px] font-medium hover:bg-go-surfaceAlt"
+                      title="Select 3+ objects to distribute evenly"
+                    >
+                      Distribute H
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => distributeSelected("vertical")}
+                      className="rounded-lg border border-go-border py-1 text-[10px] font-medium hover:bg-go-surfaceAlt"
+                      title="Select 3+ objects to distribute evenly"
+                    >
+                      Distribute V
+                    </button>
+                  </div>
+                  <label className="mt-2 flex items-center justify-between rounded-lg border border-go-border bg-go-bg px-2.5 py-1.5 text-[11px] font-medium cursor-pointer">
+                    <span>Snap to Grid (20px)</span>
+                    <input
+                      type="checkbox"
+                      checked={snapToGrid}
+                      onChange={(e) => setSnapToGrid(e.target.checked)}
+                      className="accent-go-lime"
+                    />
+                  </label>
                 </div>
               </div>
             )}
@@ -1641,6 +1820,61 @@ export function DesignEditor({
                   ))}
                 </div>
               </div>
+            )}
+
+            {/* COLLAGE TAB */}
+            {leftTab === "collage" && (
+              <CollageTab
+                canvas={fabricRef.current}
+                docWidth={docWidth}
+                docHeight={docHeight}
+                onDone={() => {
+                  setLayerRevision((r) => r + 1);
+                  recordChange();
+                  setMobileDrawerOpen(false);
+                }}
+              />
+            )}
+
+            {/* CHURCH PROGRAMME BUILDER TAB */}
+            {leftTab === "programme" && (
+              <ProgrammeBuilderTab
+                canvas={fabricRef.current}
+                docWidth={docWidth}
+                docHeight={docHeight}
+                onDone={() => {
+                  setLayerRevision((r) => r + 1);
+                  recordChange();
+                  setMobileDrawerOpen(false);
+                }}
+              />
+            )}
+
+            {/* BRAND KIT TAB */}
+            {leftTab === "brandkit" && (
+              <BrandKitTab
+                canvas={fabricRef.current}
+                onApplyColor={(hex) => updateActiveProp({ fill: hex })}
+                onApplyFont={(font) => updateActiveProp({ fontFamily: font })}
+                onDone={() => {
+                  setLayerRevision((r) => r + 1);
+                  recordChange();
+                  setMobileDrawerOpen(false);
+                }}
+              />
+            )}
+
+            {/* AI ASSISTANT TAB */}
+            {leftTab === "ai" && (
+              <AiAssistantTab
+                onInsertText={(txt) =>
+                  addText({
+                    text: txt.slice(0, 260),
+                    fontSize: 28,
+                    fontWeight: "normal",
+                  })
+                }
+              />
             )}
 
             {/* BACKGROUNDS TAB */}
@@ -1891,6 +2125,33 @@ export function DesignEditor({
                       </button>
                     ))}
                   </div>
+                  <div className="grid grid-cols-2 gap-1.5 mt-1.5">
+                    <button
+                      type="button"
+                      onClick={() => distributeSelected("horizontal")}
+                      className="rounded-lg border border-go-border py-1 text-[10px] font-medium hover:bg-go-surfaceAlt"
+                      title="Select 3+ objects to distribute evenly"
+                    >
+                      Distribute H
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => distributeSelected("vertical")}
+                      className="rounded-lg border border-go-border py-1 text-[10px] font-medium hover:bg-go-surfaceAlt"
+                      title="Select 3+ objects to distribute evenly"
+                    >
+                      Distribute V
+                    </button>
+                  </div>
+                  <label className="mt-2 flex items-center justify-between rounded-lg border border-go-border bg-go-bg px-2.5 py-1.5 text-[11px] font-medium cursor-pointer">
+                    <span>Snap to Grid (20px)</span>
+                    <input
+                      type="checkbox"
+                      checked={snapToGrid}
+                      onChange={(e) => setSnapToGrid(e.target.checked)}
+                      className="accent-go-lime"
+                    />
+                  </label>
                 </div>
 
                 {/* TEXT INSPECTOR */}
@@ -1907,12 +2168,82 @@ export function DesignEditor({
                         }
                         className="w-full rounded-xl border border-go-border bg-go-bg px-2.5 py-2 text-xs focus:border-go-lime focus:outline-none"
                       >
-                        {EDITOR_FONTS.map((f) => (
+                        {[...EDITOR_FONTS, ...customFonts].map((f) => (
                           <option key={f.value} value={f.value}>
                             {f.label}
                           </option>
                         ))}
                       </select>
+                      <label className="mt-1.5 block cursor-pointer rounded-lg border border-dashed border-go-border bg-go-bg px-2 py-1 text-center text-[10px] font-semibold text-go-muted hover:border-go-lime hover:text-go-charcoal">
+                        + Upload Custom Font (.ttf / .otf / .woff2)
+                        <input
+                          type="file"
+                          accept=".ttf,.otf,.woff,.woff2"
+                          className="hidden"
+                          onChange={handleCustomFontUpload}
+                        />
+                      </label>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="block font-semibold text-go-ink mb-1">
+                          Text Highlight
+                        </label>
+                        <div className="flex gap-1">
+                          <input
+                            type="color"
+                            value={inspector.textBgColor || "#FFFFFF"}
+                            onChange={(e) => {
+                              const canvas = fabricRef.current;
+                              const obj = canvas?.getActiveObject();
+                              if (!canvas || !obj) return;
+                              obj.set("backgroundColor", e.target.value);
+                              setInspector((p) => ({ ...p, textBgColor: e.target.value }));
+                              canvas.requestRenderAll();
+                              recordChange();
+                            }}
+                            className="flex-1 h-8 rounded-lg border border-go-border cursor-pointer"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const canvas = fabricRef.current;
+                              const obj = canvas?.getActiveObject();
+                              if (!canvas || !obj) return;
+                              obj.set("backgroundColor", "");
+                              setInspector((p) => ({ ...p, textBgColor: "" }));
+                              canvas.requestRenderAll();
+                              recordChange();
+                            }}
+                            className="rounded-lg border border-go-border px-2 text-[10px] font-semibold hover:bg-go-surfaceAlt"
+                            title="Clear highlight"
+                          >
+                            Clear
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block font-semibold text-go-ink mb-1">
+                          Text Gradient
+                        </label>
+                        <div className="grid grid-cols-2 gap-1">
+                          <button
+                            type="button"
+                            onClick={() => applyTextGradient("#F59E0B", "#EF4444")}
+                            className="h-8 rounded-lg bg-gradient-to-r from-amber-500 to-rose-500 text-[10px] font-bold text-white"
+                          >
+                            Gold
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => applyTextGradient("#38BDF8", "#6366F1")}
+                            className="h-8 rounded-lg bg-gradient-to-r from-sky-400 to-indigo-500 text-[10px] font-bold text-white"
+                          >
+                            Sky
+                          </button>
+                        </div>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
@@ -2340,6 +2671,64 @@ export function DesignEditor({
                         className="w-full accent-go-lime"
                       />
                     </div>
+
+                    <div>
+                      <div className="flex justify-between mb-1">
+                        <span className="font-semibold">Saturation</span>
+                        <span>{Math.round(inspector.saturation * 100)}%</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={-1}
+                        max={1}
+                        step={0.05}
+                        value={inspector.saturation}
+                        onChange={(e) =>
+                          updateActiveProp({
+                            saturation: Number(e.target.value),
+                          })
+                        }
+                        className="w-full accent-go-lime"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between mb-1">
+                        <span className="font-semibold">Blur</span>
+                        <span>{Math.round(inspector.blur * 100)}%</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={0}
+                        max={0.8}
+                        step={0.05}
+                        value={inspector.blur}
+                        onChange={(e) =>
+                          updateActiveProp({
+                            blur: Number(e.target.value),
+                          })
+                        }
+                        className="w-full accent-go-lime"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-semibold mb-1.5">
+                        Shape Mask
+                      </label>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {(["none", "circle", "rounded"] as const).map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => applyImageMask(m)}
+                            className="rounded-lg border border-go-border bg-go-bg py-1.5 capitalize text-[11px] font-medium hover:border-go-lime"
+                          >
+                            {m}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 )}
 
@@ -2459,6 +2848,14 @@ export function DesignEditor({
               </>
             )}
           </div>
+          <LayerPanel
+            canvas={fabricRef.current}
+            revision={layerRevision}
+            onSync={() => {
+              syncInspector();
+              setLayerRevision((r) => r + 1);
+            }}
+          />
         </aside>
       </div>
 

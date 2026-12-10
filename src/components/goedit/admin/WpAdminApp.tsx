@@ -25,9 +25,11 @@ import {
   Star,
   Globe,
   Lock,
+  Building2,
 } from "lucide-react";
 import { GoEditLogo } from "../GoEditLogo";
 import { TemplatePreview } from "../TemplatePreview";
+import { FacilitiesAdminTab } from "./FacilitiesAdminTab";
 import {
   DIMENSION_PRESETS,
   GoEditSiteSettingsData,
@@ -40,6 +42,7 @@ type AdminSection =
   | "categories"
   | "elements"
   | "media"
+  | "facilities"
   | "designs"
   | "users"
   | "settings";
@@ -637,6 +640,7 @@ export function WpAdminApp() {
     { id: "categories", label: "Categories", icon: FolderTree },
     { id: "elements", label: "Elements & Verses", icon: Shapes },
     { id: "media", label: "Media Library", icon: ImageIcon },
+    { id: "facilities", label: "Facilities", icon: Building2 },
     { id: "designs", label: "User Designs", icon: FileText },
     { id: "users", label: "Users & Roles", icon: Users },
     { id: "settings", label: "Settings", icon: Settings },
@@ -1473,6 +1477,11 @@ export function WpAdminApp() {
                 </table>
               </div>
             </div>
+          )}
+
+          {/* 6b. FACILITIES */}
+          {section === "facilities" && (
+            <FacilitiesAdminTab onNotify={notify} />
           )}
 
           {/* 8. SETTINGS (WP CUSTOMIZER) */}

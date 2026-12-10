@@ -14,6 +14,7 @@ interface ExportModalProps {
     format: "png" | "jpeg";
     multiplier: number;
     quality: number;
+    transparent?: boolean;
   }) => string | null;
 }
 
@@ -28,6 +29,7 @@ export function ExportModal({
   const [format, setFormat] = useState<"png" | "jpeg" | "pdf">("png");
   const [scale, setScale] = useState<1 | 2 | 3>(2);
   const [quality, setQuality] = useState<number>(92);
+  const [transparentBg, setTransparentBg] = useState(false);
   const [exporting, setExporting] = useState(false);
 
   if (!open) return null;
@@ -63,6 +65,7 @@ export function ExportModal({
           format,
           multiplier: scale,
           quality: quality / 100,
+          transparent: format === "png" && transparentBg,
         });
         if (!dataUrl) return;
         const link = document.createElement("a");
@@ -181,6 +184,19 @@ export function ExportModal({
               ))}
             </div>
           </div>
+
+          {/* Transparent Background for PNG */}
+          {format === "png" && (
+            <label className="flex items-center justify-between rounded-xl border border-go-border bg-go-bg px-3 py-2.5 text-xs font-semibold text-go-charcoal cursor-pointer">
+              <span>Transparent Background (PNG)</span>
+              <input
+                type="checkbox"
+                checked={transparentBg}
+                onChange={(e) => setTransparentBg(e.target.checked)}
+                className="h-4 w-4 accent-go-lime"
+              />
+            </label>
+          )}
 
           {/* Quality for JPG */}
           {format === "jpeg" && (

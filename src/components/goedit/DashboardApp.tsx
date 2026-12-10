@@ -27,6 +27,8 @@ import {
   Check,
   Pencil,
   ShieldCheck,
+  Sun,
+  Moon,
 } from "lucide-react";
 import {
   GOEDIT_TEMPLATES,
@@ -86,6 +88,11 @@ export function DashboardApp() {
     "All" | TemplateCategoryGroup
   >("All");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [templateFilter, setTemplateFilter] = useState<
+    "all" | "popular" | "recent_added" | "recent_used"
+  >("all");
+  const [recentTemplateIds, setRecentTemplateIds] = useState<string[]>([]);
+  const [darkMode, setDarkMode] = useState(false);
 
   const [designs, setDesigns] = useState<GoEditDesignRecord[]>([]);
   const [folders, setFolders] = useState<GoEditFolderRecord[]>([]);
@@ -109,8 +116,18 @@ export function DashboardApp() {
   const [profileChurch, setProfileChurch] = useState("");
   const [settingsMessage, setSettingsMessage] = useState<string | null>(null);
 
-  // Load session + CMS data
+  // Load session + CMS data + local preferences
   useEffect(() => {
+    try {
+      const savedTheme = localStorage.getItem("goedit_theme");
+      if (savedTheme === "dark") setDarkMode(true);
+      const savedRecent = JSON.parse(
+        localStorage.getItem("goedit_recent_templates") || "[]"
+      );
+      if (Array.isArray(savedRecent)) setRecentTemplateIds(savedRecent);
+    } catch {
+      // ignore storage errors
+    }
     let active = true;
     async function init() {
       try {
@@ -292,7 +309,72 @@ export function DashboardApp() {
     }
   }
 
+  function toggleDarkMode() {
+    setDarkMode((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("goedit_theme", next ? "dark" : "light");
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }
+
+  function openTemplateInEditor(tpl: GoEditTemplate) {
+    try {
+      const nextRecent = [
+        tpl.id,
+        ...recentTemplateIds.filter((id) => id !== tpl.id),
+      ].slice(0, 12);
+      setRecentTemplateIds(nextRecent);
+      localStorage.setItem(
+        "goedit_recent_templates",
+        JSON.stringify(nextRecent)
+      );
+    } catch {
+      // ignore
+    }
+    router.push(`/editor?template=${tpl.id}`);
+  }
+
+  async function duplicateTemplateAsDesign(tpl: GoEditTemplate) {
+    if (user) {
+      const res = await fetch("/api/goedit/designs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: `${tpl.name} (Copy)`,
+          category: tpl.category,
+          templateId: tpl.id,
+          width: tpl.width,
+          height: tpl.height,
+          dimensionLabel: tpl.dimensionLabel,
+          canvasJson: JSON.stringify(tpl.canvasJson),
+          status: "DRAFT",
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        router.push(`/editor/${data.design.id}`);
+        return;
+      }
+    }
+    const copy = guestStorage.saveDesign({
+      title: `${tpl.name} (Copy)`,
+      category: tpl.category,
+      templateId: tpl.id,
+      width: tpl.width,
+      height: tpl.height,
+      dimensionLabel: tpl.dimensionLabel,
+      canvasJson: JSON.stringify(tpl.canvasJson),
+      status: "DRAFT",
+    });
+    router.push(`/editor/${copy.id}`);
+  }
+
   async function moveDesignToTrash(design: GoEditDesignRecord) {
+    if (!window.confirm(`Move "${design.title}" to Trash?`)) return;
     if (user) {
       await fetch(`/api/goedit/designs/${design.id}`, { method: "DELETE" });
     } else {
@@ -436,9 +518,12 @@ export function DashboardApp() {
   const q = searchQuery.trim().toLowerCase();
 
   const filteredTemplates = useMemo(() => {
-    return cmsTemplates.filter((t) => {
+    let list = cmsTemplates.filter((t) => {
       if (selectedGroup !== "All" && t.group !== selectedGroup) return false;
       if (selectedCategory !== "All" && t.category !== selectedCategory)
+        return false;
+      if (templateFilter === "popular" && !t.popular) return false;
+      if (templateFilter === "recent_used" && !recentTemplateIds.includes(t.id))
         return false;
       if (q) {
         const hay = `${t.name} ${t.category} ${t.group} ${t.tags.join(" ")}`.toLowerCase();
@@ -446,7 +531,23 @@ export function DashboardApp() {
       }
       return true;
     });
-  }, [cmsTemplates, selectedGroup, selectedCategory, q]);
+    if (templateFilter === "recent_added") {
+      list = [...list].reverse();
+    } else if (templateFilter === "recent_used") {
+      list = [...list].sort(
+        (a, b) =>
+          recentTemplateIds.indexOf(a.id) - recentTemplateIds.indexOf(b.id)
+      );
+    }
+    return list;
+  }, [
+    cmsTemplates,
+    selectedGroup,
+    selectedCategory,
+    templateFilter,
+    recentTemplateIds,
+    q,
+  ]);
 
   const activeDesigns = useMemo(
     () =>
@@ -533,7 +634,7 @@ export function DashboardApp() {
         className="group flex flex-col rounded-2xl border border-go-border bg-white overflow-hidden shadow-card hover:shadow-card-hover hover:border-go-lime/60 transition-all duration-200"
       >
         <div
-          onClick={() => router.push(`/editor?template=${tpl.id}`)}
+          onClick={() => openTemplateInEditor(tpl)}
           className="relative aspect-[4/5] w-full cursor-pointer overflow-hidden bg-go-surfaceAlt p-3"
         >
           <TemplatePreview
@@ -581,12 +682,23 @@ export function DashboardApp() {
             <p className="mt-0.5 text-xs text-go-muted">{tpl.dimensionLabel}</p>
           </div>
 
-          <button
-            onClick={() => router.push(`/editor?template=${tpl.id}`)}
-            className="mt-3 w-full rounded-xl bg-go-surfaceAlt py-2 text-xs font-semibold text-go-charcoal hover:bg-go-charcoal hover:text-white transition"
-          >
-            Edit Template
-          </button>
+          <div className="mt-3 flex gap-2">
+            <button
+              onClick={() => openTemplateInEditor(tpl)}
+              className="flex-1 rounded-xl bg-go-surfaceAlt py-2 text-xs font-semibold text-go-charcoal hover:bg-go-charcoal hover:text-white transition"
+            >
+              Edit Template
+            </button>
+            <button
+              type="button"
+              onClick={() => duplicateTemplateAsDesign(tpl)}
+              className="rounded-xl bg-go-surfaceAlt p-2 text-go-ink hover:bg-go-border transition"
+              title="Duplicate Template"
+              aria-label="Duplicate Template"
+            >
+              <Copy className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -731,7 +843,13 @@ export function DashboardApp() {
   }
 
   return (
-    <div className="min-h-screen flex bg-go-bg text-go-charcoal">
+    <div
+      className={`min-h-screen flex transition-colors ${
+        darkMode
+          ? "bg-slate-950 text-slate-100"
+          : "bg-go-bg text-go-charcoal"
+      }`}
+    >
       {/* Mobile Sidebar Backdrop */}
       {mobileMenuOpen && (
         <div
@@ -891,6 +1009,19 @@ export function DashboardApp() {
             </div>
 
             <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={toggleDarkMode}
+                className="rounded-xl border border-go-border bg-white p-2 text-go-charcoal hover:bg-go-surfaceAlt transition"
+                title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                aria-label="Toggle theme"
+              >
+                {darkMode ? (
+                  <Sun className="w-4 h-4 text-amber-500" />
+                ) : (
+                  <Moon className="w-4 h-4" />
+                )}
+              </button>
               {!user && (
                 <button
                   onClick={() => {
@@ -1089,6 +1220,30 @@ export function DashboardApp() {
                     Click any template to open and customize it in the Go-edit studio.
                   </p>
                 </div>
+              </div>
+
+              {/* Quick Template Filters */}
+              <div className="flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    { id: "all", label: "All Templates" },
+                    { id: "popular", label: "Popular" },
+                    { id: "recent_added", label: "Recently Added" },
+                    { id: "recent_used", label: "Recently Used" },
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    onClick={() => setTemplateFilter(f.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                      templateFilter === f.id
+                        ? "bg-go-limeBright text-go-charcoal"
+                        : "bg-white border border-go-border text-go-muted hover:text-go-charcoal"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
               </div>
 
               {/* Category Group Tabs */}
