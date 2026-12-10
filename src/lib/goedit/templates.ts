@@ -1,4 +1,5 @@
 import { GoEditTemplate, TemplateCategoryGroup } from "./types";
+import { HOLIDAY_TEMPLATES } from "./holidayTemplates";
 
 // Helper builders for clean, valid Fabric.js v7 JSON objects
 function rectObj(opts: {
@@ -190,6 +191,7 @@ export const TEMPLATE_CATEGORY_GROUPS: {
     group: "Church Events",
     categories: [
       "Christmas Celebration",
+      "New Year Celebration",
       "Easter Celebration",
       "Good Friday Service",
       "Revival Meeting",
@@ -3462,4 +3464,5 @@ export const GOEDIT_TEMPLATES: GoEditTemplate[] = [
       ],
     },
   },
+  ...HOLIDAY_TEMPLATES,
 ];
