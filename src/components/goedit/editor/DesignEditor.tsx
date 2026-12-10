@@ -106,6 +106,7 @@ interface DesignEditorProps {
   initialHeight?: number;
   initialLabel?: string;
   initialTitle?: string;
+  initialTab?: string;
 }
 
 interface InspectorState {
@@ -176,6 +177,7 @@ export function DesignEditor({
   initialHeight = 1123,
   initialLabel = "A4 Portrait (794 × 1123)",
   initialTitle = "Untitled Church Design",
+  initialTab,
 }: DesignEditorProps) {
   const router = useRouter();
   const canvasElRef = useRef<HTMLCanvasElement | null>(null);
@@ -193,8 +195,25 @@ export function DesignEditor({
   const [dimensionLabel, setDimensionLabel] = useState(initialLabel);
   const [canvasBg, setCanvasBg] = useState("#FFFFFF");
 
+  const validTabs: LeftTab[] = [
+    "templates",
+    "elements",
+    "text",
+    "uploads",
+    "backgrounds",
+    "photos",
+    "collage",
+    "programme",
+    "brandkit",
+    "ai",
+  ];
+  const resolvedInitialTab: LeftTab =
+    initialTab && validTabs.includes(initialTab as LeftTab)
+      ? (initialTab as LeftTab)
+      : "elements";
+
   const [zoom, setZoom] = useState(0.55);
-  const [leftTab, setLeftTab] = useState<LeftTab>("elements");
+  const [leftTab, setLeftTab] = useState<LeftTab>(resolvedInitialTab);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false);
 

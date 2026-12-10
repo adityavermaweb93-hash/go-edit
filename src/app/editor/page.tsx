@@ -9,6 +9,7 @@ interface EditorPageProps {
     height?: string;
     label?: string;
     title?: string;
+    tab?: string;
   }>;
 }
 
@@ -25,6 +26,7 @@ export default async function EditorPage({ searchParams }: EditorPageProps) {
       initialHeight={height}
       initialLabel={params.label || `${width} × ${height}`}
       initialTitle={params.title || "Untitled Church Design"}
+      initialTab={params.tab}
     />
   );
 }

@@ -29,12 +29,18 @@ import {
   ShieldCheck,
   Sun,
   Moon,
+  BookOpen,
+  LayoutGrid,
+  Briefcase,
+  Maximize2,
+  HelpCircle,
 } from "lucide-react";
 import {
   GOEDIT_TEMPLATES,
   TEMPLATE_CATEGORY_GROUPS,
 } from "@/lib/goedit/templates";
 import {
+  DIMENSION_PRESETS,
   GoEditAssetRecord,
   GoEditDesignRecord,
   GoEditFolderRecord,
@@ -56,6 +62,10 @@ type NavSection =
   | "drafts"
   | "favourites"
   | "recent"
+  | "brandkit"
+  | "sizes"
+  | "uploads"
+  | "learn"
   | "trash"
   | "settings";
 
@@ -93,6 +103,16 @@ export function DashboardApp() {
   >("all");
   const [recentTemplateIds, setRecentTemplateIds] = useState<string[]>([]);
   const [darkMode, setDarkMode] = useState(false);
+  const [brandColors, setBrandColors] = useState<string[]>([
+    "#101C2C",
+    "#D4AF37",
+    "#A3E635",
+    "#FFFFFF",
+  ]);
+  const [newBrandColor, setNewBrandColor] = useState("#2563EB");
+  const [brandLogos, setBrandLogos] = useState<
+    { id: string; name: string; dataUrl: string }[]
+  >([]);
 
   const [designs, setDesigns] = useState<GoEditDesignRecord[]>([]);
   const [folders, setFolders] = useState<GoEditFolderRecord[]>([]);
@@ -125,6 +145,13 @@ export function DashboardApp() {
         localStorage.getItem("goedit_recent_templates") || "[]"
       );
       if (Array.isArray(savedRecent)) setRecentTemplateIds(savedRecent);
+      const savedKit = JSON.parse(
+        localStorage.getItem("goedit_brand_kit") || "null"
+      );
+      if (savedKit) {
+        if (Array.isArray(savedKit.colors)) setBrandColors(savedKit.colors);
+        if (Array.isArray(savedKit.logos)) setBrandLogos(savedKit.logos);
+      }
     } catch {
       // ignore storage errors
     }
@@ -595,7 +622,7 @@ export function DashboardApp() {
   );
 
   const navItems: {
-    id: NavSection | "create";
+    id: NavSection | "create" | "programme" | "collage" | "ai";
     label: string;
     icon: React.ComponentType<{ className?: string }>;
     badge?: number;
@@ -603,6 +630,17 @@ export function DashboardApp() {
     { id: "home", label: "Home", icon: Home },
     { id: "create", label: "Create New Design", icon: PlusSquare },
     { id: "templates", label: "Templates", icon: LayoutTemplate },
+    { id: "programme", label: "Programme Builder", icon: BookOpen },
+    { id: "collage", label: "Photo Collage", icon: LayoutGrid },
+    { id: "brandkit", label: "Brand Kit", icon: Briefcase },
+    { id: "sizes", label: "Canvas Sizes", icon: Maximize2 },
+    {
+      id: "uploads",
+      label: "Media & Uploads",
+      icon: ImageIcon,
+      badge: assets.length || undefined,
+    },
+    { id: "ai", label: "AI Design Assist", icon: Sparkles },
     {
       id: "designs",
       label: "My Designs",
@@ -617,6 +655,7 @@ export function DashboardApp() {
     },
     { id: "favourites", label: "Favourites", icon: Heart },
     { id: "recent", label: "Recently Edited", icon: Clock },
+    { id: "learn", label: "Tutorials & Shortcuts", icon: HelpCircle },
     {
       id: "trash",
       label: "Trash",
@@ -898,6 +937,16 @@ export function DashboardApp() {
                   setMobileMenuOpen(false);
                   if (item.id === "create") {
                     setScratchModalOpen(true);
+                  } else if (item.id === "programme") {
+                    router.push(
+                      "/editor?tab=programme&width=1080&height=1350&label=Church%20Programme&title=Church%20Programme"
+                    );
+                  } else if (item.id === "collage") {
+                    router.push(
+                      "/editor?tab=collage&width=1080&height=1080&label=Photo%20Collage&title=Photo%20Collage"
+                    );
+                  } else if (item.id === "ai") {
+                    router.push("/editor?tab=ai&title=AI%20Assisted%20Design");
                   } else {
                     setActiveNav(item.id);
                   }
@@ -1723,6 +1772,299 @@ export function DashboardApp() {
                   </button>
                 </div>
               )}
+            </section>
+          )}
+
+          {/* BRAND KIT VIEW */}
+          {activeNav === "brandkit" && (
+            <section className="space-y-6 max-w-4xl">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl font-bold text-go-charcoal">
+                    Brand Kit
+                  </h2>
+                  <p className="text-sm text-go-muted">
+                    Save your church or business colours and logos to reuse across every design in the studio.
+                  </p>
+                </div>
+                <button
+                  onClick={() =>
+                    router.push("/editor?tab=brandkit&title=Branded%20Design")
+                  }
+                  className="rounded-xl bg-go-charcoal px-4 py-2.5 text-xs font-semibold text-white hover:bg-black transition"
+                >
+                  Open in Studio →
+                </button>
+              </div>
+
+              <div className="rounded-2xl border border-go-border bg-white p-6 shadow-card space-y-5">
+                <div>
+                  <h3 className="text-sm font-bold text-go-charcoal mb-3">
+                    Brand Colours
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {brandColors.map((c) => (
+                      <div key={c} className="group relative flex flex-col items-center gap-1">
+                        <div
+                          className="w-12 h-12 rounded-xl border border-go-border shadow-sm"
+                          style={{ backgroundColor: c }}
+                        />
+                        <span className="text-[10px] font-mono text-go-muted">
+                          {c}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = brandColors.filter((x) => x !== c);
+                            setBrandColors(next);
+                            try {
+                              const prev = JSON.parse(localStorage.getItem("goedit_brand_kit") || "{}");
+                              localStorage.setItem("goedit_brand_kit", JSON.stringify({ ...prev, colors: next }));
+                            } catch {
+                              // ignore
+                            }
+                          }}
+                          className="hidden group-hover:flex absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-600 text-white items-center justify-center text-xs"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                    <div className="flex items-center gap-2 ml-2">
+                      <input
+                        type="color"
+                        value={newBrandColor}
+                        onChange={(e) => setNewBrandColor(e.target.value)}
+                        className="h-10 w-12 rounded-lg border border-go-border cursor-pointer"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (brandColors.includes(newBrandColor)) return;
+                          const next = [...brandColors, newBrandColor];
+                          setBrandColors(next);
+                          try {
+                            const prev = JSON.parse(localStorage.getItem("goedit_brand_kit") || "{}");
+                            localStorage.setItem("goedit_brand_kit", JSON.stringify({ ...prev, colors: next }));
+                          } catch {
+                            // ignore
+                          }
+                        }}
+                        className="rounded-xl border border-go-border bg-go-bg px-3.5 py-2 text-xs font-semibold text-go-charcoal hover:border-go-lime"
+                      >
+                        + Add Colour
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-go-border">
+                  <h3 className="text-sm font-bold text-go-charcoal mb-3">
+                    Saved Brand Logos ({brandLogos.length})
+                  </h3>
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-go-border bg-go-bg px-4 py-2.5 text-xs font-semibold text-go-charcoal hover:border-go-lime mb-4">
+                    <Upload className="w-4 h-4 text-go-lime" />
+                    Upload Logo
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                          const dataUrl = String(reader.result || "");
+                          if (!dataUrl) return;
+                          const next = [
+                            ...brandLogos,
+                            { id: `logo-${Date.now()}`, name: file.name, dataUrl },
+                          ];
+                          setBrandLogos(next);
+                          try {
+                            const prev = JSON.parse(localStorage.getItem("goedit_brand_kit") || "{}");
+                            localStorage.setItem("goedit_brand_kit", JSON.stringify({ ...prev, logos: next }));
+                          } catch {
+                            // ignore
+                          }
+                        };
+                        reader.readAsDataURL(file);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                  {brandLogos.length > 0 && (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      {brandLogos.map((logo) => (
+                        <div
+                          key={logo.id}
+                          className="rounded-xl border border-go-border bg-go-bg p-3 flex flex-col items-center gap-2"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={logo.dataUrl}
+                            alt={logo.name}
+                            className="h-16 object-contain"
+                          />
+                          <span className="text-[11px] font-medium text-go-ink truncate w-full text-center">
+                            {logo.name}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* CANVAS SIZES VIEW */}
+          {activeNav === "sizes" && (
+            <section className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl font-bold text-go-charcoal">
+                    Canvas Sizes & Print Formats
+                  </h2>
+                  <p className="text-sm text-go-muted">
+                    Start a blank design in any standard social media, print, or church format.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setScratchModalOpen(true)}
+                  className="rounded-xl bg-go-charcoal px-4 py-2.5 text-xs font-semibold text-white hover:bg-black transition"
+                >
+                  Enter Custom Dimensions
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {DIMENSION_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    onClick={() =>
+                      router.push(
+                        `/editor?width=${preset.width}&height=${preset.height}&label=${encodeURIComponent(
+                          preset.label
+                        )}&title=${encodeURIComponent(preset.label)}`
+                      )
+                    }
+                    className="rounded-2xl border border-go-border bg-white p-5 text-left shadow-card hover:border-go-lime hover:shadow-card-hover transition"
+                  >
+                    <span className="inline-block rounded-lg bg-go-limeSoft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-go-charcoal mb-2">
+                      {preset.orientation}
+                    </span>
+                    <h3 className="text-sm font-bold text-go-charcoal">
+                      {preset.label}
+                    </h3>
+                    <p className="mt-1 text-xs text-go-muted">
+                      {preset.width} × {preset.height} px
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-go-muted">
+                      {preset.description}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* MEDIA & UPLOADS VIEW */}
+          {activeNav === "uploads" && (
+            <section className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl font-bold text-go-charcoal">
+                    Media & Uploads
+                  </h2>
+                  <p className="text-sm text-go-muted">
+                    Upload photos, church logos, and custom backgrounds to use in your designs.
+                  </p>
+                </div>
+                <label className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-go-charcoal px-4 py-2.5 text-xs font-semibold text-white hover:bg-black transition">
+                  <Upload className="w-4 h-4 text-go-limeBright" />
+                  Upload Media
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => handleAssetUpload(e, "PHOTO")}
+                  />
+                </label>
+              </div>
+              {assets.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-go-border bg-white p-12 text-center">
+                  <p className="text-sm font-semibold text-go-charcoal">
+                    No uploaded media yet.
+                  </p>
+                  <p className="text-xs text-go-muted mt-1">
+                    Click &ldquo;Upload Media&rdquo; above to add your church photos or logos.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+                  {assets.map((asset) => (
+                    <div
+                      key={asset.id}
+                      className="rounded-xl border border-go-border bg-white overflow-hidden shadow-card"
+                    >
+                      <div className="aspect-square bg-go-bg overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={asset.dataUrl}
+                          alt={asset.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="p-2">
+                        <p className="text-[11px] font-semibold text-go-charcoal truncate">
+                          {asset.name}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* TUTORIALS & SHORTCUTS VIEW */}
+          {activeNav === "learn" && (
+            <section className="space-y-6 max-w-4xl">
+              <div>
+                <h2 className="text-2xl font-bold text-go-charcoal">
+                  Tutorials & Keyboard Shortcuts
+                </h2>
+                <p className="text-sm text-go-muted">
+                  Quick tips to design posters, programmes, and collages faster in Go-Edit.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="rounded-2xl border border-go-border bg-white p-6 shadow-card space-y-3">
+                  <h3 className="text-base font-bold text-go-charcoal">
+                    Keyboard Shortcuts
+                  </h3>
+                  <ul className="space-y-2 text-xs text-go-ink">
+                    <li className="flex justify-between"><span>Undo</span><kbd className="rounded bg-go-bg px-2 py-0.5 font-mono">Ctrl / Cmd + Z</kbd></li>
+                    <li className="flex justify-between"><span>Redo</span><kbd className="rounded bg-go-bg px-2 py-0.5 font-mono">Ctrl / Cmd + Y</kbd></li>
+                    <li className="flex justify-between"><span>Copy Element</span><kbd className="rounded bg-go-bg px-2 py-0.5 font-mono">Ctrl / Cmd + C</kbd></li>
+                    <li className="flex justify-between"><span>Paste Element</span><kbd className="rounded bg-go-bg px-2 py-0.5 font-mono">Ctrl / Cmd + V</kbd></li>
+                    <li className="flex justify-between"><span>Duplicate</span><kbd className="rounded bg-go-bg px-2 py-0.5 font-mono">Ctrl / Cmd + D</kbd></li>
+                    <li className="flex justify-between"><span>Delete Selected</span><kbd className="rounded bg-go-bg px-2 py-0.5 font-mono">Delete / Backspace</kbd></li>
+                    <li className="flex justify-between"><span>Multi-Select Layers</span><kbd className="rounded bg-go-bg px-2 py-0.5 font-mono">Shift + Click</kbd></li>
+                  </ul>
+                </div>
+                <div className="rounded-2xl border border-go-border bg-white p-6 shadow-card space-y-3">
+                  <h3 className="text-base font-bold text-go-charcoal">
+                    Quick Start Guide
+                  </h3>
+                  <ol className="list-decimal list-inside space-y-2 text-xs text-go-ink leading-relaxed">
+                    <li>Pick a template or use <strong>Programme Builder</strong> for instant church orders of service.</li>
+                    <li>Use the <strong>Layers</strong> panel on the right to rename, lock, reorder, or group elements.</li>
+                    <li>Select any photo to apply brightness, contrast, saturation, blur, or circle/rounded masks.</li>
+                    <li>Export as high-res PNG (with optional transparent background), JPG, or print-ready PDF.</li>
+                  </ol>
+                </div>
+              </div>
             </section>
           )}
         </main>
