@@ -2,6 +2,7 @@ import { GoEditTemplate, TemplateCategoryGroup } from "./types";
 import { HOLIDAY_TEMPLATES } from "./holidayTemplates";
 import { CHRISTMAS_BORDER_TEMPLATES } from "./christmasBorderTemplates";
 import { GOOD_FRIDAY_VISUAL_TEMPLATES } from "./goodFridayTemplates";
+import { EASTER_SUNDAY_VISUAL_TEMPLATES } from "./easterSundayTemplates";
 
 // Helper builders for clean, valid Fabric.js v7 JSON objects
 function rectObj(opts: {
@@ -3469,4 +3470,5 @@ export const GOEDIT_TEMPLATES: GoEditTemplate[] = [
   ...HOLIDAY_TEMPLATES,
   ...CHRISTMAS_BORDER_TEMPLATES,
   ...GOOD_FRIDAY_VISUAL_TEMPLATES,
+  ...EASTER_SUNDAY_VISUAL_TEMPLATES,
 ];
